@@ -1,0 +1,298 @@
+"""Fit checks and preview renders for the dry bay model.
+
+Run:  .venv/bin/python cad/check.py
+"""
+from pathlib import Path
+import math
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from drybay import (base, P, sleeve, door, gasket, swing, box, cyl_x, cyl_y, size, open_surface_drop,
+                    arm, wedge, wedge_lid, yoke_at)
+
+p = P()
+ring = sleeve(p, 40.0)
+d = door(p)
+g = gasket(p)
+
+
+def overlap(a, b):
+    return (a ^ b).volume()
+
+
+print("closed: door/sleeve overlap  %.3f mm3" % overlap(d, ring))
+print("closed: gasket/door overlap  %.3f mm3 (gasket sits in the groove, expect 0)" % overlap(g, d))
+squeezed = overlap(g, ring)
+print("closed: gasket fin pressed into sealing face  %.1f mm3 (must be > 0 all round)" % squeezed)
+
+# fin contact all the way round: sample the gasket ring in 24 windows
+gap_free = 0
+for i in range(24):
+    a = 2 * math.pi * i / 24
+    cx, cz = 60 * math.cos(a), p.inner_h / 2 + 130 * math.sin(a)
+    win = box(cx - 25, cx + 25, -5, 5, cz - 25, cz + 25)
+    gw = g ^ win
+    if gw.volume() > 0 and overlap(gw, ring) == 0:
+        gap_free += 1
+print("gasket windows with no contact: %d" % gap_free)
+
+# swing the door open and find where it first touches the sleeve
+stop = None
+for tenth in range(0, 1200):
+    ang = tenth / 10
+    v = overlap(swing(d, p, ang), ring)
+    if v > 0.05:
+        stop = ang
+        break
+print("door swings freely to %.1f degrees, then meets the stop" % (stop if stop is not None else float("nan")))
+
+if stop:
+    opened = swing(d, p, stop)
+    bb = opened.bounding_box()
+    print("open door reaches %.0f mm in front of the mouth" % -bb[1])
+    # height of the rolling surface (door inner face) just outside the hinge and at the far end
+    for y in (-20.0, -60.0, -190.0):
+        probe = opened ^ box(-5, 5, y - 0.5, y + 0.5, -60, 60)
+        print("  rolling surface at Y=%.0f: Z=%.1f" % (y, probe.bounding_box()[5]))
+    ramp_top = (opened ^ box(-30, 30, -20, -8, -60, 60)).bounding_box()[5]
+    print("  top of ramp next to the sill: Z=%.1f (bay floor is 0)" % ramp_top)
+
+# spool clearance with the door closed
+R = p.spool_d_max / 2
+spool = cyl_x(p.spool_d_max, -35, 35, R + 0.5, R)
+# the hygrometer, its collar and the two centre rails stand proud inside the door, between the
+# spool's flanges, so test them against a spool with real flanges and a full winding
+def real_spool(yc, zc, w=67.0, recess=None):
+    fl = cyl_x(p.spool_d_max, -w / 2, -w / 2 + p.spool_flange_t, yc, zc) + \
+         cyl_x(p.spool_d_max, w / 2 - p.spool_flange_t, w / 2, yc, zc)
+    return fl + cyl_x(p.spool_d_max - 2 * (p.spool_recess if recess is None else recess), -w / 2, w / 2, yc, zc)
+yo_ = -p.door_gap - p.door_t
+yp_ = -p.door_gap - p.panel_drop           # the panel the spool rolls on when the door is open
+hyg = cyl_y(p.hygro_bore, yo_, yo_ + p.hygro_body, 0, p.hygro_z)
+d_plain = d - box(-p.hygro_bore / 2 - 3, p.hygro_bore / 2 + 3, yp_ + 0.01, 50,
+                  10.0, p.hygro_z + 26)
+print("closed: solid spool vs door without the collar and rails  %.3f mm3" % overlap(spool, d_plain))
+need = next(r for r in np.arange(0.0, 12.5, 0.5) if overlap(real_spool(R + 0.5, R, recess=float(r)), d + hyg) == 0)
+print("closed: the rails and hygrometer clear any spool whose filament sits %.1f mm or more below the rims" % need)
+print("closed: flanged full spool vs door + hygrometer  %.3f mm3" % overlap(real_spool(R + 0.5, R), d + hyg))
+worst = 0.0
+for xo in (-3.4, 0.0, 3.4):                       # spool anywhere between the door's pivot tabs
+    # rolling along the open door, flanges on its panel, until the handle block stops it
+    z_stop = p.pull_z0 - math.sqrt(R ** 2 - (R - p.stop_h) ** 2)
+    for zc in list(np.arange(20.0, z_stop, 4.0)) + [z_stop - 0.05]:
+        rs = real_spool(yp_ + R, float(zc)).translate([xo, 0, 0])
+        worst = max(worst, overlap(rs, hyg + (d ^ box(-38.5, 38.5, yp_ + 0.01, 50,
+                                                      p.ramp_len, min(p.hygro_z + 26, p.pull_z0 - 0.01)))))
+print("rolling over the open door: worst spool vs hygrometer/collar/rails overlap  %.3f mm3" % worst)
+import math as _m
+_rw = R - p.spool_recess
+_zs = [p.hygro_z + k * p.hygro_bore / 2 for k in (-1, 0, 1)]
+print("closed: filament to hygrometer gap at its bottom/middle/top: " + ", ".join(
+    "%.1f" % (R + 0.5 - _m.sqrt(_rw ** 2 - (z - R) ** 2) - (yo_ + p.hygro_body)) for z in _zs))
+_h = p.stop_h
+_zc = p.pull_z0 - _m.sqrt(R ** 2 - (R - _h) ** 2)
+print("open: a spool resting against the handle touches the door at Z=%.0f; hygrometer spans Z=%.0f to %.0f"
+      % (_zc, _zs[0], _zs[2]))
+print("open: filament to hygrometer gap at its bottom/middle/top: " + ", ".join(
+    "%.1f" % (R - _m.sqrt(_rw ** 2 - (z - _zc) ** 2) - (yo_ + p.hygro_body - yp_)) for z in _zs))
+print("hygrometer stands %.1f mm above the door panel; a full spool's filament is %.1f mm off it"
+      % (yo_ + p.hygro_body - yp_, p.spool_recess))
+print("derived: hinge axis Y=%.1f Z=%.1f, open drop %.1f, row pitch %.1f, column pitch %.1f"
+      % (p.hinge_y, p.hinge_z, open_surface_drop(p), p.pitch_z, p.pitch_x))
+
+
+
+# ---------------------------------------------------------------- full bay with the yoke
+full = sleeve(p)
+wd, lid = wedge(p), wedge_lid(p)
+print("\nfull sleeve: door/sleeve overlap closed %.3f" % overlap(d, full))
+print("closed: 203 mm spool vs wedge %.3f, vs door %.3f" % (overlap(spool, wd + lid), overlap(real_spool(R + 0.5, R), d)))
+
+
+def yoke(deg):
+    a, b, shift = yoke_at(p, deg)
+    arms = arm(p, a, b, 1) + arm(p, a, b, -1)
+    return arms, (wd + lid).translate([0, shift, 0]), shift
+
+
+worst = {}
+end = stop - 0.1
+steps = [end * i / 60 for i in range(61)]
+min_sill = 1e9
+for ang in steps:
+    dr = swing(d, p, ang)
+    arms, w_now, shift = yoke(ang)
+    for name, v in (("arm/sleeve", overlap(arms, full)), ("arm/door", overlap(arms, dr)),
+                    ("arm/wedge", overlap(arms, w_now)), ("wedge/sleeve", overlap(w_now, full)),
+                    ("wedge/door", overlap(w_now, dr)), ("door/sleeve", overlap(dr, full))):
+        worst[name] = max(worst.get(name, 0), v)
+print("yoke swing 0 to %.1f degrees, worst overlaps (mm3):" % end, {k: round(v, 3) for k, v in worst.items()})
+# the spool between wedge and door: the wedge must never push it into the door. While its centre is
+# still behind the sill it stands on the floor; test it there, pressed against the wedge.
+def spool200(yc, zc, w=67.0):
+    t = p.spool_flange_t
+    return (cyl_x(200.0, -w / 2, -w / 2 + t, yc, zc) + cyl_x(200.0, w / 2 - t, w / 2, yc, zc)
+            + cyl_x(200.0 - 2 * p.spool_recess, -w / 2, w / 2, yc, zc))
+home = next(float(y) for y in np.arange(112.0, 95.0, -0.25)
+            if overlap(spool200(float(y), 100.0), wd + lid) == 0)     # rearmost centre, wedge home
+worst_lift, worst_at = 0.0, 0.0
+for ang in np.arange(0.0, end + 0.01, 2.5):
+    ang = float(min(ang, end))
+    yc = home + yoke(ang)[2]
+    z0 = 100.0 if yc >= 0 else math.sqrt(100.0 ** 2 - yc ** 2)     # on the floor, or rocking over the sill
+    dr = swing(d, p, ang)
+    up = next((float(u) for u in np.arange(0.0, 8.0, 0.25) if overlap(spool200(yc, z0 + float(u)), dr) == 0), 99.0)
+    if up > worst_lift:
+        worst_lift, worst_at = up, ang
+print("opening with a 200 mm spool pressed against the wedge: the door lifts it at most %.2f mm (at %.0f degrees); "
+      "0 = the wedge never pushes it into the door, 99 = jammed" % (worst_lift, worst_at))
+a0, b0, s0 = yoke_at(p, 0)
+a1, b1, s1 = yoke_at(p, end)
+print("wedge travel %.1f mm; wedge pin moves from Y=%.1f to Y=%.1f; door pin open at Y=%.1f Z=%.1f"
+      % (-s1, b0[0], b1[0], a1[0], a1[1]))
+R0 = 100.0
+print("a 200 mm spool is pushed until its centre is at Y=%.0f (negative = out past the sill)"
+      % (-p.door_gap + R0 + s1 + 2 * p.wedge_spool_clear))
+
+# stacking: one bay below, one to the left, one to the right
+unit = full + d
+below = unit.translate([0, 0, -p.pitch_z])
+left = unit.translate([-p.pitch_x, 0, 0])
+right = unit.translate([p.pitch_x, 0, 0])
+print("stacked: overlap with bay below %.3f, left %.3f, right %.3f"
+      % (overlap(unit, below), overlap(unit, left), overlap(unit, right)))
+w2 = 0
+for ang in range(0, 92, 2):
+    dr = swing(d, p, min(ang, end))
+    w2 = max(w2, overlap(dr, below), overlap(dr.translate([0, 0, -p.pitch_z]), unit),
+             overlap(dr, left), overlap(dr, right))
+print("stacked: worst door-swing overlap with neighbours %.3f" % w2)
+# fitting a bay: set it down lock_slide behind its place, beside its left neighbour and onto the
+# bay below, then push it forward until the bump snaps into the foot
+S = p.lock_slide
+w3 = max(overlap(unit.translate([0, S, h]), below + left) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0))
+print("setting down %.0f mm back: worst overlap on the way down %.3f" % (S, w3))
+slide = [(sy, overlap(unit.translate([0, sy, 0]), below + left)) for sy in np.arange(S, 5.99, -1.0)]
+print("sliding forward from %.0f to 6 mm: worst overlap %.3f" % (S, max(v for _, v in slide)))
+snap = max(overlap(unit.translate([0, sy, 0]), below + left) for sy in np.arange(5.75, 0.2, -0.25))
+print("last 6 mm: bump passes the ridge, overlap up to %.2f mm3 (this is the snap; ridge and bump are %.1f mm high, lugs have %.1f mm play)"
+      % (snap, p.bump_h, p.lock_play))
+print("locked: lifting a bay 1 mm off the one below collides %.2f mm3 (> 0 means it is held down)"
+      % overlap(unit.translate([0, 0, 1.0]), below))
+print("locked: pushing a bay 1 mm further forward collides %.2f mm3 (> 0 means it is stopped)"
+      % overlap(unit.translate([0, -1.0, 0]), below))
+
+# bottom row on a base
+for nm, bs in (("free-standing base", base(p, p.base_reach)), ("fixed base", base(p))):
+    wb = max(overlap(swing(d, p, min(a, end)), bs) for a in range(0, 92, 2))
+    wfit = max([overlap(unit.translate([0, S, h]), bs) for h in (0.0, 1.0, 3.0, 6.0)] +
+             [overlap(unit.translate([0, sy, 0]), bs) for sy in np.arange(S, 5.99, -1.0)])
+    print("%s: seated overlap %.3f, door swing %.3f, fitting path %.3f, lift 1 mm collides %.2f"
+          % (nm, overlap(unit, bs), wb, wfit, overlap(unit.translate([0, 0, 1.0]), bs)))
+
+# will it tip forward? moments about the front edge it would pivot on, door open, 1 kg spool
+# rolled right out to the handle. Masses are rough: solid volume taken as grams.
+kg = lambda m: m.volume() / 1e6
+ycen = lambda m: (m.bounding_box()[1] + m.bounding_box()[4]) / 2
+d_open = swing(d, p, end)
+z_stop = p.pull_z0 - math.sqrt(R ** 2 - (R - p.stop_h) ** 2)
+y_spool = -(z_stop - p.hinge_z)                      # spool centre in front of the mouth
+def tip(pivot_y, extra=()):
+    items = [(kg(full) + 0.03, ycen(full)), (kg(d), ycen(d_open)), (1.0, y_spool)] + list(extra)
+    return sum(m * (y - pivot_y) for m, y in items) * 1000     # g.mm; negative tips forward
+bf = base(p, p.base_reach)
+print("spool at the handle sits %.0f mm in front of the mouth" % -y_spool)
+print("tipping margin (g.mm, negative = tips): bay alone on its feet %.0f; on the free-standing base %.0f; "
+      "same with one loaded bay locked on top %.0f"
+      % (tip(p.foot_front), tip(-p.base_reach, [(kg(bf), ycen(bf))]),
+         tip(-p.base_reach, [(kg(bf), ycen(bf)), (kg(full) + kg(d) + 0.03 + 1.0, ycen(full))])))
+hooked = overlap(full.translate([0.6, 0, 0]), full.translate([-p.pitch_x, 0, 0]))
+pulled = overlap(full.translate([1.5, 0, 0]), full.translate([-p.pitch_x, 0, 0]))
+print("side hooks: pulling a bay 1.5 mm away from its neighbour collides (%.2f mm3 > 0 means it is held)" % pulled)
+
+# ---------------------------------------------------------------- previews
+def render(parts, path, elev, azim, title, px=1000):
+    """Orthographic z-buffer render (matplotlib's 3D sorting garbles large flat faces)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    az, el = math.radians(azim), math.radians(elev)
+    right = np.array([-math.sin(az), math.cos(az), 0.0])
+    fwd = np.array([-math.cos(az) * math.cos(el), -math.sin(az) * math.cos(el), -math.sin(el)])
+    up = np.cross(right, fwd)
+    light = -fwd * 0.6 + up * 0.5 + right * 0.4
+    light /= np.linalg.norm(light)
+
+    tris, cols = [], []
+    for mf, colour in parts:
+        mesh = mf.to_mesh()
+        v = np.asarray(mesh.vert_properties)[:, :3]
+        t = v[np.asarray(mesh.tri_verts)]
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+        keep = n @ fwd < 0
+        shade = 0.25 + 0.75 * np.clip(n @ light, 0, 1)
+        tris.append(t[keep]); cols.append(np.outer(shade[keep], colour))
+    t = np.concatenate(tris); c = np.concatenate(cols)
+    sx, sy, sz = t @ right, t @ up, t @ fwd
+    span = max(sx.max() - sx.min(), sy.max() - sy.min()) * 1.06
+    cx, cy = (sx.max() + sx.min()) / 2, (sy.max() + sy.min()) / 2
+    X = (sx - cx) / span * px + px / 2
+    Y = px / 2 - (sy - cy) / span * px
+    img = np.ones((px, px, 3)); zb = np.full((px, px), np.inf)
+    for k in range(len(t)):
+        x, y, z = X[k], Y[k], sz[k]
+        x0, x1 = max(int(x.min()), 0), min(int(x.max()) + 1, px - 1)
+        y0, y1 = max(int(y.min()), 0), min(int(y.max()) + 1, px - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        den = (y[1] - y[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (y[0] - y[2])
+        if abs(den) < 1e-9:
+            continue
+        a = ((y[1] - y[2]) * (gx - x[2]) + (x[2] - x[1]) * (gy - y[2])) / den
+        b = ((y[2] - y[0]) * (gx - x[2]) + (x[0] - x[2]) * (gy - y[2])) / den
+        g = 1 - a - b
+        zz = a * z[0] + b * z[1] + g * z[2]
+        sub = zb[y0:y1 + 1, x0:x1 + 1]
+        hit = (a >= -1e-4) & (b >= -1e-4) & (g >= -1e-4) & (zz < sub)
+        sub[hit] = zz[hit]
+        img[y0:y1 + 1, x0:x1 + 1][hit] = c[k]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig = plt.figure(figsize=(8, 8), dpi=110)
+    plt.imshow(img); plt.axis("off"); plt.title(title)
+    fig.savefig(path, bbox_inches="tight"); plt.close(fig)
+
+
+out = Path(__file__).resolve().parent.parent / "out" / "previews"
+grey, teal, coral, amber, violet = (0.62, 0.64, 0.66), (0.25, 0.65, 0.55), (0.85, 0.42, 0.25), (0.9, 0.68, 0.2), (0.6, 0.55, 0.85)
+render([(ring, grey), (d, teal)], out / "closed-front.png", 18, -60, "Closed, from the front")
+render([(ring, grey), (swing(d, p, end), teal)], out / "open.png", 25, -55, "Open against the stop")
+render([(d, teal), (g, coral)], out / "door-inside.png", 25, 50, "Door from the inside, gasket fitted")
+render([(d ^ box(-200, 200, -50, 50, -50, 95), teal)], out / "door-section.png", 35, 60,
+       "Door cut across the middle: thin panel, edge band, ribs and rails")
+render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails")
+
+# cut-away side views of the mechanism: remove the +X half of the sleeve
+cut = box(-200, 6, -300, 400, -200, 500)
+for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed)"),
+                         (45, "yoke-half", "Door half open"),
+                         (end, "yoke-open", "Door open, spool pushed out")):
+    arms, w_now, shift = yoke(ang)
+    R = 100.0
+    sy = min(-p.door_gap + R, -p.door_gap + R + shift + 2 * p.wedge_spool_clear)
+    spool_now = cyl_x(2 * R, -33.5, 33.5, sy, R) - cyl_x(2 * R - 8, -30.5, 30.5, sy, R) + cyl_x(60, -33.5, 33.5, sy, R)
+    scene = [(full ^ cut, grey), (swing(d, p, ang), teal), (arms, coral), (w_now, amber)]
+    if sy > 5:
+        scene.append((spool_now, violet))
+    render(scene, out / f"{name}.png", 8, 20, title)
+render([(base(p, p.base_reach), amber), (full, grey), (swing(d, p, end), teal)], out / "base-freestanding.png", 18, -55,
+       "Bottom bay locked on the free-standing base, door open")
+render([(base(p, p.base_reach), amber)], out / "base-top.png", 40, -60, "Free-standing base")
+render([(full ^ box(-200, 200, 0, 400, -40, 12), grey)], out / "feet-lock.png", -35, -125, "Feet from below: lock lugs, relief and pocket")
+unit3 = [(unit, grey), (below, teal), (left, coral)]
+render(unit3, out / "stacked.png", 20, -120, "Three bays: one below, one beside")
+print("previews written to", out)

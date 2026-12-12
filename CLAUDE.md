@@ -1,0 +1,8 @@
+# Working in this repo
+
+- Commit and push every change. One commit per change, with a short message saying what changed. Commits are authored from nicholas@alipaz.net (set as this repo's `user.email`).
+- The repo is public. Before committing photos, remove GPS location data from them. Do not commit other people's models without their license and credit in the project README and in `LICENSE.md`.
+- Each project folder uses `cad/` (sources), `out/` (printable files and previews) and `pictures/` (photos). Variants of a project are subfolders of `out/` and `pictures/`.
+- Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
+- Files saved from Bambu Studio can overwrite generated `.3mf` files in `out/`. Where a project has a build script, rebuild from `cad/` instead of editing the `.3mf` by hand.
+- `.venv/` folders are ignored. Keep `requirements.txt` current when a project's Python dependencies change.

@@ -1,0 +1,874 @@
+"""Filament dry bay: parametric model.
+
+Bay coordinates (door closed):
+  X  width, centred on 0
+  Y  depth, 0 = sealing face of the sleeve mouth, +Y goes into the bay
+  Z  up, 0 = bay floor
+
+Run:  .venv/bin/python cad/drybay.py
+Writes the seal-and-hinge test pieces to out/test-fit/.
+"""
+from dataclasses import dataclass
+from pathlib import Path
+import math
+
+import numpy as np
+import manifold3d as m3
+from manifold3d import Manifold, CrossSection, JoinType
+
+m3.set_circular_segments(72)
+
+
+@dataclass
+class P:
+    # ---- spool and bay interior
+    spool_d_max: float = 203.0   # largest spool diameter the bay accepts
+    inner_w: float = 84.0        # bay interior width
+    inner_h: float = 206.0       # bay interior height
+    inner_d: float = 210.0       # bay interior depth
+    r_in: float = 2.4            # interior corner radius
+
+    # ---- sleeve
+    wall: float = 0.84           # side, top and floor wall (two 0.42 mm lines)
+    back: float = 1.6            # back wall (first layers of the print)
+    flange: float = 5.86         # how far the mouth flange stands out from the wall (wall + flange = 6.7 sealing face)
+    flange_d: float = 5.0        # straight depth of the flange before its 45 degree chamfer
+
+    # ---- door
+    door_t: float = 4.0          # door thickness round its edge: gasket groove, hinge and magnets
+    panel_t: float = 2.0         # the door inside that edge band is a thinner panel
+    door_gap: float = 0.6        # door face to sealing face when closed (gasket fin is squeezed into this)
+    door_side_clear: float = 0.2 # door is this much narrower than the flange, each side
+
+    # ---- gasket (printed TPU ring; groove also takes 3 mm soft cord)
+    gasket_offset: float = 3.6   # groove centreline, measured outward from the bay interior
+    gasket_r: float = 6.0        # corner radius of the groove centreline
+    groove_w: float = 3.4
+    groove_depth: float = 1.8
+    gasket_base_w: float = 3.0
+    gasket_base_h: float = 1.0   # low base, so the lip has room in the groove to fold down
+    lip_t: float = 0.45          # one printed line: the lip seals by bending, not by being crushed
+    lip_squeeze: float = 0.4     # how far the closed door presses the lip's tip down
+    lip_root: float = -0.9       # lip centre at the base, across the groove (- = bay side); it leans 45 degrees outward
+
+    # ---- hinge (a length of 1.75 mm filament is the pin)
+    pin_hole: float = 2.2
+    knuckle: float = 4.6         # height of the hinge knuckles
+    hinge_drop: float = 1.2      # gap between flange underside and top of the sleeve lugs
+    heel: float = 8.0            # door extends this far below the pin; it is the open stop
+    heel_pad: float = 1.3        # raises the heel's stop face; sets the open angle
+    hinge_x_clear: float = 0.4
+    tab_w: float = 14.2          # width of each of the three door knuckles
+    lug_end_w: float = 11.7      # width of the sleeve lugs at the two outer ends
+
+    # ---- magnets (6 x 2 mm discs), two at the top
+    mag_d: float = 6.2
+    mag_depth: float = 2.3
+    mag_x: float = 14.0
+    mag_ear_w: float = 9.0
+    mag_ear_h: float = 6.3       # how far the magnet ears rise above the flange
+
+    # ---- door inside features
+    rib_h: float = 12.0          # side ribs: stiffen the door and act as side rails
+    rib_t: float = 2.0
+    rib_side_clear: float = 0.5
+    stop_top_clear: float = 1.5  # gap between the ceiling and the top of the ribs and pull box
+    ramp_len: float = 70.0       # ramp that bridges the drop from bay floor to open door
+    ramp_w: float = 72.0
+    rail_x: float = 10.0         # two stiffening rails down the middle, between any spool's flanges
+    rail_t: float = 2.0
+    # block across the top of the door, between the yoke arms. It holds the recessed finger
+    # pull, its lower face is the stop the spool rolls up against when the door is open, and
+    # the yoke arms pin into its ends.
+    block_h: float = 37.2
+    pull_w: float = 63.0         # width of the finger opening
+    pull_depth: float = 12.6     # finger pull depth from the outer face; see stop_h
+    pull_h: float = 29.2         # height of the finger pull including its walls
+    pull_wall: float = 1.6
+    stop_rise: float = 30.0      # top of the spool stop above the panel; about twice the drop the spool rolls down
+    stop_r: float = 100.0        # the stop's face follows a spool of this radius resting against it
+    stop_flat: float = 3.0       # flat crest on top of the stop
+    pull_base: float = 8.0       # the arm pivots sit in the middle of the block's lowest band of this height
+    hygro_bore: float = 42.4     # hole for a round mini hygrometer (same as the DryBox)
+    hygro_z: float = 143.0       # bore centre: on the centre line, just under the handle block
+    hygro_body: float = 12.0     # how deep the hygrometer reaches behind its bezel
+    hygro_collar: float = 6.0    # collar round the bore on the inside, for a longer push fit
+    hygro_collar_t: float = 2.0
+    spool_recess: float = 12.0   # a full spool's filament sits at least this far below the flange rims
+    spool_flange_t: float = 3.5
+
+    # ---- yoke: two flat arms pinned to the door and to the desiccant wedge
+    arm_t: float = 1.8
+    arm_h: float = 8.0
+    arm_clear: float = 0.4       # arm to rib, and arm to pull box / wedge
+    # The arm pivots are placed so the wedge never moves faster than the door gets out of the spool's
+    # way: a pivot near the top of the door pulls the wedge into the spool and pinches it against the door.
+    arm_pin_e: float = 7.0       # door pivot: distance into the bay from the hinge axis, door closed
+    arm_pin_h: float = 98.0      # door pivot: height above the hinge axis
+    pin_tab_t: float = 0.9       # tab on the door inboard of each arm: the pivot pin is held on both sides of the arm
+    arm_end_t: float = 1.0       # the arm is thinned to this at its door end, which makes the room for that tab
+    arm_end_r: float = 9.5       # ... within this distance of the door pivot
+    ear_r: float = 4.0           # flat round the pivot hole on the door's pivot ears
+    arm_hole: float = 2.3        # free-turning hole in the arm for 1.75 mm filament
+    arm_pin_press: float = 2.0   # tight hole in the door and wedge
+    arm_pin_depth: float = 8.0
+    wedge_pin_y: float = 193.0   # wedge pivot with the door closed
+    wedge_pin_z: float = 36.0
+    wedge_h: float = 45.0
+    wedge_wall: float = 0.84
+    wedge_back_clear: float = 1.0
+    wedge_spool_clear: float = 1.5
+    wedge_floor_clear: float = 0.3
+    lid_slot: float = 1.2        # vent slots in the wedge lid
+    lid_snap: float = 0.5        # ridge inside the wedge's back wall that the lid clicks under
+    lid_snap_gap: float = 0.6    # room between the lid's skirt and the back wall for that ridge
+    lid_snap_w: float = 30.0     # the catch runs this far along the middle of the back wall
+    arm_neck: float = 1.9        # the arm's wedge end is an open hook; its mouth is a little narrower than the pin
+    vent_slot: float = 1.2       # vent slots in the wedge's face and sides; narrow enough to hold 2 mm beads
+    vent_bar: float = 2.0        # solid strip between slots
+    vent_seg: float = 10.0       # longest slot on the sloped face; this puts one tie halfway up the lower slots
+    vent_tie: float = 1.6        # solid tie across the face between one row of slots and the next
+    vent_band: tuple = (24.0, 35.0)   # the face stays solid here, where the spool's rims press on it
+
+    # ---- stacking
+    col_gap: float = 0.3         # air gap between neighbouring flanges
+    foot_x: tuple = (29.0, 33.0)
+    foot_front: float = 6.8      # feet start this far behind the sealing face (clears the door heel)
+    channel_h: float = 3.0       # ribs on the roof that locate the feet of the bay above
+    channel_t: float = 1.8
+    channel_clear: float = 0.4
+    detent_y: float = 118.0
+    side_rail_z: tuple = (60.0, 160.0)
+    side_lip: float = 3.0
+    side_rail_len: float = 60.0  # hook rails only run this far forward from the back wall
+    foot_web: float = 0.84       # feet are hollow box ribs with walls this thick
+    foot_sole: float = 1.4
+    # drop-and-slide lock: dovetail lugs on the outer side of each foot slide forward under
+    # lips on the roof below (or on a base). A low bump on the roof snaps into the foot at the end.
+    lock_y: tuple = (22.0, 128.0)   # front edge of each lug / lip when locked
+    lock_len: float = 10.0
+    lock_slide: float = 16.0        # a bay is set down this far back, then pushed forward
+    lock_w: float = 2.4             # how far a lug stands out from the foot
+    lock_lug_h: float = 3.0
+    lock_gap: float = 2.8           # foot to the outer channel rib
+    lock_rib_h: float = 4.3
+    lock_play: float = 0.3          # vertical play of a lug under its lip
+    bump_h: float = 0.5
+    # base for the bottom row
+    base_t: float = 3.0
+    base_back: float = 146.0        # rear edge (Y)
+    base_reach: float = 100.0       # how far the free-standing base reaches in front of the mouth
+    base_screw: float = 4.5         # clearance for a 4 mm / #8 countersunk screw
+
+    # ---- derived
+    @property
+    def land(self):              # width of the sealing face
+        return self.wall + self.flange
+
+    @property
+    def flange_half(self):       # half width across the mouth flange
+        return self.inner_w / 2 + self.land
+
+    @property
+    def door_tabs(self):         # X ranges of the door's hinge knuckles; they follow the bay width
+        c = self.hinge_x_clear
+        o1 = self.flange_half - self.lug_end_w - c
+        o0 = o1 - self.tab_w
+        h = self.tab_w / 2 + c
+        return ((-o1, -o0), (-h, h), (o0, o1))
+
+    @property
+    def sleeve_lugs(self):       # X ranges of the sleeve's hinge lugs, between and outside the knuckles
+        c = self.hinge_x_clear
+        (_, a1), (b0, b1), (c0, _) = self.door_tabs
+        fh = self.flange_half
+        return ((-fh, -fh + self.lug_end_w), (a1 + c, b0 - c), (b1 + c, c0 - c), (fh - self.lug_end_w, fh))
+
+    @property
+    def hinge_y(self):           # pin axis sits mid-thickness of the door
+        return -(self.door_gap + self.door_t / 2)
+
+    @property
+    def hinge_z(self):
+        return -(self.land + self.hinge_drop + self.knuckle / 2)
+
+    @property
+    def lug_bottom(self):
+        return self.hinge_z - self.knuckle / 2
+
+    @property
+    def heel_bottom(self):
+        return self.hinge_z - self.heel
+
+    @property
+    def row_gap(self):           # clear space needed between one bay's bottom flange and the next bay's top flange
+        need_heel = -self.heel_bottom - self.land + 0.5
+        need_ear = -self.lug_bottom - self.land + self.mag_ear_h + 0.3
+        return max(need_heel, need_ear)
+
+    @property
+    def pitch_z(self):
+        return self.inner_h + 2 * self.land + self.row_gap
+
+    @property
+    def pitch_x(self):
+        return self.inner_w + 2 * self.land + self.col_gap
+
+    @property
+    def foot_h(self):            # feet reach from this bay's floor down to the roof of the bay below
+        return 2 * self.flange + self.row_gap
+
+    @property
+    def rib_x1(self):            # outer face of the door's side ribs
+        return self.inner_w / 2 - self.rib_side_clear
+
+    @property
+    def arm_x1(self):            # outer face of a yoke arm
+        return self.rib_x1 - self.rib_t - self.arm_clear
+
+    @property
+    def arm_x0(self):
+        return self.arm_x1 - self.arm_t
+
+    @property
+    def body_x(self):            # half width of the pull box and of the wedge body
+        return self.arm_x0 - self.arm_clear
+
+    @property
+    def pull_z0(self):           # bottom of the block = the spool stop face
+        return self.inner_h - self.stop_top_clear - self.block_h
+
+    @property
+    def panel_drop(self):        # the panel's inner face sits this far below the edge band's
+        return self.door_t - self.panel_t
+
+    @property
+    def stop_h(self):            # how far the handle block stands above the panel the spool rolls on
+        return self.pull_depth - self.panel_t + self.pull_wall
+
+    @property
+    def door_pin(self):          # (Y, Z) of the arm pivot on the door, door closed
+        return (self.hinge_y + self.arm_pin_e, self.hinge_z + self.arm_pin_h)
+
+    @property
+    def wedge_pin(self):
+        return (self.wedge_pin_y, self.wedge_pin_z)
+
+    @property
+    def arm_len(self):
+        (y0, z0), (y1, z1) = self.door_pin, self.wedge_pin
+        return math.hypot(y1 - y0, z1 - z0)
+
+
+# ------------------------------------------------------------------ helpers
+
+def rrect(x0, x1, z0, z1, r):
+    """Rounded rectangle cross-section."""
+    r = max(r, 0.01)
+    cs = CrossSection.square([x1 - x0 - 2 * r, z1 - z0 - 2 * r]).translate([x0 + r, z0 + r])
+    return cs.offset(r, JoinType.Round, 2.0, 96)
+
+
+def _tf(mf, rows):
+    return mf.transform(np.array(rows, dtype=float))
+
+
+def prism_xz(cs, y0, y1):
+    """Extrude an (X, Z) cross-section along Y from y0 to y1."""
+    return _tf(Manifold.extrude(cs, y1 - y0), [[1, 0, 0, 0], [0, 0, -1, y1], [0, 1, 0, 0]])
+
+
+def prism_yz(poly, x0, x1):
+    """Extrude a (Y, Z) polygon along X from x0 to x1."""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))
+    if area < 0:                          # manifold wants counter-clockwise outlines
+        poly = poly[::-1]
+    cs = CrossSection([poly])
+    return _tf(Manifold.extrude(cs, x1 - x0), [[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+
+
+def cyl_x(d, x0, x1, y, z):
+    return _tf(Manifold.cylinder(x1 - x0, d / 2), [[0, 0, 1, x0], [1, 0, 0, y], [0, 1, 0, z]])
+
+
+def cyl_y(d, y0, y1, x, z):
+    return _tf(Manifold.cylinder(y1 - y0, d / 2), [[1, 0, 0, x], [0, 0, -1, y1], [0, 1, 0, z]])
+
+
+def union(parts):
+    out = parts[0]
+    for q in parts[1:]:
+        out = out + q
+    return out
+
+
+# ------------------------------------------------------------------ sleeve
+
+def sleeve(p: P, depth=None):
+    """The one-piece tub. depth=None gives the full sleeve with its back wall;
+    a number gives just the first `depth` mm of the mouth (open-ended test ring)."""
+    W, H, t, f = p.inner_w, p.inner_h, p.wall, p.flange
+    wall_cs = rrect(-W / 2 - t, W / 2 + t, -t, H + t, p.r_in + t)
+    flange_cs = rrect(-W / 2 - t - f, W / 2 + t + f, -t - f, H + t + f, p.r_in + t + f)
+    cavity_cs = rrect(-W / 2, W / 2, 0, H, p.r_in)
+
+    y_end = p.inner_d + p.back
+    parts = [prism_xz(wall_cs, 0, y_end), prism_xz(flange_cs, 0, p.flange_d)]
+    # 45 degree chamfer behind the flange so it prints mouth-up without supports
+    parts.append(Manifold.batch_hull([
+        prism_xz(flange_cs, p.flange_d - 0.01, p.flange_d),
+        prism_xz(wall_cs, p.flange_d + f - 0.01, p.flange_d + f),
+    ]))
+
+    # hinge lugs hanging below the bottom flange
+    front = -(p.door_gap + p.door_t)
+    lb, lt = p.lug_bottom, p.lug_bottom + p.knuckle
+    back_y = p.flange_d + (-t - lb)       # where the 45 degree back face meets the wall
+    # the part in front of the sealing face is a round knuckle so the door edge can swing past it
+    r = p.knuckle / 2
+    arc = [(p.hinge_y + r * math.cos(a), p.hinge_z + r * math.sin(a))
+           for a in np.linspace(math.pi / 2, 3 * math.pi / 2, 25)]
+    lug_poly = [(p.flange_d, lb), (back_y, -t), (0, -t), (0, lt)] + arc
+    for x0, x1 in p.sleeve_lugs:
+        parts.append(prism_yz(lug_poly, x0, x1))
+
+    # magnet ears above the top flange
+    top = H + p.land
+    ear_poly = [(0, H + t), (0, top + p.mag_ear_h), (p.flange_d, top + p.mag_ear_h),
+                (p.flange_d + p.mag_ear_h + f, H + t)]
+    for sx in (-1, 1):
+        parts.append(prism_yz(ear_poly, sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2))
+
+    cuts = []
+    if depth is None:
+        stack_parts, cuts = stacking(p, y_end)
+        parts += stack_parts
+
+    s = union(parts)
+    for c in cuts:
+        s -= c
+    s -= prism_xz(cavity_cs, -30, p.inner_d)
+    s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    for sx in (-1, 1):
+        s -= cyl_y(p.mag_d, -0.01, p.mag_depth, sx * p.mag_x, mag_z(p))
+    if depth is not None:
+        s = s ^ box(-200, 200, -50, depth, -200, 500)
+    return s
+
+
+def stacking(p: P, y_end):
+    """Feet, roof channels and side hook rails. Everything runs straight from the back wall
+    towards the mouth, so it prints mouth-up without supports. Bays are assembled by
+    lowering each one into place: feet drop into the channels of the bay below and the
+    left-hand hook rail drops over the right-hand rail of the neighbour."""
+    W, H, t, f = p.inner_w, p.inner_h, p.wall, p.flange
+    parts, cuts = [], []
+    zb = -t - p.foot_h                    # underside of the feet = roof of the bay below
+    y0 = p.flange_d + f + 0.3
+    # feet: the toe follows the chamfer of the flange below, which stops the bay sliding forward
+    toe = y0 - p.foot_front
+    foot_poly = [(p.foot_front, -t), (p.foot_front, zb + toe), (y0, zb), (y_end, zb), (y_end, -t)]
+    dy, e = p.detent_y, 0.7
+    # under the sole: a relief the roof bump travels in while the bay slides forward, a short
+    # ridge it has to snap over, then the pocket it rests in when the bay is locked
+    relief = [(dy - p.lock_slide - 1.4, zb - 0.01), (dy - p.lock_slide - 0.7, zb + e),
+              (dy - 2.7, zb + e), (dy - 2.0, zb - 0.01)]
+    pocket = [(dy - 0.4, zb - 0.01), (dy + 0.3, zb + e), (dy + 2.7, zb + e), (dy + 3.4, zb - 0.01)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * p.foot_x[0], sx * p.foot_x[1]))
+        eo = sx * p.foot_x[1]             # outer side of the foot
+        parts.append(prism_yz(foot_poly, a, b))
+        for cut in (relief, pocket):
+            cuts.append(prism_yz(cut, a - 0.01, b + 0.01))
+        # hollow the foot: open at the back (the bed side), closed at the toe
+        cuts.append(box(a + p.foot_web, b - p.foot_web, y0 + 1.0, y_end + 1, zb + p.foot_sole, -t))
+        for yl in p.lock_y:
+            lug = [(-0.01, 0.0), (p.lock_w, 0.0), (p.lock_w, 0.6), (-0.01, p.lock_lug_h)]
+            parts.append(_tapered(lug, eo, sx, zb, yl, p.lock_len, p.lock_w, (-0.01, 0.0)))
+    parts += seat(p, H + t, y0 + 0.2, y_end)
+    # side hook rails
+    xw = W / 2 + t                        # outer face of the side wall
+    gap = 2 * f + p.col_gap               # wall-to-wall distance between neighbours
+    lip, web = p.side_lip, 2.0
+    r0 = max(y0, y_end - p.side_rail_len)
+    for z in p.side_rail_z:
+        # right side: lip points up
+        parts.append(box(xw - 0.01, xw + 6.5, r0, y_end, z - web, z))
+        parts.append(box(xw + 4.5, xw + 6.5, r0, y_end, z - 0.01, z + lip))
+        # left side: lip points down and hooks behind the neighbour's lip
+        reach = gap - 2.0                 # its lip sits 2.0 from the neighbour's wall
+        parts.append(box(-xw - reach, -xw + 0.01, r0, y_end, z + lip + 0.4, z + lip + 0.4 + web))
+        parts.append(box(-xw - reach, -xw - reach + 2.0, r0, y_end, z + 0.4, z + lip + 0.41))
+    return parts, cuts
+
+
+def _xz(pts, y0, y1):
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+    if area < 0:
+        pts = pts[::-1]
+    return prism_xz(CrossSection([pts]), y0, y1)
+
+
+def _tapered(profile, x_ref, sx, z_ref, yl, length, taper, root_u):
+    """A lug or lip: `profile` is (distance outward from x_ref, height above z_ref). It runs from
+    yl for `length`, then tapers back to nothing over `taper` so that its rear end, which faces
+    the bed when a sleeve is printed mouth-up, is a 45 degree slope."""
+    pts = [(x_ref + sx * u, z_ref + z) for u, z in profile]
+    zs = [z_ref + z for _, z in profile]
+    xr = sorted((x_ref + sx * root_u[0], x_ref + sx * root_u[1]))
+    if xr[1] - xr[0] < 0.01:
+        xr[1] = xr[0] + 0.01
+    sliver = box(xr[0], xr[1], yl + length + taper - 0.01, yl + length + taper, min(zs), max(zs))
+    return Manifold.batch_hull([_xz(pts, yl, yl + length), sliver])
+
+
+def seat(p: P, top, y_a, y_b):
+    """What a bay's feet lock into, standing on a surface at Z = top: a low inner rib and a taller
+    outer rib for each foot, hold-down lips on the outer rib, and the snap bump."""
+    parts = []
+    dy = p.detent_y
+    bump = [(dy, top - 0.01), (dy + p.bump_h, top + p.bump_h), (dy + 3.0 - p.bump_h, top + p.bump_h), (dy + 3.0, top - 0.01)]
+    lip0 = 0.6 + p.lock_play - (p.lock_gap - p.lock_w)      # lip underside height at the rib
+    for sx in (-1, 1):
+        ei, eo = sx * p.foot_x[0], sx * p.foot_x[1]
+        xi = sorted((ei - sx * p.channel_clear, ei - sx * (p.channel_clear + p.channel_t)))
+        xo = sorted((eo + sx * p.lock_gap, eo + sx * (p.lock_gap + p.channel_t)))
+        parts.append(box(xi[0], xi[1], y_a, y_b, top - 0.01, top + p.channel_h))
+        parts.append(box(xo[0], xo[1], y_a, y_b, top - 0.01, top + p.lock_rib_h))
+        g = p.lock_gap + 0.01
+        lip = [(g, lip0), (p.channel_clear, lip0 + g - p.channel_clear), (p.channel_clear, p.lock_rib_h), (g, p.lock_rib_h)]
+        for yl in p.lock_y:
+            parts.append(_tapered(lip, eo, sx, top, yl, p.lock_len, p.lock_gap - p.channel_clear, (p.lock_gap, g)))
+        a, b = sorted((ei, eo))
+        parts.append(prism_yz(bump, a + 0.5, b - 0.5))
+    return parts
+
+
+def base(p: P, reach=None):
+    """Bottom-row base. The lowest bay locks onto it exactly as it would onto another bay. Flat
+    underside for mounting tape, countersunk holes for screws. With `reach` it also runs forward
+    under the open door so that a free-standing bay cannot tip when the spool rolls out."""
+    top = -p.wall - p.foot_h
+    z0 = top - p.base_t
+    y0 = p.flange_d + p.flange + 0.3
+    front = -reach if reach else -6.0
+    back = p.base_back
+    half = p.inner_w / 2 + p.land
+    f = p.flange
+    parts, ties = [], [front + 9.0, back - 9.0]
+    if reach:
+        ties.append(60.0)
+    rail = (p.foot_x[0] - p.channel_clear - p.channel_t - 3.0, p.foot_x[1] + p.lock_gap + p.channel_t + 3.0)
+    stop = [(0.0, top - 0.01), (0.0, top + f), (p.flange_d, top + f), (p.flange_d + f, top - 0.01)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * rail[0], sx * rail[1]))
+        parts.append(box(a, b, front, back, z0, top))
+        parts.append(prism_yz(stop, a, b))          # stands in for the flange of a bay below
+    for y in ties:
+        parts.append(box(-half, half, y - 9.0, y + 9.0, z0, top))
+    parts += seat(p, top, y0 + 0.2, back)
+    m = union(parts)
+    for y in ties:
+        m -= Manifold.cylinder(p.base_t + 2, p.base_screw / 2).translate([0, y, z0 - 1])
+        m -= Manifold.cylinder(2.3, p.base_screw / 2, p.base_screw / 2 + 2.3).translate([0, y, top - 2.29])
+    return m
+
+
+def mag_z(p: P):
+    # lowest position that keeps a 0.5 mm wall between the pocket and the gasket groove
+    return p.inner_h + p.gasket_offset + p.groove_w / 2 + 0.5 + p.mag_d / 2
+
+
+# ------------------------------------------------------------------ door
+
+def gasket_path(p: P, half_w, shift=0.0):
+    """Ring cross-section following the gasket centreline (moved outward by shift), 2*half_w wide."""
+    o = p.gasket_offset + shift
+    x0, x1, z0, z1 = -p.inner_w / 2 - o, p.inner_w / 2 + o, -o, p.inner_h + o
+    outer = rrect(x0 - half_w, x1 + half_w, z0 - half_w, z1 + half_w, p.gasket_r + shift + half_w)
+    inner = rrect(x0 + half_w, x1 - half_w, z0 + half_w, z1 - half_w, p.gasket_r + shift - half_w)
+    return outer - inner
+
+
+def door(p: P):
+    W, H = p.inner_w, p.inner_h
+    yi = -p.door_gap                      # inner face
+    yo = -(p.door_gap + p.door_t)         # outer face
+    half = p.inner_w / 2 + p.land - p.door_side_clear
+    top = H + p.land
+    plate_bottom = -p.land - 0.5
+
+    outline = rrect(-half, half, plate_bottom, top, p.r_in + p.land)
+    for x0, x1 in p.door_tabs:            # hinge knuckles with the stop heel below
+        outline += CrossSection.square([x1 - x0, plate_bottom + 1 - p.heel_bottom]).translate([x0, p.heel_bottom])
+    for sx in (-1, 1):                    # magnet ears
+        outline += CrossSection.square([p.mag_ear_w, p.mag_ear_h + 1]).translate(
+            [sx * p.mag_x - p.mag_ear_w / 2, top - 1])
+    d = prism_xz(outline, yo, yi)
+    # Inside the edge band the door is a thin panel. A thick slab curls off the bed as its upper
+    # layers shrink; a thin one bends with the bed and stays stuck, and the ribs added below make
+    # it stiff again. The spool rolls on this panel when the door is open.
+    yp = yi - p.panel_drop
+    inset = p.rib_side_clear + p.rib_t    # the panel runs out to the inner faces of the side ribs
+    d -= prism_xz(rrect(-W / 2 + inset, W / 2 - inset, inset, H - inset, 2.0), yp, yi + 1)
+
+    # the sleeve lugs need the door cut away in front of them
+    for x0, x1 in p.sleeve_lugs:
+        d -= box(x0 - p.hinge_x_clear, x1 + p.hinge_x_clear, yo - 1, yi + 1,
+                 p.heel_bottom - 1, p.lug_bottom + p.knuckle + 0.7)
+
+    add = []
+    # heel pad: the face that meets the flange underside when the door is open
+    for x0, x1 in p.door_tabs:
+        add.append(box(x0, x1, yi - 0.01, yi + p.heel_pad, p.heel_bottom, p.hinge_z - 1.0))
+    # side ribs
+    rx1 = p.rib_x1
+    rib_top = H - p.stop_top_clear
+    for sx in (-1, 1):
+        a, b = sorted((sx * rx1, sx * (rx1 - p.rib_t)))
+        add.append(box(a, b, yi - 0.01, yi + p.rib_h, 1.0, rib_top))
+    # ramp near the hinge
+    drop = open_surface_drop(p)
+    add.append(prism_yz([(yp - 0.01, 0.6), (yi + drop, 0.6), (yp - 0.01, p.ramp_len)],
+                        -p.ramp_w / 2, p.ramp_w / 2))
+    # box behind the finger pull
+    pz1 = rib_top
+    pz0 = pz1 - p.pull_h
+    bx = p.body_x
+    add.append(box(-bx, bx, yp - 0.01, yp + p.stop_h, p.pull_z0, pz1))
+    # spool stop on top of the block. The spool arrives with the energy of its roll down from the bay
+    # floor, so a stop no taller than that drop gets rolled over. Its face is the outline of a spool
+    # at rest, so the rims land on a curve instead of a corner.
+    R = p.stop_r
+    zc = p.pull_z0 - math.sqrt(R ** 2 - (R - p.stop_h) ** 2)
+    z_top = zc + math.sqrt(R ** 2 - (R - p.stop_rise) ** 2)
+    face = [(yp + R - math.sqrt(R ** 2 - (z - zc) ** 2), z) for z in np.linspace(p.pull_z0, z_top, 24)]
+    add.append(prism_yz([(yp + p.stop_h - 0.01, p.pull_z0)] + face
+                        + [(yp + p.stop_rise, z_top + p.stop_flat), (yp + p.stop_h - 0.01, pz1)], -bx, bx))
+    # two rails down the middle join the ramp to the hygrometer collar; they are as tall as the collar
+    for sx in (-1, 1):
+        a, b = sorted((sx * (p.rail_x - p.rail_t / 2), sx * (p.rail_x + p.rail_t / 2)))
+        add.append(box(a, b, yp - 0.01, yi + p.hygro_collar, 10.0, p.hygro_z - 15.0))
+    d = d + union(add)
+
+    # finger pull: opens on the outer face, undercut at 45 degrees along its upper edge
+    cav_back = yo + p.pull_depth
+    cz0, cz1 = pz0 + p.pull_wall, pz1 - p.pull_wall
+    under = 8.0
+    fx0, fx1 = -p.pull_w / 2, p.pull_w / 2
+    d -= prism_yz([(yo - 1, cz0), (cav_back, cz0), (cav_back, cz1), (yo + under, cz1), (yo - 1, cz1 - under - 1)],
+                  fx0, fx1)
+    # hygrometer: pushed in from the front, sensing the bay through the open back of the bore
+    d += cyl_y(p.hygro_bore + 2 * p.hygro_collar_t, yp - 0.01, yi + p.hygro_collar, 0, p.hygro_z)
+    d -= cyl_y(p.hygro_bore, yo - 1, yi + 30, 0, p.hygro_z)
+    # gasket groove
+    d -= prism_xz(gasket_path(p, p.groove_w / 2), yi - p.groove_depth, yi + 1)
+    # yoke arm pivots: a filament pin goes in through the rib, through the arm, into the pull box
+    py, pz = p.door_pin
+    # The pin is pressed into the side rib on one side of the arm and into a thin tab on the other,
+    # so the arm cannot slide off it. The tab stands outboard of the handle block's side face, in
+    # space made by thinning the arm's end, so it takes nothing from the spool's side play. A pivot
+    # set further into the bay than the rib is tall gets an ear that grows out of the rib.
+    y_rib = yi + p.rib_h
+    half = p.ear_r + (py + p.ear_r - y_rib)
+    ear = [(y_rib - 0.01, pz - half), (py + p.ear_r, pz - p.ear_r), (py + p.ear_r, pz + p.ear_r), (y_rib - 0.01, pz + half)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * (rx1 - p.rib_t), sx * rx1))
+        if py + p.ear_r > y_rib:
+            d += prism_yz(ear, a, b)
+        d -= cyl_x(p.arm_pin_press, a - 0.1, b + 0.1, py, pz)
+        a, b = sorted((sx * bx, sx * (bx + p.pin_tab_t)))
+        d += prism_yz([(yp - 0.01, pz - 6.0), (py + 1.5, pz - 6.0), (py + 4.0, pz - 3.5), (py + 4.0, pz + 3.5),
+                       (py + 1.5, pz + 6.0), (yp - 0.01, pz + 6.0)], a, b)
+        d -= cyl_x(p.arm_pin_press, a - 0.1, b + 0.1, py, pz)
+    # pin hole and magnet pockets
+    d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    for sx in (-1, 1):
+        d -= cyl_y(p.mag_d, yi - p.mag_depth, yi + 1, sx * p.mag_x, mag_z(p))
+    return d
+
+
+def open_surface_drop(p: P):
+    """How far below the bay floor the door's inner face sits when open 90 degrees."""
+    return -(p.hinge_z + (-p.door_gap - p.hinge_y))
+
+
+def gasket(p: P):
+    yi = -p.door_gap
+    floor = yi - p.groove_depth
+    base = prism_xz(gasket_path(p, p.gasket_base_w / 2), floor, floor + p.gasket_base_h)
+    # A thin lip leaning 45 degrees outward. A solid upright fin has to be crushed to close the door,
+    # which takes far more force than two small magnets give and bows the door between them; a
+    # leaning lip only has to bend. It is built in thin steps, the way it prints.
+    y0 = floor + p.gasket_base_h
+    rise = (yi - y0) + p.door_gap + p.lip_squeeze
+    n = max(1, round(rise / 0.1))
+    dy = rise / n
+    half = p.lip_t / math.sin(math.radians(45)) / 2
+    lip = [prism_xz(gasket_path(p, half, p.lip_root + (i + 0.5) * dy), y0 + i * dy - 0.01, y0 + (i + 1) * dy)
+           for i in range(n)]
+    return base + union(lip)
+
+
+# ------------------------------------------------------------------ yoke
+
+def arm(p: P, a, b, side=1):
+    """One flat arm between pivot points a and b (each a (Y, Z) pair). side=+1 is the +X arm."""
+    (y0, z0), (y1, z1) = a, b
+    ang = math.atan2(z1 - z0, y1 - y0)
+    r = p.arm_h / 2
+    pts = [(y1 + r * math.cos(t), z1 + r * math.sin(t)) for t in np.linspace(ang - math.pi / 2, ang + math.pi / 2, 19)]
+    pts += [(y0 + r * math.cos(t), z0 + r * math.sin(t)) for t in np.linspace(ang + math.pi / 2, ang + 3 * math.pi / 2, 19)]
+    x0, x1 = sorted((side * p.arm_x0, side * p.arm_x1))
+    m = prism_yz(pts, x0, x1)
+    for y, z in (a, b):
+        m -= cyl_x(p.arm_hole, x0 - 1, x1 + 1, y, z)
+    # the door end is thinner on its inboard face, to pass between the side rib and the door's pivot tab
+    ring = [(y0 + p.arm_end_r * math.cos(t), z0 + p.arm_end_r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 49)[:-1]]
+    c0, c1 = sorted((side * (p.arm_x0 - 0.5), side * (p.arm_x1 - p.arm_end_t)))
+    m -= prism_yz(ring, c0, c1)
+    # The wedge end is an open hook: a mouth runs from the hole out through the arm's lower edge, so
+    # the arm lifts off the wedge's pin and the wedge comes out for refilling. Push and pull act
+    # along the arm, across the mouth, so they cannot unhook it.
+    dy, dz = math.sin(ang), -math.cos(ang)            # square to the arm, towards its lower edge
+    n = p.arm_neck / 2
+    ty, tz = math.cos(ang), math.sin(ang)
+    far = r + 1.0
+    m -= prism_yz([(y1 - ty * n, z1 - tz * n), (y1 + ty * n, z1 + tz * n),
+                   (y1 + ty * n + dy * far, z1 + tz * n + dz * far), (y1 - ty * n + dy * far, z1 - tz * n + dz * far)],
+                  x0 - 1, x1 + 1)
+    return m
+
+
+def wedge_profile(p: P):
+    """(Y, Z) outline of the wedge with the door closed. Its sloped face is a 45 degree plane
+    that sits just behind the largest spool."""
+    R = p.spool_d_max / 2
+    yc, zc = -p.door_gap + R, R           # spool centre when it rests against the door
+    k = yc - zc + math.sqrt(2) * (R + p.wedge_spool_clear)   # face is the line Z = Y - k
+    back = p.inner_d - p.wedge_back_clear
+    zf = p.wedge_floor_clear
+    toe = 2.0
+    return [(k + toe, zf), (back, zf), (back, p.wedge_h), (k + p.wedge_h, p.wedge_h), (k + toe, toe)], k
+
+
+def wedge(p: P):
+    """Desiccant box that sits in the back-bottom corner and pushes the spool out."""
+    prof, k = wedge_profile(p)
+    bx, w = p.body_x, p.wedge_wall
+    back = p.inner_d - p.wedge_back_clear
+    zf = p.wedge_floor_clear
+    body = prism_yz(prof, -bx, bx)
+    # cavity: same shape set in by the wall thickness, open at the top
+    kin = k + w * math.sqrt(2)
+    cav = [(kin + zf + w, zf + w), (back - w, zf + w), (back - w, p.wedge_h + 1),
+           (kin + p.wedge_h + 1, p.wedge_h + 1)]
+    wy, wz = p.wedge_pin
+    m = body - prism_yz(cav, -bx + w, bx - w)
+    for sx in (-1, 1):
+        # solid boss for the arm pin
+        a, b = sorted((sx * (bx - p.arm_pin_depth - 1.5), sx * (bx - 0.01)))
+        boss = prism_yz([(wy - 6, zf), (wy + 6, zf), (wy + 6, wz + 6), (wy - 6, wz + 6)], a, b) ^ body
+        m += boss
+        # the pin hole goes right through the boss, so a pin that snaps off flush can be pushed
+        # on into the wedge with the next piece of filament
+        a, b = sorted((sx * (bx - p.arm_pin_depth - 1.6), sx * (bx + 0.1)))
+        m -= cyl_x(p.arm_pin_press, a, b, wy, wz)
+        # skid below the arm keeps the wedge centred between the walls; it starts behind the sloped face
+        # (45 degree underside: clears the rounded floor corner and prints without supports)
+        xo = p.inner_w / 2 - 0.4
+        pts = [(bx - 0.01, zf), (xo, zf + xo - bx), (xo, 17.0), (bx - 0.01, 17.0)]
+        pts = [(sx * x, z) for x, z in pts]
+        if sx < 0:
+            pts = pts[::-1]
+        m += prism_xz(CrossSection([pts]), k + 17.0 + 1.0, back)
+    # Vents. The sloped face looks straight at the spool, so most of the openings go there: slots
+    # running up the slope, so each one closes with a bridge only as wide as the slot.
+    s, pitch = p.vent_slot, p.vent_slot + p.vent_bar
+    toe = prof[-1][1]
+    xmax = bx - p.arm_pin_depth - 3.0
+    n = int((2 * xmax + p.vent_bar) // pitch)
+    x0 = -(n * pitch - p.vent_bar) / 2
+    cuts = []
+    rows = []
+    for za, zb in ((toe + 2.0, p.vent_band[0]), (p.vent_band[1], p.wedge_h - 4.0)):
+        nr = max(1, round((zb - za + p.vent_tie) / (p.vent_seg + p.vent_tie)))
+        seg = (zb - za - (nr - 1) * p.vent_tie) / nr
+        rows += [(za + j * (seg + p.vent_tie), za + j * (seg + p.vent_tie) + seg) for j in range(nr)]
+    for za, zb in rows:
+        slab = [(k + za - 0.3, za), (kin + za + 0.3, za), (kin + zb + 0.3, zb), (k + zb - 0.3, zb)]
+        cuts += [prism_yz(slab, x0 + i * pitch, x0 + i * pitch + s) for i in range(n)]
+    # upright slots in both side walls, above the arms and skids
+    y = kin + 22.0 + 6.0
+    while y + s < back - w - 2.0:
+        zt = min(p.wedge_h - 4.0, y - kin - 1.5)
+        for sx in (-1, 1):
+            a, b = sorted((sx * (bx - w - 0.3), sx * (bx + 0.3)))
+            cuts.append(box(a, b, y, y + s, 22.0, zt))
+        y += pitch
+    m = m - union(cuts)
+    # lid catch: a small ridge inside the back wall (45 degree underside, prints without supports),
+    # and a notch beside it in the top of the wall to get a fingernail under the lid
+    top, yw = p.wedge_h, back - w
+    ridge = [(yw + 0.01, top - 0.2), (yw - p.lid_snap, top - 0.2 - p.lid_snap), (yw - p.lid_snap, top - 0.4 - p.lid_snap),
+             (yw + 0.01, top - 0.4 - 2 * p.lid_snap)]
+    m += prism_yz(ridge, -p.lid_snap_w / 2, p.lid_snap_w / 2)
+    m -= box(p.lid_snap_w / 2 + 5.0, p.lid_snap_w / 2 + 17.0, yw - 0.01, back + 0.01, top - 1.6, top + 1)
+    return m
+
+
+def wedge_lid(p: P):
+    """Vented lid: a plate that rests on the wedge's flat top with a skirt that drops inside."""
+    prof, k = wedge_profile(p)
+    bx, w = p.body_x, p.wedge_wall
+    back = p.inner_d - p.wedge_back_clear
+    y0 = k + p.wedge_h                     # front edge of the flat top
+    top = p.wedge_h
+    plate = box(-bx, bx, y0, back, top, top + 1.2)
+    c = 0.25
+    kin = k + w * math.sqrt(2)
+    sy0, sy1 = kin + top + c + 0.6, back - w - p.lid_snap_gap
+    skirt = box(-bx + w + c, bx - w - c, sy0, sy1, top - 3.0, top + 0.01) \
+        - box(-bx + w + c + 1.2, bx - w - c - 1.2, sy0 + 1.2, sy1 - 1.2, top - 4.0, top + 0.02)
+    m = plate + skirt
+    # Holding the lid on: a toe along the front of the skirt tucks under the sloped wall, and a bump
+    # on the back of the skirt clicks under the ridge in the wedge's back wall. Fit it toe first,
+    # then press the back down; lift the back at the notch to open it.
+    tip = kin + top - 2.6
+    m += prism_yz([(sy0 + 0.01, top - 3.0), (tip, top - 3.0), (sy0 + 0.01, top - 3.0 + (sy0 - tip))],
+                  -bx + w + c + 4.0, bx - w - c - 4.0)
+    bump = [(sy1 - 0.01, top - 0.95), (sy1 + 0.45, top - 1.4), (sy1 + 0.45, top - 1.65), (sy1 - 0.01, top - 2.1)]
+    m += prism_yz(bump, -p.lid_snap_w / 2 + 2.0, p.lid_snap_w / 2 - 2.0)
+    x = -bx + w + 4.0
+    while x + p.lid_slot < bx - w - 4.0:
+        m -= box(x, x + p.lid_slot, sy0 + 2.2, sy1 - 2.2, top - 1, top + 2)
+        x += p.lid_slot + 2.4
+    return m
+
+
+def yoke_at(p: P, deg):
+    """Where the yoke sits for a given door angle: returns (door pin, wedge pin, wedge shift along Y)."""
+    py, pz = p.door_pin
+    u, v = py - p.hinge_y, pz - p.hinge_z
+    a = math.radians(deg)
+    dy = p.hinge_y + u * math.cos(a) - v * math.sin(a)
+    dz = p.hinge_z + u * math.sin(a) + v * math.cos(a)
+    wz = p.wedge_pin_z
+    wy = dy + math.sqrt(p.arm_len ** 2 - (wz - dz) ** 2)
+    return (dy, dz), (wy, wz), wy - p.wedge_pin_y
+
+
+# ------------------------------------------------------------------ motion and print placement
+
+def swing(part, p: P, deg):
+    """Rotate a door-mounted part about the hinge pin. Positive opens the door."""
+    return part.translate([0, -p.hinge_y, -p.hinge_z]).rotate([deg, 0, 0]).translate([0, p.hinge_y, p.hinge_z])
+
+
+def to_print_sleeve(s, depth):
+    # mouth up, cut face (or back wall) on the bed
+    return _tf(s, [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, depth]])
+
+
+def to_print_flat(d, y_bed):
+    # the face at Y = y_bed goes on the bed, inner features point up
+    return _tf(d, [[-1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, -y_bed]])
+
+
+def save_stl(mf, path):
+    import trimesh
+    mesh = mf.to_mesh()
+    tm = trimesh.Trimesh(vertices=np.asarray(mesh.vert_properties)[:, :3],
+                         faces=np.asarray(mesh.tri_verts), process=False)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tm.export(path)
+    return tm
+
+
+def size(mf):
+    b = mf.bounding_box()
+    return tuple(round(b[i + 3] - b[i], 1) for i in range(3))
+
+
+def plate(columns, path, gap=8.0, bed=256.0):
+    """Lay parts out on one plate and save as 3MF. `columns` is a list of columns, left to right;
+    each column is a list of (name, part) stacked front to back. The layout is centred on a
+    square bed of side `bed` whose origin is its front left corner, as Bambu Studio expects."""
+    import trimesh
+    scene = trimesh.Scene()
+    widths = [max(m.bounding_box()[3] - m.bounding_box()[0] for _, m in col) for col in columns]
+    total = sum(widths) + gap * (len(columns) - 1)
+    depth = 0.0
+    x = bed / 2 - total / 2
+    for col, w in zip(columns, widths):
+        col_depth = sum(m.bounding_box()[4] - m.bounding_box()[1] for _, m in col) + gap * (len(col) - 1)
+        depth = max(depth, col_depth)
+        y = bed / 2 - col_depth / 2
+        for name, mf in col:
+            b = mf.bounding_box()
+            placed = mf.translate([x - b[0], y - b[1], -b[2]])
+            mesh = placed.to_mesh()
+            scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
+                                               np.asarray(mesh.tri_verts), process=False), geom_name=name)
+            y += (b[4] - b[1]) + gap
+        x += w + gap
+    path.parent.mkdir(parents=True, exist_ok=True)
+    scene.export(path)
+    return round(total, 1), round(depth, 1)
+
+
+def to_print_arm(p: P, side=1):
+    """An arm lying flat, outboard face on the bed. The two arms are mirror images (side=+1 is the
+    +X arm): each is thinned at its door end on the face that looks at the spool."""
+    a = arm(p, (0.0, 0.0), (p.arm_len, 0.0), side=side).translate([-side * p.arm_x1, 0, 0])
+    return _tf(a, [[0, 0, side, 0], [0, 1, 0, 0], [-side, 0, 0, 0]])   # length along the bed's Y
+
+
+def to_print_lid(p: P, m):
+    return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, p.wedge_h + 1.2]])   # plate down, skirt up
+
+
+if __name__ == "__main__":
+    p = P()
+    root = Path(__file__).resolve().parent.parent / "out"
+    y_end = p.inner_d + p.back
+
+    # --- seal-and-hinge test pieces
+    ring_depth = 30.0
+    test = {
+        "test-sleeve-mouth": to_print_sleeve(sleeve(p, ring_depth), ring_depth),
+        "test-door": to_print_flat(door(p), -(p.door_gap + p.door_t)),
+        "test-gasket-tpu": to_print_flat(gasket(p), -(p.door_gap + p.groove_depth)),
+    }
+    for name, mf in test.items():
+        save_stl(mf, root / "test-fit" / f"{name}.stl")
+    plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
+
+    # --- full bay
+    bay = {
+        "sleeve": to_print_sleeve(sleeve(p), y_end),
+        "door": test["test-door"],
+        "yoke-arm-right": to_print_arm(p, 1),
+        "yoke-arm-left": to_print_arm(p, -1),
+        "wedge": wedge(p),
+        "wedge-lid": to_print_lid(p, wedge_lid(p)),
+        "gasket-tpu": test["test-gasket-tpu"],
+    }
+    bay["base-freestanding"] = base(p, p.base_reach)
+    bay["base-fixed"] = base(p)
+    for name, mf in bay.items():
+        save_stl(mf, root / "bay" / f"{name}.stl")
+        print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
+    print("plate 1 footprint", plate([[("sleeve", bay["sleeve"])]], root / "bay" / "plate-1-sleeve.3mf"))
+    print("plate 2 footprint", plate(
+        [[("door", bay["door"])], [("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
+         [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
+        root / "bay" / "plate-2-door-and-yoke.3mf"))
+    print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
+                                     root / "bay" / "plate-3-base-freestanding.3mf"))
+    plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
+    print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")

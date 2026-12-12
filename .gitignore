@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Superseded versions of generated files; git history keeps old versions instead
+archive/
+
+# Bambu Studio command-line output
+result.json
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Reference file from someone else's model, not part of this repo
+/obj_13_Action bucket.stl_2.stl

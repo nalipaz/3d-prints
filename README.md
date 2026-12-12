@@ -1,0 +1,31 @@
+# 3D prints
+
+Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
+
+| Project | What it is |
+|---|---|
+| [A1 Hygrometer Mount](A1%20Hygrometer%20Mount/) | Press-on frame for the Bambu A1 touchscreen with a tab that holds a round mini hygrometer |
+| [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement battery cover for a digital caliper |
+| [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC) |
+| [Filament Dry Bay](Filament%20Dry%20Bay/) | Sealed, stackable dry storage bay for filament |
+| [Funnel 13mm](Funnel%2013mm/) | Small funnel that seats in a 13 mm opening |
+| [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Oval stencil |
+| [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
+| [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
+| [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
+| [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rail mount for a scale |
+
+## Layout
+
+Each project folder uses the same structure:
+
+- `cad/` source files: OpenSCAD or Python scripts, and any original meshes a remix starts from
+- `out/` files ready to print or slice (`.3mf`, `.stl`) and rendered previews
+- `pictures/` photos of the printed part
+
+Python projects list their dependencies in `requirements.txt`; create a virtual environment in
+the project folder (`python3 -m venv .venv`) and install from it.
+
+## License
+
+CC BY-NC-SA 4.0 unless a project says otherwise. See [LICENSE.md](LICENSE.md).
