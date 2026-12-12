@@ -15,5 +15,11 @@ result.json
 # Local Claude settings
 .claude/settings.local.json
 
-# Reference file from someone else's model, not part of this repo
-/obj_13_Action bucket.stl_2.stl
+# Loose files in the top folder: everything belongs in a project folder.
+# Only the repo's own files are tracked at this level.
+/*
+!/*/
+!/.gitignore
+!/README.md
+!/LICENSE.md
+!/CLAUDE.md
