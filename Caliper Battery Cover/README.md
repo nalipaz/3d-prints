@@ -3,6 +3,7 @@
 A replacement slide-on battery door for the Vinca DCLA-0605 digital caliper. It is a small part, about 15 x 14 x 3 mm, with a rail down each side and a thumb grip.
 
 - `out/caliper-battery-cover.3mf` Bambu Studio project (A1, PLA, 0.2 mm layers)
+- `pictures/` the caliper with its battery compartment open, where the cover slides on
 
 ## Credit and license
 

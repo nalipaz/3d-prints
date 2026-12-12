@@ -1,7 +1,7 @@
 # Working in this repo
 
 - Commit and push every change. One commit per change, with a short message saying what changed. Commits are authored from nicholas@alipaz.net (set as this repo's `user.email`).
-- The repo is public. Before committing photos, remove GPS location data from them. Do not commit other people's models without their license and credit in the project README and in `LICENSE.md`.
+- The repo is public. Before committing photos, remove GPS location data from them with `python3 tools/strip_gps.py <photos>` (edits in place, no re-encoding). Do not commit other people's models without their license and credit in the project README and in `LICENSE.md`.
 - Everything belongs in a project folder. Loose files in the top folder are git-ignored, apart from `README.md`, `LICENSE.md`, `CLAUDE.md` and `.gitignore`.
 - Each project folder uses `cad/` (sources), `out/` (printable files and previews) and `pictures/` (photos). Variants of a project are subfolders of `out/` and `pictures/`.
 - Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
