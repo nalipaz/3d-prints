@@ -5,15 +5,15 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | Project | What it is |
 |---|---|
 | [A1 Hygrometer Mount](A1%20Hygrometer%20Mount/) | Press-on frame for the Bambu A1 touchscreen with a tab that holds a round mini hygrometer |
-| [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement battery cover for a digital caliper |
+| [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement slide-on battery door for a digital caliper |
 | [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC) |
 | [Filament Dry Bay](Filament%20Dry%20Bay/) | Sealed, stackable dry storage bay for filament |
 | [Funnel 13mm](Funnel%2013mm/) | Small funnel that seats in a 13 mm opening |
-| [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Oval stencil |
+| [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Long, narrow oval stencil (330 x 65 mm) |
 | [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
 | [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
-| [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rail mount for a scale |
+| [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails that hold a flat kitchen scale under a cabinet shelf |
 
 ## Layout
 
