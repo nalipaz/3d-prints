@@ -23,3 +23,6 @@ result.json
 !/README.md
 !/LICENSE.md
 !/CLAUDE.md
+
+# Third-party models whose license does not allow redistribution; kept locally only
+/AMS Lite Skadis Mount/out/*.3mf
