@@ -9,11 +9,11 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC) |
 | [Filament Dry Bay](Filament%20Dry%20Bay/) | Sealed, stackable dry storage bay for filament |
 | [Funnel 13mm](Funnel%2013mm/) | Small funnel that seats in a 13 mm opening |
-| [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Long, narrow oval stencil (330 x 65 mm) |
+| [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Nail guide for string art of the Head Trip stage design (330 x 65 mm oval) |
 | [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
 | [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
-| [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails that hold a flat kitchen scale under a cabinet shelf |
+| [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails with a 22 mm opening that a flat kitchen scale slides into under a cabinet shelf |
 
 ## Layout
 
