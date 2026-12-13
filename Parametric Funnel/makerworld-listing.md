@@ -1,0 +1,78 @@
+# MakerWorld listing: Parametric Funnel
+
+Draft. Not published yet. Items marked **to confirm** are assumptions.
+
+Meant to be published with the customizer: upload `cad/funnel.scad` to MakerWorld's Parametric Model Maker, and add the 13 mm STL as a ready-made print profile.
+
+## Title (45 characters, limit is 50)
+
+Parametric Vented Funnel for Any Opening Size
+
+## Summary
+
+A small funnel that locks into a round opening. Type in the diameter of your opening and the customizer sizes the funnel to match. Ribs on the spout let air out while you pour.
+
+## Description
+
+I made this to fill something with a 13 mm opening, and a funnel that size is hard to find. Yours is probably a different size, so the model is parametric: open it in the customizer, enter the diameter of your opening, and download a funnel that fits.
+
+**How it fits**
+
+The spout is tapered. Its tip is 1 mm smaller than the opening, so it drops in easily, and it widens until it wedges. Because of the taper it still seats if your opening is a little over or under the number you entered.
+
+Three thin ribs run down the spout. They do the wedging, and they hold the spout 0.6 mm off the wall of the opening. Air leaves through that gap while liquid or powder goes in, so the funnel does not burp or back up.
+
+**What you can change**
+
+- Opening diameter, from 6 to 60 mm
+- Mouth width. Leave it at 0 and it is sized from the opening, or set your own.
+- Cone angle, 50 to 75 degrees
+- Spout depth and taper
+- Wall thickness
+- Number of ribs, rib width and vent gap. Set ribs to 0 for a plain tapered spout that seals.
+- The raised label on the cone. It shows the opening size unless you type your own text, or "none" to leave it off.
+
+**Printing**
+
+The funnel prints mouth down with no supports. That makes the inside of the cone an overhang, and on my first versions a shallow cone came out rough inside. The default angle is 54 degrees and the customizer will not go below 50, so the inside stays clean.
+
+If you pick settings that would not print, such as a thick wall on a very small spout, the model adjusts them so the spout stays open.
+
+The default 13 mm funnel is 35 mm across and 31 mm tall.
+
+**Source**
+
+The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Parametric%20Funnel
+
+## Print profile
+
+**Profile name**
+
+0.2mm layer, 2 walls, 15% infill, no supports
+
+**Profile description**
+
+The 13 mm funnel, mouth down on the plate. Standard 0.20 mm settings with a 0.4 mm nozzle, 2 walls, 15% infill. No supports are needed. Keep the mouth down.
+
+**To confirm:** printer, plate, filament, print time and filament weight, from the actual print.
+
+## Tags
+
+funnel, parametric, customizable, customizer, openscad, vented funnel, small funnel, refill, bottle, pour, no supports
+
+## Category
+
+**To confirm** when publishing.
+
+## License
+
+CC BY-NC-SA 4.0
+
+## Model files
+
+- `cad/funnel.scad` for the Parametric Model Maker
+- `out/funnel-13mm.stl`
+
+## Photos
+
+None in `pictures/` yet. Worth taking: the funnel seated in the opening, the ribs on the spout close up, and the inside of the cone.
