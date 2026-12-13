@@ -1,6 +1,6 @@
 # MakerWorld listing: Parametric Funnel
 
-Draft. Not published yet. Items marked **to confirm** are assumptions.
+Draft. Not published yet.
 
 Meant to be published with the customizer: upload `cad/funnel.scad` to MakerWorld's Parametric Model Maker, and add the 13 mm STL as a ready-made print profile.
 
@@ -58,14 +58,15 @@ The 13 mm funnel, mouth down on the plate. Standard 0.20 mm settings for the A1 
 
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
-- Filament: Sunlu PETG, gray
+- Filament: Sunlu PETG, gray, 3.07 g
+- Print time: 39 min 32 s
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
 - Supports: none
 - Orientation: mouth down
 
-**To confirm:** layer height, walls and infill are assumed from the standard profile. Print time and filament weight come from the sliced profile.
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from Bambu Studio's slice of the 13 mm funnel.
 
 ## Tags
 
@@ -73,7 +74,9 @@ funnel, parametric, customizable, customizer, openscad, vented funnel, small fun
 
 ## Category
 
-**To confirm** when publishing.
+Tools > Other Tools
+
+Not checked against MakerWorld's category list. The Capsule Filler is under Tools > Measure Tools, which fits a part that sits on a scale but not a plain funnel.
 
 ## License
 
