@@ -4,7 +4,7 @@
 
 /* [Fit] */
 // Diameter of the opening the spout goes into (mm)
-opening_diameter = 13; // [5:0.1:40]
+opening_diameter = 13; // [6:0.1:60]
 // How far the spout reaches into a true-size opening before it wedges (mm)
 spout_depth = 10; // [3:0.5:40]
 // How much smaller than the opening the spout is at its tip, on the diameter (mm). Sets the taper.
@@ -13,10 +13,10 @@ tip_undersize = 1.0; // [0.2:0.1:3]
 neck_extra = 3; // [0:0.5:10]
 
 /* [Funnel] */
-// Outside width of the funnel mouth (mm)
-top_diameter = 35; // [15:0.5:120]
-// Height of the sloped section (mm)
-cone_height = 16; // [5:0.5:80]
+// Outside width of the funnel mouth (mm). 0 sizes it from the opening.
+top_diameter = 0; // [0:0.5:200]
+// Steepness of the cone, measured from flat (degrees). The inside of the cone prints as an overhang, so below about 50 it comes out rough.
+cone_angle = 54; // [50:1:75]
 // Height of the straight rim at the mouth (mm)
 rim_height = 2; // [0:0.5:10]
 // Wall thickness (mm)
@@ -38,25 +38,55 @@ label_size = 5; // [3:0.5:12]
 // How far the letters stand out from the cone (mm)
 label_height = 0.5; // [0.2:0.1:1]
 
+/* [Color] */
+// Preview color
+funnel_color = "#2f7fd1"; // color
+
 /* [Hidden] */
 $fn = 128;
 eps = 0.01;
 
-r_top     = top_diameter / 2;
-taper     = (tip_undersize / 2) / spout_depth;          // radial change per mm of height
-r_fit_tip = (opening_diameter - tip_undersize) / 2;     // fit surface at the tip
+// --- Limits ----------------------------------------------------------------
+// Values that would not make a printable funnel are pulled back to ones that
+// do, so every combination of settings renders.
+min_bore = 2;   // smallest hole through the tip, on the diameter (mm)
+min_wall = 0.8; // two 0.4 mm lines
+
+// The tip may be at most 15% smaller than the opening.
+tip_under = min(tip_undersize, opening_diameter * 0.15);
+taper     = (tip_under / 2) / spout_depth;              // radial change per mm of height
+r_fit_tip = (opening_diameter - tip_under) / 2;         // fit surface at the tip
 r_fit_top = opening_diameter / 2 + neck_extra * taper;  // fit surface where the neck meets the cone
-gap       = rib_count > 0 ? vent_gap : 0;               // without ribs the tube is the fit surface
+// Without ribs the tube is the fit surface. With them, the air gap may not
+// take more of the tip than leaves room for the wall and the bore.
+gap       = rib_count > 0
+          ? max(0, min(vent_gap, r_fit_tip - min_wall - min_bore / 2))
+          : 0;
 r_spout   = r_fit_top - gap;                            // tube, at the cone
 r_tip     = r_fit_tip - gap;                            // tube, at the tip
+wall_t    = max(min_wall, min(wall, r_tip - min_bore / 2));
+// Ribs fill at most half the way around the tip.
+rib_w     = rib_count > 0 ? min(rib_width, PI * r_fit_tip / rib_count) : 0;
+
+// Mouth: sized from the opening unless set, and always wider than the neck.
+top_auto  = opening_diameter * 1.5 + 15.5;              // 35 mm for a 13 mm opening
+r_top     = max(top_diameter > 0 ? top_diameter / 2 : top_auto / 2,
+                r_fit_top + wall_t + 3);
+slope     = max(50, min(75, cone_angle));
+cone_height = (r_top - r_spout) * tan(slope);
 
 z_cone  = rim_height;                // cone starts
 z_joint = rim_height + cone_height;  // cone meets the tapered neck
 z_tip   = z_joint + neck_extra + spout_depth;
 
-// Horizontal wall thickness on the slope that gives a true thickness of `wall`.
-slope   = atan2(cone_height, r_top - r_spout);
-wall_h  = wall / sin(slope);
+// Horizontal wall thickness on the slope that gives a true thickness of `wall_t`.
+wall_h  = wall_t / sin(slope);
+
+if (tip_under != tip_undersize) echo(str("Note: tip undersize limited to ", tip_under, " mm"));
+if (rib_count > 0 && gap != vent_gap) echo(str("Note: vent gap limited to ", gap, " mm"));
+if (wall_t != wall)             echo(str("Note: wall set to ", wall_t, " mm so the spout stays open"));
+if (rib_w != rib_width && rib_count > 0) echo(str("Note: rib width limited to ", rib_w, " mm"));
+if (top_diameter > 0 && r_top * 2 != top_diameter) echo(str("Note: mouth widened to ", r_top * 2, " mm"));
 
 module shell() {
     rotate_extrude()
@@ -65,21 +95,21 @@ module shell() {
             [r_top,            z_cone],
             [r_spout,          z_joint],
             [r_tip,            z_tip],
-            [r_tip - wall,     z_tip],
-            [r_spout - wall,   z_joint - (wall_h - wall) * tan(slope)],
-            [r_top - wall,     max(0, z_cone - (wall_h - wall) * tan(slope))],
-            [r_top - wall,     0],
+            [r_tip - wall_t,     z_tip],
+            [r_spout - wall_t,   z_joint - (wall_h - wall_t) * tan(slope)],
+            [r_top - wall_t,     max(0, z_cone - (wall_h - wall_t) * tan(slope))],
+            [r_top - wall_t,     0],
         ]);
 }
 
 // One rib: a fin along the neck whose outer edge follows the locking taper.
 module rib() {
     lead   = min(1.5, spout_depth / 3);
-    embed  = wall / 3;
+    embed  = wall_t / 3;
     // Height on the cone where its outer surface reaches r_fit_top.
     z_low  = z_joint - gap * tan(slope);
     rotate([90, 0, 0])
-        linear_extrude(height = rib_width, center = true)
+        linear_extrude(height = rib_w, center = true)
             polygon([
                 [r_fit_top,              z_low],
                 [r_fit_top,              z_joint],
@@ -108,9 +138,14 @@ module cone_label() {
     z_low  = max(z_cone, z_joint - 2 * tan(slope));
     z_mid  = (z_cone + z_low) / 2;
     r_mid  = r_spout + (z_joint - z_mid) / tan(slope);
-    total  = adv_sum(label_text, len(label_text)) * label_size;
+    // Shrink the letters to fit the height of the cone and, for long text,
+    // three quarters of the way around it.
+    slant  = (z_low - z_cone) / sin(slope);
+    units  = adv_sum(label_text, len(label_text));
+    size   = min(label_size, slant * 0.6, 1.5 * PI * r_mid / units);
+    total  = units * size;
     start  = rib_count > 0 ? 180 / rib_count : 0;  // centered between two ribs
-    sink   = wall / 4;
+    sink   = wall_t / 4;
 
     intersection() {
         // Thin skin over the cone that the letters are trimmed to.
@@ -122,7 +157,7 @@ module cone_label() {
                 [r_top   + label_height * n_out[0], z_cone  + label_height * n_out[2]],
             ]);
         for (i = [0 : 1 : len(label_text) - 1]) {
-            x = (adv_sum(label_text, i) + adv(label_text[i]) / 2) * label_size - total / 2;
+            x = (adv_sum(label_text, i) + adv(label_text[i]) / 2) * size - total / 2;
             rotate([0, 0, start - x / r_mid * 180 / PI])
                 translate([r_mid, 0, z_mid])
                     // local x -> -Y (along the cone), y -> toward the mouth, z -> outward
@@ -132,14 +167,14 @@ module cone_label() {
                                 [ 0,  0,          0,          1]])
                         translate([0, 0, -2])
                             linear_extrude(height = 4)
-                                text(label_text[i], size = label_size, font = label_font,
+                                text(label_text[i], size = size, font = label_font,
                                      halign = "center", valign = "center");
         }
     }
 }
 
 module funnel() {
-    color("#2f7fd1") {
+    color(funnel_color) {
         shell();
         if (len(label_text) > 0) cone_label();
         for (i = [0 : 1 : rib_count - 1])
