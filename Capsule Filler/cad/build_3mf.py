@@ -2,7 +2,8 @@
 """Build out/CapsuleFiller00-Round.3mf from capsule_filler_00_round.scad.
 
 Renders the three parts with OpenSCAD, then drops their meshes into a copy of the
-source Bambu Studio project (original/CapsuleFiller0.3mf) so its print settings carry over.
+source Bambu Studio project (original/CapsuleFiller0.3mf). Print settings come from
+project_settings.config next to this script (saved from Bambu Studio: A1, 0.20 mm, PETG).
 Needs `openscad` on the PATH. Standard library only.
 
     python3 build_3mf.py
@@ -18,6 +19,11 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCAD = os.path.join(HERE, "capsule_filler_00_round.scad")
 BASE = os.path.join(HERE, "original", "CapsuleFiller0.3mf")
+PRINT_SETTINGS = os.path.join(HERE, "project_settings.config")
+PROFILE_TITLE = "0.2mm layer, 2 walls, 15% infill, PETG, no supports"
+PROFILE_DESCRIPTION = ("All three parts on one plate, oriented as they should print: funnel mouth down, "
+                       "pusher handle down, holder upright. Standard 0.20 mm A1 settings, 0.4 mm nozzle, "
+                       "textured PEI plate, 2 walls, 15% grid infill. No supports needed. Printed in PETG.")
 OUT = os.path.join(HERE, "..", "out", "CapsuleFiller00-Round.3mf")
 
 BASE_SCALE = 1.17  # scale the source project applies to the original meshes
@@ -88,7 +94,11 @@ def main():
 
         model, n = re.subn(r'(<metadata name="Title">)[^<]*', r"\1Size 00 Capsule Filling Kit, Round Base", model)
         assert n == 1
+        for key, value in (("ProfileTitle", PROFILE_TITLE), ("ProfileDescription", PROFILE_DESCRIPTION)):
+            model, n = re.subn(r'(<metadata name="%s">)[^<]*' % key, lambda mo: mo.group(1) + value, model)
+            assert n == 1
         open(model_path, "w").write(model)
+        shutil.copyfile(PRINT_SETTINGS, os.path.join(work, "Metadata", "project_settings.config"))
 
         settings = settings.replace('"Holder_OG"', '"Holder_Round_00"')
 

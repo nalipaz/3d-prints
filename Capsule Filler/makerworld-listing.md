@@ -82,4 +82,11 @@ Tools > Measuring Tools (or Household > Other House Models)
 
 ## Photos
 
-None in the repo yet. Needed: the three printed parts together as the cover, the holder on the scale with a capsule in it, and the funnel in place.
+In `pictures/`:
+
+1. `Capsule Filler 00-4.jpeg` as the cover (assembled, pusher resting in the funnel, capsule cap beside it)
+2. `Capsule Filler 00-3.jpeg` (capsule body standing in the holder)
+3. `Capsule Filler 00-2.jpeg` (the three parts, top of the holder and the label on the funnel)
+4. `Capsule Filler 00-1.jpeg` (the large "00" on the bottom of the holder and the inside of the funnel)
+
+Still worth adding: the holder on the scale.

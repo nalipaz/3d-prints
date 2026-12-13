@@ -2,6 +2,8 @@
 
 A funnel, pusher and holder for filling size 00 capsules one at a time. The holder is round so it sits on the plate of a small milligram scale.
 
+![Funnel seated in the round holder with the pusher resting in it](pictures/Capsule%20Filler%2000-4.jpeg)
+
 Changes from the kit it is based on:
 
 - scaled for size 00 capsules (8.45 mm bore for the 8.18 mm capsule body)
@@ -12,9 +14,12 @@ Changes from the kit it is based on:
 
 Files:
 
-- `out/CapsuleFiller00-Round.3mf` Bambu Studio project with all three parts
+- `out/CapsuleFiller00-Round.3mf` Bambu Studio project with all three parts (A1, 0.20 mm, PETG)
+- `out/Filler.stl`, `out/Stuffer.stl`, `out/Holder_Round_00.stl` the parts on their own
 - `cad/capsule_filler_00_round.scad` the model; sizes, funnel angle and labels are parameters at the top
 - `cad/build_3mf.py` rebuilds the `.3mf` from the `.scad` (needs OpenSCAD)
+- `cad/project_settings.config` the print settings the build puts in the `.3mf`
+- `pictures/` photos of the printed parts
 - `makerworld-listing.md` title, description and print profile text for MakerWorld
 - `cad/original/` the source kit: its Bambu Studio project and the three meshes extracted from it
 
