@@ -48,13 +48,24 @@ The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/P
 
 **Profile name**
 
-0.2mm layer, 2 walls, 15% infill, no supports
+0.2mm layer, 2 walls, 15% infill, PETG, no supports
 
 **Profile description**
 
-The 13 mm funnel, mouth down on the plate. Standard 0.20 mm settings with a 0.4 mm nozzle, 2 walls, 15% infill. No supports are needed. Keep the mouth down.
+The 13 mm funnel, mouth down on the plate. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Printed in Sunlu PETG, gray. PLA should work with the same settings.
 
-**To confirm:** printer, plate, filament, print time and filament weight, from the actual print.
+## Print settings
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Plate: Textured PEI
+- Filament: Sunlu PETG, gray
+- Layer height: 0.2 mm
+- Walls: 2
+- Infill: 15%
+- Supports: none
+- Orientation: mouth down
+
+**To confirm:** layer height, walls and infill are assumed from the standard profile. Print time and filament weight come from the sliced profile.
 
 ## Tags
 
