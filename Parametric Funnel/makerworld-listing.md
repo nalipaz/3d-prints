@@ -14,7 +14,7 @@ A small funnel that locks into a round opening. Type in the diameter of your ope
 
 ## Description
 
-I made this to fill something with a 13 mm opening, and a funnel that size is hard to find. Yours is probably a different size, so the model is parametric: open it in the customizer, enter the diameter of your opening, and download a funnel that fits.
+I measured the opening on the thing I wanted to fill, got 13 mm, and made a funnel for exactly that. Your opening is probably a different size, so the model is parametric: measure yours, enter the diameter in the customizer, and download a funnel that fits.
 
 **How it fits**
 
@@ -75,4 +75,11 @@ CC BY-NC-SA 4.0
 
 ## Photos
 
-None in `pictures/` yet. Worth taking: the funnel seated in the opening, the ribs on the spout close up, and the inside of the cone.
+In `pictures/`, all of the 13 mm funnel in gray:
+
+1. `Parametric Funnel-1.jpeg` (side view, mouth up, "13mm" label reading upright). Cover image.
+2. `Parametric Funnel-2.jpeg` (as printed, mouth down, looking into the spout)
+3. `Parametric Funnel-3.jpeg` (as printed, mouth down, a rib visible on the spout)
+4. `Parametric Funnel-4.jpeg` (looking into the mouth, the smooth inside of the cone)
+
+Still worth adding: the funnel seated in an opening, and a close-up of the ribs.

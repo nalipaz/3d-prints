@@ -4,6 +4,7 @@ A small funnel that seats in a round opening. You give it the diameter of the op
 
 - `cad/funnel.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/funnel-13mm.stl` the default, for a 13 mm opening
+- `pictures/` photos of the printed 13 mm funnel
 - `makerworld-listing.md` draft text for the MakerWorld listing (not published yet)
 
 ## Parameters
