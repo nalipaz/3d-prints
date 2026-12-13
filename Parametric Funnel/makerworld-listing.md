@@ -1,8 +1,8 @@
 # MakerWorld listing: Parametric Funnel
 
-Draft. Not published yet.
+Live listing: https://makerworld.com/en/models/3814014-parametric-vented-funnel-for-any-opening-size
 
-Meant to be published with the customizer: upload `cad/funnel.scad` to MakerWorld's Parametric Model Maker, and upload `out/funnel-13mm.3mf` as the print profile. The profile name and description below are already inside the 3MF.
+Published 2026-12-13, checked against the live page the same day. `cad/funnel.scad` is attached as the customizer file (Parametric Model Maker) and `out/funnel-13mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description. The live page shows the tag "for" where this file has "pour", and rounds the profile to 39 min and 4 g.
 
 ## Title (45 characters, limit is 50)
 
