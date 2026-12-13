@@ -15,6 +15,7 @@ Files:
 - `out/CapsuleFiller00-Round.3mf` Bambu Studio project with all three parts
 - `cad/capsule_filler_00_round.scad` the model; sizes, funnel angle and labels are parameters at the top
 - `cad/build_3mf.py` rebuilds the `.3mf` from the `.scad` (needs OpenSCAD)
+- `makerworld-listing.md` title, description and print profile text for MakerWorld
 - `cad/original/` the source kit: its Bambu Studio project and the three meshes extracted from it
 
 ## Credit and license
