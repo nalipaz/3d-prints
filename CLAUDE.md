@@ -3,6 +3,7 @@
 - Commit and push every change. One commit per change, with a short message saying what changed. Commits are authored from nicholas@alipaz.net (set as this repo's `user.email`).
 - The repo is public. Before committing photos, remove GPS location data from them with `python3 tools/strip_gps.py <photos>` (edits in place, no re-encoding). Do not commit other people's models without their license and credit in the project README and in `LICENSE.md`.
 - A model we may not redistribute still gets a project folder: keep its files there and list them in `.gitignore`, and commit only our own scripts and README. If the result is shared as a MakerWorld remix, add the link to the remix page to the project README.
+- Every project based on someone else's model links the original's page in its README and in `LICENSE.md`. Every project published on MakerWorld has a `MakerWorld:` link to its own page in its README. Check a source's license on its page before committing its files.
 - Everything belongs in a project folder. Loose files in the top folder are git-ignored, apart from `README.md`, `LICENSE.md`, `CLAUDE.md` and `.gitignore`.
 - Each project folder uses `cad/` (sources), `out/` (printable files and previews) and `pictures/` (photos). Variants of a project are subfolders of `out/` and `pictures/`.
 - Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
