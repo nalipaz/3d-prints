@@ -2,7 +2,7 @@
 
 Draft. Not published yet.
 
-Meant to be published with the customizer: upload `cad/funnel.scad` to MakerWorld's Parametric Model Maker, and add the 13 mm STL as a ready-made print profile.
+Meant to be published with the customizer: upload `cad/funnel.scad` to MakerWorld's Parametric Model Maker, and upload `out/funnel-13mm.3mf` as the print profile. The profile name and description below are already inside the 3MF.
 
 ## Title (45 characters, limit is 50)
 
@@ -58,15 +58,15 @@ The 13 mm funnel, mouth down on the plate. Standard 0.20 mm settings for the A1 
 
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
-- Filament: Sunlu PETG, gray, 3.07 g
-- Print time: 39 min 32 s
+- Filament: Sunlu PETG, gray, 3.04 g
+- Print time: 39 min 20 s
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
 - Supports: none
 - Orientation: mouth down
 
-Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from Bambu Studio's slice of the 13 mm funnel.
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from slicing `out/funnel-13mm.3mf` with Bambu Studio 2.9.2.
 
 ## Tags
 
@@ -84,6 +84,7 @@ CC BY-NC-SA 4.0
 
 ## Model files
 
+- `out/funnel-13mm.3mf` the print profile
 - `cad/funnel.scad` for the Parametric Model Maker
 - `out/funnel-13mm.stl`
 

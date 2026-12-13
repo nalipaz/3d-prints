@@ -3,7 +3,10 @@
 A small funnel that seats in a round opening. You give it the diameter of the opening and it sizes the rest. Guide ribs center the spout and leave an air gap so the opening can vent while you pour. Prints mouth down with no supports.
 
 - `cad/funnel.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
-- `out/funnel-13mm.stl` the default, for a 13 mm opening
+- `out/funnel-13mm.3mf` Bambu Studio project with the 13 mm funnel (A1, 0.20 mm, PETG)
+- `out/funnel-13mm.stl` the same funnel as a bare mesh
+- `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
+- `cad/project_settings.config` the print settings the build puts in the `.3mf`
 - `pictures/` photos of the printed 13 mm funnel
 - `makerworld-listing.md` draft text for the MakerWorld listing (not published yet)
 
@@ -19,7 +22,7 @@ Settings that would not print are pulled back: the wall thins on very small spou
 ## Rebuild
 
 ```bash
-openscad --backend=manifold -o out/funnel-13mm.stl cad/funnel.scad
+python3 cad/build_3mf.py
 ```
 
 License: CC BY-NC-SA 4.0, see [LICENSE.md](../LICENSE.md).
