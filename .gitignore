@@ -23,3 +23,8 @@ result.json
 !/README.md
 !/LICENSE.md
 !/CLAUDE.md
+
+# Third-party models we may not redistribute: kept locally in the project
+# folder, never committed. Our own build scripts and READMEs stay tracked.
+/Sentinel Action Figure/cad/*.3mf
+/Sentinel Action Figure/out/

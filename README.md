@@ -13,6 +13,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
 | [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
+| [Sentinel Action Figure](Sentinel%20Action%20Figure/) | Build script that eases the elbow sleeves on ELANTRA's Sentinel figure from MakerWorld (model files not included) |
 | [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails with a 22 mm opening that a flat kitchen scale slides into under a cabinet shelf |
 
 ## Layout

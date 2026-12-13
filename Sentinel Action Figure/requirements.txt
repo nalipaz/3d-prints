@@ -1,0 +1,5 @@
+manifold3d==4.0.0
+mapbox_earcut==2.1.0
+numpy==2.0.2
+shapely==2.0.7
+trimesh==4.12.2
