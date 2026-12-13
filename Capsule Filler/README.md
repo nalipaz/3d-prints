@@ -2,6 +2,8 @@
 
 A funnel, pusher and holder for filling size 00 capsules one at a time. The holder is round so it sits on the plate of a small milligram scale.
 
+MakerWorld: https://makerworld.com/en/models/3812763-size-00-capsule-filler-with-round-scale-base
+
 ![Funnel seated in the round holder with the pusher resting in it](pictures/Capsule%20Filler%2000-4.jpeg)
 
 Changes from the kit it is based on:
@@ -25,6 +27,6 @@ Files:
 
 ## Credit and license
 
-This is a remix of "Size 0 Capsule Filling Kit" by EDW_Blambu on MakerWorld, which is a remix of ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb.
+This is a remix of ["Size 0 Capsule Filling Kit"](https://makerworld.com/en/models/1904166-size-0-capsule-filling-kit) by EDW_Blambu on MakerWorld, which is a remix of ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb.
 
 Licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the license of the originals. Non-commercial use only.

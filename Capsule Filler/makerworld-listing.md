@@ -1,6 +1,6 @@
 # MakerWorld listing: Capsule Filler, size 00, round base
 
-Publish as a **remix**. Link both sources on the upload form: "Size 0 Capsule Filling Kit" by EDW_Blambu, and ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb. License: CC BY-NC, the same as the originals.
+Publish as a **remix**. Link both sources on the upload form: ["Size 0 Capsule Filling Kit"](https://makerworld.com/en/models/1904166-size-0-capsule-filling-kit) by EDW_Blambu, and ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb. License: CC BY-NC, the same as the originals.
 
 ## Title (44 characters, limit is 50)
 

@@ -2,9 +2,9 @@
 
 Raspberry Pi 4 case variants for a Home Assistant box:
 
-- `out/Vented 2-Plate/` vented case on two plates
-- `out/Vented Snapfit/` vented case with a snap-fit lid
-- `out/Fan Snapfit/` snap-fit case with a fan
+- `out/Vented 2-Plate/` vented case on two plates ([MakerWorld](https://makerworld.com/en/models/3769991-homeassistant-rpi-4-case-vented-remix))
+- `out/Vented Snapfit/` vented case with a snap-fit lid ([MakerWorld](https://makerworld.com/en/models/3775437-homeassistant-rpi-4-case-vented-snap-fit-remix))
+- `out/Fan Snapfit/` snap-fit case with a fan ([MakerWorld](https://makerworld.com/en/models/3774527-homeassistant-rpi-4-case-fan-and-snap-fit-remix))
 - `pictures/` photos of the printed cases
 - `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
 
@@ -12,6 +12,6 @@ The base prints outer face down, and each screw counterbore has the standoff sit
 
 ## Credit and license
 
-Based on "HomeAssistant RPi 4 case" on MakerWorld (designer user_4235115671).
+Based on ["HomeAssistant RPi 4 case"](https://makerworld.com/en/models/2156673-homeassistant-rpi-4-case) on MakerWorld (designer user_4235115671).
 
 Licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the license of the original.
