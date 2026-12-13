@@ -6,7 +6,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 |---|---|
 | [A1 Hygrometer Mount](A1%20Hygrometer%20Mount/) | Press-on frame for the Bambu A1 touchscreen with a tab that holds a round mini hygrometer |
 | [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement battery door for a Vinca DCLA-0605 digital caliper (by IanB and WulffN on Printables, CC BY) |
-| [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC) |
+| [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC-SA) |
 | [Filament Dry Bay](Filament%20Dry%20Bay/) | Sealed, stackable dry storage bay for filament |
 | [Funnel 13mm](Funnel%2013mm/) | Small funnel that seats in a 13 mm opening |
 | [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Nail guide for string art of the Head Trip stage design (330 x 65 mm oval) |
