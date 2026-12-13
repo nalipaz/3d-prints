@@ -6,6 +6,9 @@ Raspberry Pi 4 case variants for a Home Assistant box:
 - `out/Vented Snapfit/` vented case with a snap-fit lid
 - `out/Fan Snapfit/` snap-fit case with a fan
 - `pictures/` photos of the printed cases
+- `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
+
+The base prints outer face down, and each screw counterbore has the standoff sitting on top of it, so the standoff's first layer used to print over air. In the Vented 2-Plate base the two layers above each counterbore are now a slot and then a square, which the printer can bridge with straight lines. The screw holes and head recesses are otherwise unchanged.
 
 ## Credit and license
 
