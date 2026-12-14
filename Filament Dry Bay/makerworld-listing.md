@@ -75,10 +75,6 @@ Check that the slicer shows the thin walls of the sleeve as solid lines with no 
 - A spool rolls out with some speed. The stop on the door catches it, but open the door with a hand ready the first few times.
 - I have built one bay. Fit may need small changes on other printers and filaments, and the source is there for that.
 
-**Credit**
-
-The vented desiccant container and its clip-on lid follow ideas from the Ultimate Filament Spool Enclosure project on MakerWorld. No files from that project are used here. TO FILL IN: link to that project's page.
-
 **Source**
 
 The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tree/main/Filament%20Dry%20Bay
