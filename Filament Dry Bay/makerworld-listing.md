@@ -105,7 +105,7 @@ Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.2
 | 3 | Free-standing base | Sunlu PETG, gray | 33.38 g | 1 h 20 min |
 | 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.07 g | 58 min 33 s |
 | 4 | Arms, left and right | Bambu PLA Basic, green | 6.74 g | 21 min 31 s |
-| 4 | Wedge and lid | clear PLA (sliced as Generic PLA) | 25.68 g | 1 h 21 min |
+| 4 | Wedge and lid | Sunlu PLA, clear (sliced as Generic PLA) | 25.68 g | 1 h 21 min |
 | 5 | Gasket | Sunlu TPU, green | 3.26 g | 22 min 52 s |
 
 One bay with the free-standing base: 380.71 g of PETG, 32.42 g of PLA and 3.26 g of TPU, 416.39 g in all, and about 16 h 40 min of printing. With the fixed base it is 10.31 g and about 21 min less.
