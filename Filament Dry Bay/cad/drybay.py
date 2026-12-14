@@ -901,10 +901,13 @@ if __name__ == "__main__":
         save_stl(mf, root / "bay" / f"{name}.stl")
         print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
     print("plate 1 footprint", plate([[("sleeve", bay["sleeve"])]], root / "bay" / "plate-1-sleeve.3mf"))
-    print("plate 2 footprint", plate(
-        [[("door", bay["door"])], [("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
+    # one material per plate: PETG door, PLA yoke parts, TPU gasket
+    print("plate 2 footprint", plate([[("door", bay["door"])]], root / "bay" / "plate-2-door.3mf"))
+    print("plate 4 footprint", plate(
+        [[("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
-        root / "bay" / "plate-2-door-and-yoke.3mf"))
+        root / "bay" / "plate-4-yoke-and-wedge.3mf"))
+    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")

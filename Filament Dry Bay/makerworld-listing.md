@@ -87,7 +87,7 @@ The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tr
 
 **Profile description**
 
-Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 48 min. The other plates hold the door, arms, wedge, lid and base with the same settings. The gasket is a separate TPU 95A print at 220 °C nozzle and 50 °C bed.
+Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 48 min. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed.
 
 ## Print settings
 
@@ -123,14 +123,16 @@ CC BY-NC-SA 4.0
 
 ## Model files
 
-All in `out/bay/`:
+All in `out/bay/`, one material per plate:
 
-- `plate-1-sleeve.3mf` the print profile
-- `plate-2-door-and-yoke.3mf` door, both arms, wedge and lid
-- `plate-3-base-freestanding.3mf` and `plate-3-base-fixed.3mf`
+- `plate-1-sleeve.3mf` PETG. The print profile.
+- `plate-2-door.3mf` PETG
+- `plate-3-base-freestanding.3mf` and `plate-3-base-fixed.3mf` PETG. Print one or the other.
+- `plate-4-yoke-and-wedge.3mf` PLA: both arms, the wedge and its lid. I printed the arms in green and the wedge and lid in clear, which is two filaments on one plate; one color works as well.
+- `plate-5-gasket-tpu.3mf` TPU 95A
 - `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`
 
-Plate 2 mixes the PETG door with PLA parts. Before publishing, either split it into a PETG plate and a PLA plate or say in the profile that the parts are meant to be printed separately. The gasket has no plate file in `out/bay/` yet.
+The plate files carry geometry only, no printer or filament settings. Each needs its settings applied in Bambu Studio and saved before upload.
 
 ## Photos
 
