@@ -29,4 +29,4 @@ Files:
 
 This is a remix of ["Size 0 Capsule Filling Kit"](https://makerworld.com/en/models/1904166-size-0-capsule-filling-kit) by EDW_Blambu on MakerWorld, which is a remix of ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb.
 
-Licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the license of the originals. Non-commercial use only.
+Licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same as on its MakerWorld page. The originals are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Non-commercial use only.

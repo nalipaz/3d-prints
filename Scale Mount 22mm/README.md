@@ -9,5 +9,6 @@ Each rail is a C-shaped channel, 203 mm long and 28 x 25 mm in section, with a 2
 - `out/scale-mount-22mm-rails.3mf` Bambu Studio project with both rails (A1, PLA, 0.2 mm layers)
 - `out/scale-mount-22mm-left-rail.stl`, `out/scale-mount-22mm-right-rail.stl` the rails on their own
 - `pictures/` the scale in place under the shelf, and the scale itself
+- `makerworld-listing.md` listing text as published on MakerWorld
 
 License: CC BY-NC-SA 4.0, see [LICENSE.md](../LICENSE.md).

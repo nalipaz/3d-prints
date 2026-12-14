@@ -1,6 +1,10 @@
 # MakerWorld listing: Capsule Filler, size 00, round base
 
-Publish as a **remix**. Link both sources on the upload form: ["Size 0 Capsule Filling Kit"](https://makerworld.com/en/models/1904166-size-0-capsule-filling-kit) by EDW_Blambu, and ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb. License: CC BY-NC, the same as the originals.
+Live listing: https://makerworld.com/en/models/3812763-size-00-capsule-filler-with-round-scale-base
+
+Copied from the live page on 2026-12-13. Published 2026-12-13. On MakerWorld the summary is the first paragraph of the description, and the print settings below are the end of the print profile description.
+
+Published as a **remix**. The live page lists one source: ["Capsule filler for cap sizes #2 and #3"](https://makerworld.com/models/412022-capsule-filler-for-cap-sizes-2-and-3) by sammyb. ["Size 0 Capsule Filling Kit"](https://makerworld.com/en/models/1904166-size-0-capsule-filling-kit) by EDW_Blambu is credited in the description but is not linked as a remix source.
 
 ## Title (44 characters, limit is 50)
 
@@ -14,7 +18,7 @@ A funnel, pusher and holder for filling size 00 capsules one at a time. The roun
 
 This is a remix of EDW_Blambu's Size 0 Capsule Filling Kit, resized for size 00 capsules and reshaped to sit on a milligram scale.
 
-I fill capsules by weight. The capsule stands in the holder on the scale, I tare it, and I add powder until the number is right. The square holder in the original kit hung over the edge of my scale's small round plate, so this one is a 28 mm round puck.
+I sometimes fill capsules by weight. The capsule stands in the holder on the scale, I tare it, and I add powder until the number is right. The square holder in the original kit hung over the edge of my scale's small round plate, so this one is a 28 mm round puck.
 
 **What changed from the original**
 
@@ -59,7 +63,17 @@ Remix of "Size 0 Capsule Filling Kit" by EDW_Blambu, which is a remix of "Capsul
 
 All three parts on one plate, oriented as they should print: funnel mouth down, pusher handle down, holder upright. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% grid infill. No supports are needed. Printed in PETG, which wipes clean. PLA should work with the same settings.
 
+**Profile details shown on the page**
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Filament: PETG, gray, 10 g
+- Print time: 0.8 h
+- Plates: 1
+- Layer height 0.2 mm, 2 walls, 15% infill
+
 ## Print settings
+
+On the live page this follows the profile description, under the heading "Print settings".
 
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
@@ -78,15 +92,27 @@ capsule, capsule filler, size 00, 00 capsule, pill, supplement, funnel, milligra
 
 ## Category
 
-Tools > Measuring Tools (or Household > Other House Models)
+Tools > Measure Tools
+
+## License
+
+CC BY-NC-SA on the live page. Both source models are CC BY-NC.
+
+## Model files
+
+In `out/`:
+
+- `Holder_Round_00.stl`
+- `Stuffer.stl`
+- `Filler.stl`
 
 ## Photos
 
-In `pictures/`:
+In `pictures/`, after the cover image:
 
-1. `Capsule Filler 00-4.jpeg` as the cover (assembled, pusher resting in the funnel, capsule cap beside it)
-2. `Capsule Filler 00-3.jpeg` (capsule body standing in the holder)
-3. `Capsule Filler 00-2.jpeg` (the three parts, top of the holder and the label on the funnel)
-4. `Capsule Filler 00-1.jpeg` (the large "00" on the bottom of the holder and the inside of the funnel)
+1. `Capsule Filler 00-1.jpeg` (the large "00" on the bottom of the holder and the inside of the funnel)
+2. `Capsule Filler 00-2.jpeg` (the three parts, top of the holder and the label on the funnel)
+3. `Capsule Filler 00-3.jpeg` (capsule body standing in the holder)
+4. `Capsule Filler 00-4.jpeg` (assembled, pusher resting in the funnel, capsule cap beside it)
 
 Still worth adding: the holder on the scale.
