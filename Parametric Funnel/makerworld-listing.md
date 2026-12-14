@@ -2,9 +2,7 @@
 
 Live listing: https://makerworld.com/en/models/3814014-parametric-vented-funnel-for-any-opening-size
 
-Published 2026-12-13, checked against the live page the same day. `cad/funnel.scad` is attached as the customizer file (Parametric Model Maker) and `out/funnel-13mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description. The live page shows the tag "for" where this file has "pour", and rounds the profile to 39 min and 4 g.
-
-**Not on the live page yet (changed 2026-12-13, after publishing):** the script now sizes the spout, taper, wall and label from the opening, so `cad/funnel.scad` needs uploading again, and the "How it fits", "What you can change" and "Printing" parts of the description below were rewritten to match.
+Published 2026-12-13. Description checked against the live page on 2026-12-14, after the update that day: the description below is live as written, and `cad/funnel.scad` was uploaded again with the automatic sizing (not checked from here; the customizer needs a login). `cad/funnel.scad` is the customizer file (Parametric Model Maker) and `out/funnel-13mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description. The live page shows the tag "for" where this file has "pour".
 
 ## Title (45 characters, limit is 50)
 
