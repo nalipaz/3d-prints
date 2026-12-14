@@ -7,6 +7,10 @@ change: the slot the upper-arm bar slides through is opened up, because the
 original has no clearance on its long side. Everything else in the project,
 plates and print settings included, is copied through untouched.
 
+Also writes out/sentinel-arm-test.3mf: the same project with only the parts
+of one arm left on the plates, to check the fit before printing the figure.
+Plate 1 holds the skeleton parts (PETG), plate 2 the armor (PLA).
+
 Usage: python3 cad/build.py
 """
 import re
@@ -23,6 +27,7 @@ from shapely.ops import unary_union
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "MAKA.3mf"
 OUT = HERE.parent / "out" / "sentinel-eased-sleeves.3mf"
+TEST_OUT = HERE.parent / "out" / "sentinel-arm-test.3mf"
 
 SLEEVE = "MAKA.stl_19"   # elbow sleeve, armor, two copies (left and right)
 BAR = "MAKA.stl_16"      # upper-arm bar, skeleton, two copies
@@ -33,6 +38,18 @@ BAR = "MAKA.stl_16"      # upper-arm bar, skeleton, two copies
 GROW_LONG = 0.12         # along the sleeve's Y axis
 GROW_SHORT = 0.06        # along the sleeve's X axis
 BAR_MARGIN = 0.12        # room kept around the seated bar, socket bulge included
+
+# Parts of the one-arm test print and how many copies of each to keep. Both
+# sleeves and both shoulder armors stay because the copies are mirror images.
+ARM_TEST = {
+    BAR: 1,                                           # plate 1, skeleton
+    "허벅지 (1) (1) (1) (3) (1) (1) (1) (2).stl": 1,   # forearm bone
+    "MAKA.stl_3": 1,                                  # elbow clip
+    "HAND (2).stl": 1,
+    SLEEVE: 2,                                        # plate 2, armor
+    "MAKA.stl_20": 2,                                 # shoulder armor
+    "MAKA.stl_18": 1,                                 # wrist armor
+}
 
 CORE = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 PROD = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}"
@@ -172,6 +189,43 @@ def mesh_xml(original, mesh):
     return re.sub(r"<triangles>.*?</triangles>", lambda _: f"<triangles>\n{tris}\n    </triangles>", text, flags=re.S)
 
 
+def arm_test_ids(items):
+    keep = set()
+    for name, count in ARM_TEST.items():
+        ids = [i["id"] for i in items if i["name"] == name]
+        if len(ids) < count:
+            raise SystemExit(f"expected {count} x {name}; the source file has changed")
+        keep.update(ids[:count])
+    return keep
+
+
+def only_objects(filename, text, keep):
+    """Drop every placed object that is not in keep from a project file."""
+    def kept(pattern):
+        return lambda m: m.group(0) if re.search(pattern, m.group(0)).group(1) in keep else ""
+    if filename == "3D/3dmodel.model":
+        return re.sub(r"[ \t]*<item [^>]*/>[ \t]*\r?\n", kept(r'objectid="(\d+)"'), text)
+    if filename == "Metadata/model_settings.config":
+        text = re.sub(r"[ \t]*<object id=.*?</object>[ \t]*\r?\n", kept(r'<object id="(\d+)"'), text, flags=re.S)
+        text = re.sub(r"[ \t]*<model_instance>.*?</model_instance>[ \t]*\r?\n", kept(r'"object_id" value="(\d+)"'), text, flags=re.S)
+        return re.sub(r"[ \t]*<assemble_item [^>]*/>[ \t]*\r?\n", kept(r'object_id="(\d+)"'), text)
+    return text
+
+
+def write(z, path, replaced, keep=None):
+    path.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
+        for info in z.infolist():
+            data = replaced[info.filename].encode() if info.filename in replaced else z.read(info.filename)
+            if keep is not None:
+                if re.match(r"Metadata/(plate|top|pick)_.*\.(png|json)$", info.filename):
+                    continue   # previews and slice data of the full plates
+                if info.filename in ("3D/3dmodel.model", "Metadata/model_settings.config"):
+                    data = only_objects(info.filename, data.decode(), keep).encode()
+            out.writestr(info.filename, data)
+    print(f"wrote {path.relative_to(HERE.parent)}")
+
+
 def main():
     with zipfile.ZipFile(SRC) as z:
         items = read_project(z)
@@ -187,12 +241,8 @@ def main():
                   f"bar overlap {r['clash_before']:.3f} -> {r['clash_after']:.3f} mm2, "
                   f"smallest gap now {r['gap_after']:.3f} mm, "
                   f"volume {r['volume'][0]:.1f} -> {r['volume'][1]:.1f} mm3")
-        OUT.parent.mkdir(exist_ok=True)
-        with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as out:
-            for info in z.infolist():
-                data = replaced[info.filename].encode() if info.filename in replaced else z.read(info.filename)
-                out.writestr(info.filename, data)
-    print(f"wrote {OUT.relative_to(HERE.parent)}")
+        write(z, OUT, replaced)
+        write(z, TEST_OUT, replaced, keep=arm_test_ids(items))
 
 
 if __name__ == "__main__":

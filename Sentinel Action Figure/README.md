@@ -34,7 +34,12 @@ python3 -m venv .venv
 .venv/bin/python cad/build.py
 ```
 
-This writes `out/sentinel-eased-sleeves.3mf`. The assembly guide PDF is inside the downloaded 3MF, under `Auxiliaries/Assembly Guide/`.
+This writes two files:
+
+- `out/sentinel-eased-sleeves.3mf`: the whole figure.
+- `out/sentinel-arm-test.3mf`: one arm only, to check the fit before printing the figure. Plate 1 has the skeleton parts (PETG): one upper-arm bar, forearm bone, elbow clip and hand. Plate 2 has the armor (PLA): both elbow sleeves, both shoulder armors (the two copies are mirror images) and one wrist armor.
+
+The assembly guide PDF is inside the downloaded 3MF, under `Auxiliaries/Assembly Guide/`.
 
 ## Credit and license
 
