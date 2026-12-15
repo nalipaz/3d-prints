@@ -2,6 +2,8 @@
 
 Replacement battery cover for the VOILEIPAGI digital travel alarm clock, a small square LCD clock with indoor temperature and humidity that runs on 3 AAA batteries. The cover has "PRC REG. NO. 201830524492.3" molded into it. Modeled from caliper measurements and photos of the cover from a second clock of the same kind. Prints inside face down with no supports.
 
+MakerWorld: https://makerworld.com/en/models/3828519-battery-cover-for-voileipagi-363-alarm-clock
+
 ## The clock
 
 From its Amazon listing:
@@ -30,7 +32,7 @@ A first print came out 1 mm short in both length and width next to the original,
 - `out/battery-cover.stl` the same cover as a bare mesh
 - `out/previews/` renders: `cover-outside.png`, and `clip-side.png`, the clip seen from the side
 - `pictures/` photos of the clock, the original cover and the printed one, and the two MakerWorld covers cut from them
-- `makerworld-listing.md` the text for the MakerWorld listing, not published yet
+- `makerworld-listing.md` the text of the MakerWorld listing
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
 

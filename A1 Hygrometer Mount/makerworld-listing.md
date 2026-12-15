@@ -1,6 +1,8 @@
 # MakerWorld listing: A1 Hygrometer Mount
 
-Not published yet. Drafted 2026-12-15. Add the live link here and a `MakerWorld:` line to `README.md` once it is up.
+Live listing: https://makerworld.com/en/models/3828795-snap-on-hygrometer-mount-for-bambu-lab-a1-screen
+
+Published 2026-12-15. Checked against the live page the same day.
 
 ## Title (48 characters, limit is 50)
 
@@ -47,13 +49,12 @@ The photos show the version before the last change. In the current file the bott
 
 One piece, front face down on a textured PEI plate, no supports and no brim. Standard 0.2 mm settings with a 0.4 mm nozzle. Prints in about an hour on the A1.
 
-**Profile details to confirm in Bambu Studio before publishing**
+**Profile details shown on the page**
 
-- Printer: Bambu Lab A1, 0.4 mm nozzle
-- Filament: PLA, white
-- Print time: about 1 hour
+- Printer: Bambu Lab A1
+- Filament: PLA, 14 g
+- Print time: 47 min
 - Plates: 1
-- Layer height, walls and infill: assumed to be the Bambu Studio 0.20 mm Standard defaults. Check the sliced plate and correct the profile name if they differ, and add the filament weight.
 
 ## Tags
 
@@ -61,7 +62,7 @@ bambu lab a1, a1, hygrometer, mini hygrometer, thermometer, humidity, screen, to
 
 ## Category
 
-3D Printer > Printer Accessories (pick the closest match on the upload page)
+Not shown on the public page. Drafted as 3D Printer > Printer Accessories.
 
 ## License
 
@@ -80,6 +81,8 @@ In `pictures/`:
 
 - Cover, 4:3: `cover-4x3.jpg` (2400 x 1800, made from `IMG_2389.jpeg`)
 - Cover, 3:4: `cover-3x4.jpg` (1800 x 2400, made from `IMG_2389.jpeg`)
+
+The live gallery has the 3D view and three photos.
 
 After the covers:
 

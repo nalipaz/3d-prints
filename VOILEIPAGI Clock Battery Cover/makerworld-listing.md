@@ -1,6 +1,8 @@
 # MakerWorld listing: Battery Cover for VOILEIPAGI 363 Alarm Clock
 
-Not published yet. The current version was printed and fits the clock (confirmed 2026-12-15).
+Live listing: https://makerworld.com/en/models/3828519-battery-cover-for-voileipagi-363-alarm-clock
+
+Published 2026-12-15, after the current version was printed and fits the clock. Checked against the live page the same day: the title, profile name and tags match this file, except that the page shows the tag "Sandwich cake" where this file has "VOILEIPAGI", and the page shows the license as CC BY-NC 4.0 where this file and the repo say CC BY-NC-SA 4.0.
 
 `cad/cover.scad` is the customizer file (Parametric Model Maker) and `out/battery-cover.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
@@ -67,7 +69,7 @@ battery cover, battery door, alarm clock, VOILEIPAGI, replacement part, spare pa
 
 Household > Other House Models
 
-Not checked against MakerWorld's category list.
+Not checked against the live page.
 
 ## License
 
