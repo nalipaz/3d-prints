@@ -10,10 +10,10 @@
 // readings and for the one place where they do not add up.
 
 /* [Plate] */
-// Length of the plate without the tab (mm). Measured 53.98 and 54.10.
-plate_length = 54.0; // [30:0.1:90]
-// Width of the plate (mm). Measured 36.1.
-plate_width = 36.1; // [20:0.1:70]
+// Length of the plate without the tab (mm). Lip 4 + panel 46 + strip 5; a first print at 54.0 came out 1 mm short.
+plate_length = 55.0; // [30:0.1:90]
+// Width of the plate (mm). A first print at 36.1 came out 1 mm narrower than the original.
+plate_width = 37.1; // [20:0.1:70]
 // Thickness of the thin plate (mm). Measured 0.95 to 0.99.
 plate_thickness = 1.0; // [0.6:0.1:2]
 // Taken off each edge of the plate so the print drops into the opening (mm)
@@ -22,8 +22,8 @@ fit_clearance = 0.1; // [0:0.05:0.4]
 /* [Raised panel] */
 // Thickness of the cover at the raised panel (mm). Measured 1.93; 2.0 is a whole number of 0.2 mm layers.
 total_thickness = 2.0; // [1:0.1:4]
-// Thin lip between the tab end of the plate and the panel (mm). Measured 4; 3.5 here so the lip, panel and strip fit the 54 mm plate.
-lip_tab_end = 3.5; // [0:0.1:10]
+// Thin lip between the tab end of the plate and the panel (mm). Measured 4.
+lip_tab_end = 4.0; // [0:0.1:10]
 // Thin strip at the end opposite the tab (mm). Measured 5, twice.
 strip_far_end = 5.0; // [0:0.1:15]
 // Thin lip along one long edge (mm). The original has none: the panel runs the full width.
@@ -34,12 +34,14 @@ lip_side_b = 0; // [0:0.1:5]
 /* [Tab] */
 // Width of the tab (mm). Measured 9.2.
 tab_width = 9.2; // [4:0.1:20]
-// How far the tab sticks out from the plate (mm). Measured: 57.2 over plate and tab, less 54.0.
-tab_length = 3.2; // [1:0.1:8]
-// Thickness of the tab at its raised clip (mm). Measured 1.4.
+// How far the tab sticks out from the plate (mm). Measured 3: lip and tab together 7, less the 4 mm lip.
+tab_length = 3.0; // [1:0.1:8]
+// Thickness of the tab at the high edge of its clip (mm). Measured 1.4.
 tab_tip_thickness = 1.4; // [0.6:0.1:3]
-// Length of the raised clip at the tip of the tab (mm). Measured 2. 0 makes the whole tab flat.
+// Length of the clip, a wedge on the outside face of the tab (mm). Measured 2. 0 makes the whole tab flat.
 tab_tip_length = 2.0; // [0:0.1:8]
+// Which end of the wedge is the high one: the tip of the tab, or the end nearer the plate
+clip_high_end = "tip"; // [tip, plate]
 // Sideways shift of the tab from the middle of the plate (mm)
 tab_offset = 0; // [-10:0.1:10]
 
@@ -77,7 +79,8 @@ module panel() {
         cube([panel_x1 - panel_x0, panel_y1 - panel_y0, total_thickness - plate_thickness + eps]);
 }
 
-// The tab, with a raised tip that is sloped on the outer side so it slides into the slot.
+// The tab: flat on the inside face, with a triangular wedge on the outside face at its tip.
+// The wedge never goes below the plate.
 module tab() {
     translate([-tab_length, W / 2 + tab_offset - tab_w / 2, 0]) {
         cube([tab_length + eps, tab_w, plate_thickness]);
@@ -85,8 +88,9 @@ module tab() {
             translate([0, tab_w, plate_thickness - eps])
                 rotate([90, 0, 0])
                     linear_extrude(tab_w)
-                        polygon([[0, 0], [tip_len, 0], [tip_len, tip_rise + eps],
-                                 [min(tip_len, tip_rise) * 0.6, tip_rise + eps]]);
+                        polygon(clip_high_end == "tip"
+                            ? [[0, 0], [tip_len, 0], [0, tip_rise + eps]]
+                            : [[0, 0], [tip_len, 0], [tip_len, tip_rise + eps]]);
     }
 }
 

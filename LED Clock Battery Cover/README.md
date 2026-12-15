@@ -2,7 +2,7 @@
 
 Replacement battery cover for a small square LED alarm clock with a temperature display and a 3 x AAA compartment. The brand is unknown. The cover has "PRC REG. NO. 201830524492.3" molded into it. Modeled from caliper measurements and photos of the cover from a second clock of the same kind. Prints inside face down with no supports.
 
-Not printed or test-fitted yet.
+A first print came out 1 mm short in both length and width next to the original, and its clip was a square block where the original has a wedge. The sizes below include those corrections. The corrected version has not been printed or test-fitted yet.
 
 - `cad/cover.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/battery-cover.3mf` Bambu Studio project with the cover (A1, 0.20 mm, PETG settings)
@@ -13,34 +13,34 @@ Not printed or test-fitted yet.
 
 ## Shape
 
-A thin plate, 54 x 36.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab is a raised clip. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
+A thin plate, 55 x 37.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab carries the clip, a triangular wedge on the outside face that is highest at the tip of the tab and slopes down to the tab toward the plate. The inside face of the tab is flat and level with the plate. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
 
 ## Sizes
 
-All measured with calipers on the original, in mm:
+Measured with calipers on the original, in mm, then corrected against a first print:
 
 | What | Original | Model |
 | --- | --- | --- |
-| Plate and tab together | 57.2 | 57.2 |
-| Plate length without the tab | 53.98, 54.10 | 54.0 |
-| Plate width | 36.1 | 36.1 |
-| Raised panel, along the length | 46 | 45.5 |
-| Raised panel, across the width | full width, no lips | 36.1 |
-| Thin lip at the tab end | 4 | 3.5 |
+| Plate and tab together | 57.98, later 57.2 | 58.0 |
+| Plate length without the tab | 55 (4 + 46 + 5) | 55.0 |
+| Plate width | 1 more than the first print's 36.1 | 37.1 |
+| Raised panel, along the length | 46 | 46.0 |
+| Raised panel, across the width | full width, no lips | 37.1 |
+| Thin lip at the tab end | 4 | 4.0 |
 | Thin strip at the far end | 5, measured twice | 5.0 |
-| Lip and tab together | 7 | 6.7 |
-| Tab length | 3 (7 less 4), 3.2 (57.2 less 54.0) | 3.2 |
+| Lip and tab together | 7 | 7.0 |
+| Tab length | 3 (7 less 4) | 3.0 |
 | Tab width | 9.2 | 9.2 |
-| Raised clip at the tip of the tab, length | 2 | 2.0 |
-| Raised clip, thickness | 1.4 | 1.4 |
+| Clip wedge at the tip of the tab, length | 2 | 2.0 |
+| Clip wedge, thickness at its high edge | 1.4 | 1.4 |
 | Thin plate thickness | 0.95, 0.99 | 1.0 |
 | Thickness at the raised panel | 1.93 | 2.0 |
 
-The lip, panel and strip readings add up to 55 mm (4 + 46 + 5), and the plate is 54 mm. The model keeps the plate at 54.0 and the strip at 5.0, and takes 0.5 mm off the lip and 0.5 mm off the panel. The panel is whatever is left between the lip and the strip, so change `lip_tab_end` to move its edge at the tab end.
+The first print used a 54.0 x 36.1 plate, from readings of 53.98, 54.10 and 36.1. Held against the original it was 1 mm short both ways, so the plate is now 55.0 x 37.1. At 55.0 the lip, panel and strip readings fit exactly (4 + 46 + 5), and plate and tab together come to 58.0, the first caliper reading.
 
-The thicknesses are rounded to whole 0.2 mm layers. The model takes 0.1 mm off each edge of the plate and each side of the tab so the print drops into the opening; set `fit_clearance` to change that.
+The tab on the first print also looked about 2 mm short. The model keeps the tab at the measured 3 mm, which with the longer plate puts its tip 0.8 mm further out than before; raise `tab_length` if it still falls short.
 
-An earlier reading of 57.98 over plate and tab and one of 10.06 for the tab width were replaced by 57.2 and 9.2.
+The thicknesses are rounded to whole 0.2 mm layers. The model takes 0.1 mm off each edge of the plate and each side of the tab so the print drops into the opening; set `fit_clearance` to change that. `clip_high_end` flips the wedge so its high edge is nearer the plate.
 
 ## Rebuild
 
