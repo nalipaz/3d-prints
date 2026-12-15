@@ -40,6 +40,8 @@ tab_length = 3.0; // [1:0.1:8]
 tab_tip_thickness = 1.4; // [0.6:0.1:3]
 // Length of the clip, a wedge on the outside face of the tab (mm). Measured 2. 0 makes the whole tab flat.
 tab_tip_length = 2.0; // [0:0.1:8]
+// Thickness of the tab at the very tip, where the wedge starts (mm). The original is almost a point; 0.4 is two layers.
+tab_edge_thickness = 0.4; // [0.2:0.1:2]
 // Which end of the wedge is the high one: the tip of the tab, or the end nearer the plate
 clip_high_end = "plate"; // [tip, plate]
 // Sideways shift of the tab from the middle of the plate (mm)
@@ -68,7 +70,6 @@ panel_y0 = max(0, lip_side_b - fit_clearance);
 panel_y1 = W - max(0, lip_side_a - fit_clearance);
 tab_w = tab_width - 2 * fit_clearance;
 tip_len = min(tab_tip_length, tab_length);
-tip_rise = max(0, tab_tip_thickness - plate_thickness);
 
 module plate() {
     cube([L, W, plate_thickness]);
@@ -79,19 +80,21 @@ module panel() {
         cube([panel_x1 - panel_x0, panel_y1 - panel_y0, total_thickness - plate_thickness + eps]);
 }
 
-// The tab: flat on the inside face, with a triangular wedge on the outside face at its tip.
-// The wedge never goes below the plate.
+// The tab, as one side profile pushed across its width. The inside face is flat and level with
+// the plate. With the high end toward the plate, the outer part is a wedge that starts thin at the
+// tip and rises to the clip height, then drops to the plate thickness for the rest of the tab.
 module tab() {
-    translate([-tab_length, W / 2 + tab_offset - tab_w / 2, 0]) {
-        cube([tab_length + eps, tab_w, plate_thickness]);
-        if (tip_len > 0 && tip_rise > 0)
-            translate([0, tab_w, plate_thickness - eps])
-                rotate([90, 0, 0])
-                    linear_extrude(tab_w)
-                        polygon(clip_high_end == "tip"
-                            ? [[0, 0], [tip_len, 0], [0, tip_rise + eps]]
-                            : [[0, 0], [tip_len, 0], [tip_len, tip_rise + eps]]);
-    }
+    t = plate_thickness;
+    h = max(tab_tip_thickness, t);
+    e = min(tab_edge_thickness, h);
+    profile = tip_len <= 0 ? [[0, 0], [tab_length + eps, 0], [tab_length + eps, t], [0, t]]
+        : clip_high_end == "tip"
+            ? [[0, 0], [tab_length + eps, 0], [tab_length + eps, t], [tip_len, t], [0, h]]
+            : [[0, 0], [tab_length + eps, 0], [tab_length + eps, t], [tip_len, t], [tip_len, h], [0, e]];
+    translate([-tab_length, W / 2 + tab_offset - tab_w / 2 + tab_w, 0])
+        rotate([90, 0, 0])
+            linear_extrude(tab_w)
+                polygon(profile);
 }
 
 // Solid triangle pointing away from the tab, the direction the cover slides to open.

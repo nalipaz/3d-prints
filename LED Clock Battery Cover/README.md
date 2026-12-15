@@ -13,7 +13,7 @@ A first print came out 1 mm short in both length and width next to the original,
 
 ## Shape
 
-A thin plate, 55 x 37.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab carries the clip, a triangular wedge on the outside face that is thin at the tip of the tab and rises toward the plate, ending in a straight drop 1 mm short of it. The inside face of the tab is flat and level with the plate. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
+A thin plate, 55 x 37.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab carries the clip, a triangular wedge on the outside face that starts 0.4 mm thick at the tip of the tab, almost a point as on the original, and rises to 1.4 mm toward the plate, ending in a straight drop 1 mm short of it. The inside face of the tab is flat and level with the plate. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
 
 ## Sizes
 
@@ -33,6 +33,7 @@ Measured with calipers on the original, in mm, then corrected against a first pr
 | Tab width | 9.2 | 9.2 |
 | Clip wedge at the tip of the tab, length | 2 | 2.0 |
 | Clip wedge, thickness at its high edge | 1.4 | 1.4 |
+| Clip wedge, thickness at the tip | almost a point | 0.4 |
 | Thin plate thickness | 0.95, 0.99 | 1.0 |
 | Thickness at the raised panel | 1.93 | 2.0 |
 
