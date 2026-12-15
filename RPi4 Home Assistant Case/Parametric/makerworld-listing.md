@@ -136,7 +136,7 @@ CC BY-SA, the same as the original.
 
 - `out/rpi4-home-assistant-case-parametric-default.3mf` the print profile
 
-Two files for the Parametric Model Maker, in `out/`. Each has a note field on the upload form:
+Two files for the Parametric Model Maker, in `out/`. Each has a note field on the upload form. The note is not shown to visitors: the Customize dialog on the published page lists only each file's name and "OpenSCAD" (seen 2026-12-14). So the file names and the description have to say which file is which:
 
 | File | Note |
 |---|---|
