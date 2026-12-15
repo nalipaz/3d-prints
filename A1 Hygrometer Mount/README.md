@@ -7,4 +7,6 @@ The hygrometer is a Serundo Auto Digital Hygrometer Thermometer (Amazon, packs o
 - `cad/mount.py` is the parametric model (`.venv/bin/python cad/mount.py`); dependencies are in `requirements.txt`
 - `out/` has the printable `.3mf` and `.stl`
 
+MakerWorld: https://makerworld.com/en/models/3828795-snap-on-hygrometer-mount-for-bambu-lab-a1-screen
+
 License: CC BY-NC-SA 4.0, see [LICENSE.md](../LICENSE.md).
