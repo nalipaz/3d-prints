@@ -81,19 +81,18 @@ CC BY-NC-SA 4.0
 
 ## Covers and pictures
 
-In `pictures/`, GPS data removed. Both covers are cut from `original-and-printed-cover.jpeg`:
+In `pictures/`, GPS data removed. Both covers are cut from `clock-back-printed-cover.jpeg`, the printed cover fitted on the clock:
 
-- `cover-4x3.jpeg` the 4:3 cover, 1600 x 1200, the printed cover on the left and the original on the right
-- `cover-3x4.jpeg` the 3:4 cover, 1200 x 1600, the printed cover alone
+- `cover-4x3.jpeg` the 4:3 cover, 1600 x 1200, the back of the clock close up
+- `cover-3x4.jpeg` the 3:4 cover, 1200 x 1600, the whole back of the clock
 
 Photos, in the order to upload them after the cover:
 
-1. `original-and-printed-cover.jpeg` the original cover and the printed one together
-2. `clock-back-batteries.jpeg` the back of the clock with the battery compartment open
-3. `clock-back-original-cover.jpeg` the back of the clock with the original cover in place
-4. `clock-front-on-desk.jpeg` the clock from the front, standing on a desk
-5. `clock-front-on-wall.jpeg` the clock from the front, hanging on a wall
-
-There is no photo yet of the printed cover fitted on the clock; photo 3 shows the original. That photo is the one most worth adding.
+1. `clock-back-printed-cover.jpeg` the back of the clock with the printed cover in place
+2. `original-and-printed-cover.jpeg` the original cover and the printed one together
+3. `clock-back-batteries.jpeg` the back of the clock with the battery compartment open
+4. `clock-back-original-cover.jpeg` the back of the clock with the original cover in place
+5. `clock-front-on-desk.jpeg` the clock from the front, standing on a desk
+6. `clock-front-on-wall.jpeg` the clock from the front, hanging on a wall
 
 Renders in `out/previews/`: `cover-outside.png` and `clip-side.png`, the wedge clip from the side.
