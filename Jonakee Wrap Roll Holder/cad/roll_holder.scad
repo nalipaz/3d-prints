@@ -7,7 +7,7 @@
 // Inside diameter of the cardboard core (mm). Costco stretch wrap measured 35.28.
 core_diameter = 35.28; // [25:0.01:60]
 // How far each arm is squeezed in when the roll is on (mm). More grips harder.
-squeeze = 1.0; // [0.4:0.1:2.5]
+squeeze = 1.3; // [0.4:0.1:2.5]
 
 /* [Spring arms] */
 // Number of arms
