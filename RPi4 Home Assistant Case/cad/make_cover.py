@@ -4,8 +4,8 @@ vented case, with text saying it is customizable and listing the options.
 
 MakerWorld takes a 4:3 cover (required, web and app) and a 3:4 cover (shown larger in the app):
 
-    out/Parametric/rpi4-home-assistant-case-parametric-cover.jpg       4:3
-    out/Parametric/rpi4-home-assistant-case-parametric-cover-3x4.jpg   3:4
+    pictures/Parametric/rpi4-home-assistant-case-parametric-cover.jpg       4:3
+    pictures/Parametric/rpi4-home-assistant-case-parametric-cover-3x4.jpg   3:4
 
 Needs Pillow and the macOS system font Helvetica Neue.
 
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 PHOTO = ROOT / "pictures" / "Vented 2-Plate" / "rpi4-home-assistant-case-vented-2-plate-3.jpeg"
-OUT = ROOT / "out" / "Parametric"
+OUT = ROOT / "pictures" / "Parametric"
 FONT = "/System/Library/Fonts/HelveticaNeue.ttc"
 
 DARK, BLUE, WHITE, GREY = "#17222B", "#41BDF5", "#FFFFFF", "#B9C6CF"
