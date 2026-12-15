@@ -13,7 +13,7 @@ A first print came out 1 mm short in both length and width next to the original,
 
 ## Shape
 
-A thin plate, 55 x 37.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab carries the clip, a triangular wedge on the outside face that is highest at the tip of the tab and slopes down to the tab toward the plate. The inside face of the tab is flat and level with the plate. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
+A thin plate, 55 x 37.1 mm and 1 mm thick, with a raised panel on the outside face that brings the thickness to 2 mm. The panel runs the full width of the plate. A 9.2 mm wide tab on one short end goes into a slot in the clock; the outer 2 mm of the tab carries the clip, a triangular wedge on the outside face that is thin at the tip of the tab and rises toward the plate, ending in a straight drop 1 mm short of it. The inside face of the tab is flat and level with the plate. The thin strip on the other short end slides under the edge of the opening. The engraved arrow points the way the cover slides to open, away from the tab.
 
 ## Sizes
 
@@ -40,7 +40,7 @@ The first print used a 54.0 x 36.1 plate, from readings of 53.98, 54.10 and 36.1
 
 The tab on the first print also looked about 2 mm short. The model keeps the tab at the measured 3 mm, which with the longer plate puts its tip 0.8 mm further out than before; raise `tab_length` if it still falls short.
 
-The thicknesses are rounded to whole 0.2 mm layers. The model takes 0.1 mm off each edge of the plate and each side of the tab so the print drops into the opening; set `fit_clearance` to change that. `clip_high_end` flips the wedge so its high edge is nearer the plate.
+The thicknesses are rounded to whole 0.2 mm layers. The model takes 0.1 mm off each edge of the plate and each side of the tab so the print drops into the opening; set `fit_clearance` to change that. `clip_high_end` flips the wedge so its high edge is at the tip; a second print showed that was the wrong way round.
 
 ## Rebuild
 

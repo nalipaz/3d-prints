@@ -41,7 +41,7 @@ tab_tip_thickness = 1.4; // [0.6:0.1:3]
 // Length of the clip, a wedge on the outside face of the tab (mm). Measured 2. 0 makes the whole tab flat.
 tab_tip_length = 2.0; // [0:0.1:8]
 // Which end of the wedge is the high one: the tip of the tab, or the end nearer the plate
-clip_high_end = "tip"; // [tip, plate]
+clip_high_end = "plate"; // [tip, plate]
 // Sideways shift of the tab from the middle of the plate (mm)
 tab_offset = 0; // [-10:0.1:10]
 
