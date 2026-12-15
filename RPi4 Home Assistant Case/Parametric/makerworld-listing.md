@@ -1,6 +1,6 @@
 # MakerWorld listing: RPi4 Home Assistant Case, Customizable
 
-Draft, not published. Written 2026-12-14.
+Published 2026-12-14: https://makerworld.com/en/models/3822435-homeassistant-rpi-4-case-customizable-remix
 
 To be published as a **remix** of ["HomeAssistant RPi 4 case"](https://makerworld.com/models/2156673-homeassistant-rpi-4-case) by user_4235115671. On MakerWorld the summary is the first paragraph of the description.
 
@@ -153,8 +153,8 @@ There are no photos of a case made with the customizer. Until there are:
 2. `out/previews/rpi4-home-assistant-case-parametric-preview.png` (four configurations, rendered).
 3. Photos of the three fixed versions from `../Vented 2-Plate/pictures/` and `../Fan Snapfit/pictures/`, which are the same parts the default settings make. Say so in the captions.
 
-## Before publishing
+## Open points
 
-- Neither `.scad` file has been opened in MakerWorld's customizer. Check that both load, that the menus read well, and that the two plates and three colors come through.
+- Both `.scad` files load in MakerWorld's customizer and each makes two plates in the right colors (checked 2026-12-14, one configuration per file; the meshes matched local renders). Not yet checked: the `.3mf` the customizer's Download button exports, and whether the logo inlay arrives in it as its own part with its own color. In the customizer's preview mesh the inlay is fused into the lid and shown only as white faces on the lid's top.
 - Auto Arrangement in the profile configuration may pull the logo inlay away from the lid. If it does, turn it off.
 - The Fan Snapfit listing describes a base with 30 floor slots of 13 mm and wall-mount holes 44 mm apart. The base in `../Fan Snapfit/out/` has 24 slots of 21 mm and holes 40 mm apart, the same as the Vented Snapfit base, and that is what the customizer reproduces. One of the two is out of date.

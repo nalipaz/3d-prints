@@ -8,7 +8,7 @@ Each version has its own folder, with `cad/`, `out/` and `pictures/` inside it a
   - `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
 - `Vented Snapfit/` vented case with a snap-fit lid ([MakerWorld](https://makerworld.com/en/models/3775437-homeassistant-rpi-4-case-vented-snap-fit-remix)). Its listing uses the Vented 2-Plate photos.
 - `Fan Snapfit/` snap-fit case with a fan ([MakerWorld](https://makerworld.com/en/models/3774527-homeassistant-rpi-4-case-fan-and-snap-fit-remix))
-- `Parametric/` the customizable version for MakerWorld's Parametric Model Maker. Its listing is a draft, not yet published.
+- `Parametric/` the customizable version for MakerWorld's Parametric Model Maker ([MakerWorld](https://makerworld.com/en/models/3822435-homeassistant-rpi-4-case-customizable-remix))
   - `cad/case.scad` the model, with `cad/check.py`
   - `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
   - `cad/build_3mf.py` builds the print profile, a `.3mf` of `cad/case.scad` at its default settings
@@ -39,7 +39,7 @@ It was measured from the printable files of the three fixed versions. With match
 
 `python3 cad/check.py`, also run from `Parametric/`, renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, that a Pi 4 board and each fan size fit, and that the two MakerWorld files are current and build the same parts. It needs OpenSCAD and the packages in `cad/requirements.txt`.
 
-Only the three fixed versions have been printed. The script has not yet been tried inside MakerWorld's customizer.
+Only the three fixed versions have been printed. Both files were tried in MakerWorld's customizer on 2026-12-14, one configuration each: the no-fan file with four screws, no feet, wall-mount holes and 5 mm of extra headroom, and the fan file with a 40 mm fan, 10 mm thick, on screw holes. The lid and base MakerWorld generated matched a local OpenSCAD render of the same settings in size, volume and surface area. The customizer's own Download step was not checked: it did not finish in an automated browser session.
 
 ## Credit and license
 
