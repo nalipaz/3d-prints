@@ -149,8 +149,9 @@ Both are generated from `cad/case.scad` by `cad/make_variants.py`.
 
 There are no photos of a case made with the customizer. Until there are:
 
-1. `out/Parametric/rpi4-home-assistant-case-parametric-preview.png` (four configurations, rendered). Cover image.
-2. Photos of the three fixed versions from `pictures/Vented 2-Plate/` and `pictures/Fan Snapfit/`, which are the same parts the default settings make. Say so in the captions.
+1. `out/Parametric/rpi4-home-assistant-case-parametric-cover.jpg`. Cover image: the photo `pictures/Vented 2-Plate/rpi4-home-assistant-case-vented-2-plate-3.jpeg` beside a panel reading "Customizable" with the options listed. Made by `cad/make_cover.py`.
+2. `out/Parametric/rpi4-home-assistant-case-parametric-preview.png` (four configurations, rendered).
+3. Photos of the three fixed versions from `pictures/Vented 2-Plate/` and `pictures/Fan Snapfit/`, which are the same parts the default settings make. Say so in the captions.
 
 ## Before publishing
 
