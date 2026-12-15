@@ -1,6 +1,6 @@
 # MakerWorld listing: Battery Cover for VOILEIPAGI 363 Alarm Clock
 
-Not published yet. Do not publish until the current version has been printed and fits the clock: the first print was 1 mm short each way and had the wrong clip, the model was corrected three times after it, and the corrected model has not been printed. The description below is written as if it fits, and says the sizes were checked against a print; make that true first.
+Not published yet. The current version was printed and fits the clock (confirmed 2026-12-15).
 
 `cad/cover.scad` is the customizer file (Parametric Model Maker) and `out/battery-cover.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
@@ -81,11 +81,19 @@ CC BY-NC-SA 4.0
 
 ## Covers and pictures
 
-Both covers are computer renders, in `out/previews/`:
+In `pictures/`, GPS data removed. Both covers are cut from `original-and-printed-cover.jpeg`:
 
-- `cover-4x3.png` the 4:3 cover, 1600 x 1200, the outside face with the tab at the left
-- `cover-3x4.png` the 3:4 cover, 1200 x 1600, the outside face with the tab at the top
+- `cover-4x3.jpeg` the 4:3 cover, 1600 x 1200, the printed cover on the left and the original on the right
+- `cover-3x4.jpeg` the 3:4 cover, 1200 x 1600, the printed cover alone
 
-Other renders in `out/previews/`: `cover-outside.png` and `clip-side.png`, the wedge clip from the side.
+Photos, in the order to upload them after the cover:
 
-There are no photos in the repo yet, so there is no `pictures/` folder. Worth adding before publishing: the printed cover next to the original, the cover fitted on the clock, and the clock from the front so people can recognize it. A photo of the cover on the clock would make a better cover image than the render. Strip GPS data from photos before committing them.
+1. `original-and-printed-cover.jpeg` the original cover and the printed one together
+2. `clock-back-batteries.jpeg` the back of the clock with the battery compartment open
+3. `clock-back-original-cover.jpeg` the back of the clock with the original cover in place
+4. `clock-front-on-desk.jpeg` the clock from the front, standing on a desk
+5. `clock-front-on-wall.jpeg` the clock from the front, hanging on a wall
+
+There is no photo yet of the printed cover fitted on the clock; photo 3 shows the original. That photo is the one most worth adding.
+
+Renders in `out/previews/`: `cover-outside.png` and `clip-side.png`, the wedge clip from the side.

@@ -21,14 +21,15 @@ From its Amazon listing:
 
 ## Status
 
-A first print came out 1 mm short in both length and width next to the original, and its clip was a square block where the original has a wedge. The sizes below include those corrections. The corrected version has not been printed or test-fitted yet.
+A first print came out 1 mm short in both length and width next to the original, and its clip was a square block where the original has a wedge. The sizes below include those corrections. The corrected version was printed and fits the clock (2026-12-15).
 
 ## Files
 
 - `cad/cover.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/battery-cover.3mf` Bambu Studio project with the cover (A1, 0.20 mm, PETG settings)
 - `out/battery-cover.stl` the same cover as a bare mesh
-- `out/previews/` renders: `cover-4x3.png` and `cover-3x4.png` (the MakerWorld covers), `cover-outside.png`, and `clip-side.png`, the clip seen from the side
+- `out/previews/` renders: `cover-outside.png`, and `clip-side.png`, the clip seen from the side
+- `pictures/` photos of the clock, the original cover and the printed one, and the two MakerWorld covers cut from them
 - `makerworld-listing.md` the text for the MakerWorld listing, not published yet
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
