@@ -35,12 +35,12 @@ lip_side_b = 1.3; // [0:0.1:5]
 /* [Tab] */
 // Width of the tab (mm). Measured 10.06.
 tab_width = 10.0; // [4:0.1:20]
-// How far the tab sticks out from the plate (mm). From photo.
-tab_length = 3.2; // [1:0.1:8]
+// How far the tab sticks out from the plate (mm). Measured: 57.98 over plate and tab, less 53.98.
+tab_length = 4.0; // [1:0.1:8]
 // Thickness of the tab at its raised tip (mm). Measured 1.37.
 tab_tip_thickness = 1.4; // [0.6:0.1:3]
 // Length of the raised part at the tip of the tab (mm). From photo. 0 makes the whole tab flat.
-tab_tip_length = 1.5; // [0:0.1:8]
+tab_tip_length = 2.0; // [0:0.1:8]
 // Sideways shift of the tab from the middle of the plate (mm)
 tab_offset = 0; // [-10:0.1:10]
 

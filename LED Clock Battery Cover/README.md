@@ -25,6 +25,8 @@ Measured with calipers on the original:
 | Plate width | 35.99 | 36.0 |
 | Thin plate thickness | 0.95, 0.99 | 1.0 |
 | Thickness at the raised panel | 1.93 | 2.0 |
+| Plate and tab together | 57.98 | 58.0 |
+| Tab length (57.98 less 53.98) | 4.0 | 4.0 |
 | Tab width | 10.06 | 10.0 |
 | Tab thickness at its thickest | 1.37 | 1.4 |
 
@@ -34,14 +36,11 @@ Scaled from a photo, so they may be off by a few tenths of a millimeter:
 
 | What | Model |
 | --- | --- |
-| Tab length | 3.2 |
-| Raised tip of the tab, length | 1.5 |
+| Raised tip of the tab, length (about half the tab) | 2.0 |
 | Thin lip between the tab end and the panel | 3.3 |
 | Thin strip at the far end | 7.0 |
 | Thin lip on the long edge above the arrow (tab on the left) | 0.3 |
 | Thin lip on the other long edge | 1.3 |
-
-A caliper reading of 57.98 mm over the plate and tab was taken with the cover at an angle in the jaws. It would make the tab 4.0 mm long. The photo gives 3.2 mm, and the model uses that.
 
 The tab is modeled 1 mm thick with a raised tip, 1.4 mm thick. This is a reading of the photos and has not been confirmed on the part.
 
