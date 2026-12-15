@@ -4,9 +4,9 @@ Not published yet. When it is, add the link to the listing here and a `MakerWorl
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-## Title (49 characters, limit is 50)
+## Title (48 characters, limit is 50)
 
-Parametric Wrap Roll Holder (Kirkland, 10 mm Rod)
+Parametric Wrap Roll Holder for Any Core and Rod
 
 ## Summary
 
