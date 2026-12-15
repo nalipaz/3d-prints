@@ -63,7 +63,7 @@ Check that the slicer shows the thin walls of the sleeve as solid lines with no 
 **Assembly**
 
 1. Press the gasket into the door's groove, lip facing out.
-2. Glue two magnets into the door and two into the ears above the sleeve's mouth. Check the polarity before the glue sets.
+2. Glue two magnets into the door and two into the ears above the sleeve's mouth. Check the polarity before the glue sets. Push each one to the bottom of its pocket. The sleeve's magnets then stand 0.2 mm out of the raised pads on the ears, and the door's sit 0.3 mm below its face. The closed door lands on the pads with the magnets almost touching.
 3. Press the hygrometer into the door.
 4. Line up the door's hinge knuckles with the sleeve's and slide the long pin through.
 5. Push a short pin through each side rib of the door into the tab beside it.

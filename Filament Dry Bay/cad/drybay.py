@@ -63,7 +63,10 @@ class P:
 
     # ---- magnets (6 x 2 mm discs), two at the top
     mag_d: float = 6.2
-    mag_depth: float = 2.3
+    mag_depth: float = 2.3       # door pocket: a 2 mm magnet sits 0.3 below the door's face
+    mag_t: float = 2.0           # magnet thickness
+    mag_pad: float = 0.55        # pad on each sleeve ear that the closed door lands on (door_gap less a hair)
+    mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the pad, into the door's pocket
     mag_x: float = 14.0
     mag_ear_w: float = 9.0
     mag_ear_h: float = 6.3       # how far the magnet ears rise above the flange
@@ -350,6 +353,10 @@ def sleeve(p: P, depth=None):
                 (p.flange_d + p.mag_ear_h + f, H + t)]
     for sx in (-1, 1):
         parts.append(prism_yz(ear_poly, sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2))
+        # raised pad round the magnet: a hard stop for the door, which brings the two magnets
+        # to within 0.15 mm of each other. It starts above the gasket lip's reach.
+        parts.append(box(sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2,
+                         -p.mag_pad, 0.01, top - 0.5, top + p.mag_ear_h))
 
     cuts = []
     if depth is None:
@@ -363,7 +370,7 @@ def sleeve(p: P, depth=None):
     s -= prism_xz(cavity_cs, -30, p.inner_d)
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
     for sx in (-1, 1):
-        s -= cyl_y(p.mag_d, -0.01, p.mag_depth, sx * p.mag_x, mag_z(p))
+        s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
     if depth is not None:
         s = s ^ box(-200, 200, -50, depth, -200, 500)
     return s
