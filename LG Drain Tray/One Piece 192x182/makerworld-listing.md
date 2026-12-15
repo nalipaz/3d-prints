@@ -86,13 +86,13 @@ CC BY-NC-SA. Original model, not a remix.
 
 ## Model files
 
-- `lg-drain-tray-one-piece-192x182.stl` from `out/One Piece 192x182/`
+- `lg-drain-tray-one-piece-192x182.stl` from `out/`
 
-The five-part split in `out/5-Part Split/` is not on MakerWorld.
+The five-part split in `../5-Part Split/out/` is not on MakerWorld.
 
 ## Photos
 
-In `pictures/One Piece 192x182/`, after the cover image:
+In `pictures/`, after the cover image:
 
 1. `lg-drain-tray-one-piece-1.jpeg`
 2. `lg-drain-tray-one-piece-2.jpeg`

@@ -4,7 +4,7 @@ base do not collide, the snap hooks hold, and a Pi 4 board and each fan size fit
 
 Needs OpenSCAD on the PATH and the packages in requirements.txt:
 
-    python3 cad/check.py
+    python3 cad/check.py      (from the Parametric folder)
 """
 import itertools
 import subprocess

@@ -95,7 +95,7 @@ CC BY-SA, the same as the original.
 
 ## Model files
 
-In `out/Vented Snapfit/`:
+In `out/`:
 
 - `RPi_HomeAssistant-Bottom.stl`
 - `RPi_HomeAssistant-Top.stl`
@@ -108,4 +108,4 @@ After the cover image:
 2. `rpi4-home-assistant-case-vented-2-plate-3.jpeg`
 3. `rpi4-home-assistant-case-vented-2-plate-5.jpeg`
 
-These are in `pictures/Vented 2-Plate/`. The listing uses photos of the Vented 2-Plate case.
+These are in `../Vented 2-Plate/pictures/`. The listing uses photos of the Vented 2-Plate case.

@@ -106,11 +106,11 @@ CC BY-SA, the same as the original.
 
 ## Model files
 
-Uploaded as `RPi4_HomeAssistant_fan_snapfit-bottom.stl` and `RPi4_HomeAssistant_fan_snapfit-lid.stl`. In the repository they are in `out/Fan Snapfit/`:
+Uploaded as `RPi4_HomeAssistant_fan_snapfit-bottom.stl` and `RPi4_HomeAssistant_fan_snapfit-lid.stl`. In the repository they are in `out/`:
 
 - `rpi4-home-assistant-case-fan-snapfit-bottom.stl`
 - `rpi4-home-assistant-case-fan-snapfit-lid.stl`
 
 ## Photos
 
-After the cover image, six photos uploaded as `RPi4_HomeAssistant_fan_snapfit-1.jpeg` to `-6.jpeg`, in that order. In the repository they are `pictures/Fan Snapfit/rpi4-home-assistant-case-fan-snapfit-1.jpeg` to `-6.jpeg`.
+After the cover image, six photos uploaded as `RPi4_HomeAssistant_fan_snapfit-1.jpeg` to `-6.jpeg`, in that order. In the repository they are `pictures/rpi4-home-assistant-case-fan-snapfit-1.jpeg` to `-6.jpeg`.

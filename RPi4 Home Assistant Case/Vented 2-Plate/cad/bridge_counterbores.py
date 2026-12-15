@@ -10,7 +10,7 @@ This cuts two extra 0.2 mm steps above each counterbore:
   layer 2: a 3 mm square, bridged across the slot at 90 degrees
 The round 2.9 mm hole then starts on the square. Run on a project .3mf:
 
-    python3 cad/bridge_counterbores.py "out/Vented 2-Plate/<name>.3mf"
+    python3 cad/bridge_counterbores.py out/<name>.3mf      (from the Vented 2-Plate folder)
 
 It rewrites the .3mf in place and writes the base and assembly STLs beside it.
 Running it again changes nothing.

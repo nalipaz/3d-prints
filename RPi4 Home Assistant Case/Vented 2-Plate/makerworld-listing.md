@@ -86,7 +86,7 @@ CC BY-SA, the same as the original.
 
 ## Model files
 
-In `out/Vented 2-Plate/`:
+In `out/`:
 
 - `rpi4-home-assistant-case-vented-2-plate-bottom.stl`
 - `rpi4-home-assistant-case-vented-2-plate-assembly.stl`
@@ -101,4 +101,4 @@ After the cover image, under the names they were uploaded with:
 3. `IMG_2233.jpeg`
 4. `IMG_2236.jpeg`
 
-The photos of this case in the repository are in `pictures/Vented 2-Plate/`.
+The photos of this case in the repository are in `pictures/`.

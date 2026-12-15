@@ -107,7 +107,7 @@ Plate 1 is the lid, printed upside down, with the logo in its first five layers.
 
 **Profile file**
 
-`out/Parametric/rpi4-home-assistant-case-parametric-default.3mf`, built by `cad/build_3mf.py` from `cad/case.scad` at its default settings. Printer, process and filament settings come from the Vented 2-Plate project.
+`out/rpi4-home-assistant-case-parametric-default.3mf`, built by `cad/build_3mf.py` from `cad/case.scad` at its default settings. Printer, process and filament settings come from the Vented 2-Plate project.
 
 ## Print settings
 
@@ -134,9 +134,9 @@ CC BY-SA, the same as the original.
 
 ## Model files
 
-- `out/Parametric/rpi4-home-assistant-case-parametric-default.3mf` the print profile
+- `out/rpi4-home-assistant-case-parametric-default.3mf` the print profile
 
-Two files for the Parametric Model Maker, in `out/Parametric/`. Each has a note field on the upload form:
+Two files for the Parametric Model Maker, in `out/`. Each has a note field on the upload form:
 
 | File | Note |
 |---|---|
@@ -149,12 +149,12 @@ Both are generated from `cad/case.scad` by `cad/make_variants.py`.
 
 There are no photos of a case made with the customizer. Until there are:
 
-1. `pictures/Parametric/rpi4-home-assistant-case-parametric-cover.jpg` for the 4:3 web and app cover, and `pictures/Parametric/rpi4-home-assistant-case-parametric-cover-3x4.jpg` for the 3:4 app cover. Both are the photo `pictures/Vented 2-Plate/rpi4-home-assistant-case-vented-2-plate-3.jpeg` with a panel reading "Customizable" and the options listed. Made by `cad/make_cover.py`.
+1. `pictures/rpi4-home-assistant-case-parametric-cover.jpg` for the 4:3 web and app cover, and `pictures/rpi4-home-assistant-case-parametric-cover-3x4.jpg` for the 3:4 app cover. Both are the photo `../Vented 2-Plate/pictures/rpi4-home-assistant-case-vented-2-plate-3.jpeg` with a panel reading "Customizable" and the options listed. Made by `cad/make_cover.py`.
 2. `out/previews/rpi4-home-assistant-case-parametric-preview.png` (four configurations, rendered).
-3. Photos of the three fixed versions from `pictures/Vented 2-Plate/` and `pictures/Fan Snapfit/`, which are the same parts the default settings make. Say so in the captions.
+3. Photos of the three fixed versions from `../Vented 2-Plate/pictures/` and `../Fan Snapfit/pictures/`, which are the same parts the default settings make. Say so in the captions.
 
 ## Before publishing
 
 - Neither `.scad` file has been opened in MakerWorld's customizer. Check that both load, that the menus read well, and that the two plates and three colors come through.
 - Auto Arrangement in the profile configuration may pull the logo inlay away from the lid. If it does, turn it off.
-- The Fan Snapfit listing describes a base with 30 floor slots of 13 mm and wall-mount holes 44 mm apart. The base in `out/Fan Snapfit/` has 24 slots of 21 mm and holes 40 mm apart, the same as the Vented Snapfit base, and that is what the customizer reproduces. One of the two is out of date.
+- The Fan Snapfit listing describes a base with 30 floor slots of 13 mm and wall-mount holes 44 mm apart. The base in `../Fan Snapfit/out/` has 24 slots of 21 mm and holes 40 mm apart, the same as the Vented Snapfit base, and that is what the customizer reproduces. One of the two is out of date.

@@ -1,7 +1,9 @@
-// Raspberry Pi 4 case for Home Assistant, customizable version for MakerWorld's Parametric
-// Model Maker. Choose snap-fit or screws, vents, a fan, feet and wall-mount holes.
+// Raspberry Pi 4 case for Home Assistant, with a 25 to 50 mm fan in the lid. Customizable
+// version for MakerWorld's Parametric Model Maker: snap-fit or screws, vents, feet,
+// wall-mount holes. Without a fan, use RPi 4 Case without Fan.scad from the same listing.
 //
-// A rebuild of the fixed versions in out/, measured from their meshes. Based on
+// Generated from cad/case.scad by cad/make_variants.py; edit that file, not this one.
+// A rebuild of the three fixed versions beside this folder, measured from their meshes. Based on
 // "HomeAssistant RPi 4 case" by user_4235115671 on MakerWorld, CC BY-SA 4.0.
 //
 // Two coordinate frames are used:
@@ -17,7 +19,7 @@ lid_fastening = "snap"; // [snap:Snap-fit, screws:Four screws]
 feet = true;
 // Two countersunk holes in the floor, 40 mm apart, for screwing the base to a wall
 wall_mount_holes = false;
-// Extra room above the board in mm, for a heatsink or HAT (a fan adds its own thickness)
+// Extra room above the board in mm, for a heatsink or HAT (the fan's thickness is added on top of this)
 extra_headroom = 0; // [0:0.5:25]
 
 /* [Vents] */
@@ -30,7 +32,7 @@ base_vents = true;
 
 /* [Fan] */
 // Fan size. The lid gets taller by the fan's thickness. A 50 mm fan sits off-center, between the lid posts.
-fan = 0; // [0:No fan, 25:25 mm, 30:30 mm, 40:40 mm, 50:50 mm]
+fan = 30; // [25:25 mm, 30:30 mm, 40:40 mm, 50:50 mm]
 // Fan thickness in mm
 fan_thickness = 7; // [4:0.5:16]
 // Clips: the fan snaps into a cradle under the lid, no screws. Screws: four holes at the fan's standard spacing.
@@ -38,11 +40,8 @@ fan_mount = "clips"; // [clips:Clip-in cradle, screws:Screw holes]
 // Opening over the fan. Screw mounting always uses rings.
 fan_grill = "logo"; // [logo:Home Assistant logo, rings:Rings]
 
-/* [Logo and colors] */
-// Home Assistant logo inlaid in the lid in a second color (not used when a fan is fitted)
-logo = true;
+/* [Colors] */
 lid_color = "#41BDF5"; // color
-logo_color = "#FFFFFF"; // color
 base_color = "#FFFFFF"; // color
 
 /* [Screws] */
@@ -50,6 +49,8 @@ base_color = "#FFFFFF"; // color
 screw_hole = 2.9; // [1.8:0.1:3.4]
 
 /* [Hidden] */
+logo = false;
+logo_color = "#FFFFFF";
 $fn = 64;
 check = "";   // local checks only: lid, inlay, base, plate1, plate2, assembly
 

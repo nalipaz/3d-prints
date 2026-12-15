@@ -3,7 +3,7 @@
 // For a fan, use RPi 4 Case with Fan.scad from the same listing.
 //
 // Generated from cad/case.scad by cad/make_variants.py; edit that file, not this one.
-// A rebuild of the fixed versions in out/, measured from their meshes. Based on
+// A rebuild of the three fixed versions beside this folder, measured from their meshes. Based on
 // "HomeAssistant RPi 4 case" by user_4235115671 on MakerWorld, CC BY-SA 4.0.
 //
 // Two coordinate frames are used:

@@ -11,7 +11,7 @@ the lid, the logo inlay and the base with OpenSCAD and puts them on two plates:
 Printer, process and filament settings are taken from the Vented 2-Plate project, which was
 saved from Bambu Studio. Needs OpenSCAD on the PATH and the packages in requirements.txt.
 
-Run:  python3 cad/build_3mf.py
+Run from the Parametric folder:  python3 cad/build_3mf.py
 """
 from pathlib import Path
 import subprocess
@@ -24,8 +24,8 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parent.parent
 SCAD = ROOT / "cad" / "case.scad"
-SETTINGS_FROM = ROOT / "out" / "Vented 2-Plate" / "rpi4-home-assistant-case-vented-2-plate.3mf"
-OUT = ROOT / "out" / "Parametric" / "rpi4-home-assistant-case-parametric-default.3mf"
+SETTINGS_FROM = ROOT.parent / "Vented 2-Plate" / "out" / "rpi4-home-assistant-case-vented-2-plate.3mf"
+OUT = ROOT / "out" / "rpi4-home-assistant-case-parametric-default.3mf"
 STRIDE = 256.0 * 1.2          # Bambu Studio's spacing between plates
 
 WHITE, BLUE = 2, 4            # filament slots in the settings project

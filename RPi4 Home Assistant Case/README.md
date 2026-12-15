@@ -1,27 +1,26 @@
 # RPi4 Home Assistant Case
 
-Raspberry Pi 4 case variants for a Home Assistant box:
+Raspberry Pi 4 case variants for a Home Assistant box.
 
-- `out/Vented 2-Plate/` vented case on two plates ([MakerWorld](https://makerworld.com/en/models/3769991-homeassistant-rpi-4-case-vented-remix))
-- `out/Vented Snapfit/` vented case with a snap-fit lid ([MakerWorld](https://makerworld.com/en/models/3775437-homeassistant-rpi-4-case-vented-snap-fit-remix))
-- `out/Fan Snapfit/` snap-fit case with a fan ([MakerWorld](https://makerworld.com/en/models/3774527-homeassistant-rpi-4-case-fan-and-snap-fit-remix))
-- `pictures/` photos of the printed cases
-- `cad/case.scad` the customizable version for MakerWorld's Parametric Model Maker, with `cad/check.py`
-- `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
-- `cad/build_3mf.py` builds the print profile, a `.3mf` of `cad/case.scad` at its default settings
-- `cad/make_cover.py` makes the two MakerWorld covers (4:3 and 3:4) from a photo of the printed vented case
-- `out/Parametric/` the two MakerWorld files and the print profile
-- `out/previews/` rendered previews
-- `pictures/Parametric/` the two covers
-- `makerworld-listing-vented-2-plate.md`, `makerworld-listing-vented-snapfit.md`, `makerworld-listing-fan-snapfit.md` listing text as published on MakerWorld, one file per listing
-- `makerworld-listing-parametric.md` draft listing for the customizable version, not yet published
-- `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
+Each version has its own folder, with `cad/`, `out/` and `pictures/` inside it and its MakerWorld listing text in `makerworld-listing.md`:
+
+- `Vented 2-Plate/` vented case on two plates ([MakerWorld](https://makerworld.com/en/models/3769991-homeassistant-rpi-4-case-vented-remix))
+  - `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
+- `Vented Snapfit/` vented case with a snap-fit lid ([MakerWorld](https://makerworld.com/en/models/3775437-homeassistant-rpi-4-case-vented-snap-fit-remix)). Its listing uses the Vented 2-Plate photos.
+- `Fan Snapfit/` snap-fit case with a fan ([MakerWorld](https://makerworld.com/en/models/3774527-homeassistant-rpi-4-case-fan-and-snap-fit-remix))
+- `Parametric/` the customizable version for MakerWorld's Parametric Model Maker. Its listing is a draft, not yet published.
+  - `cad/case.scad` the model, with `cad/check.py`
+  - `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
+  - `cad/build_3mf.py` builds the print profile, a `.3mf` of `cad/case.scad` at its default settings
+  - `cad/make_cover.py` makes the two MakerWorld covers (4:3 and 3:4) from a photo of the printed vented case
+  - `out/` the two MakerWorld files and the print profile, with a rendered preview in `out/previews/`
+  - `pictures/` the two covers
 
 The base prints outer face down, and each screw counterbore has the standoff sitting on top of it, so the standoff's first layer used to print over air. In the Vented 2-Plate base the two layers above each counterbore are now a slot and then a square, which the printer can bridge with straight lines. The screw holes and head recesses are otherwise unchanged.
 
 ## Customizable version
 
-`cad/case.scad` rebuilds the case in OpenSCAD so each option can be chosen on its own:
+`Parametric/cad/case.scad` rebuilds the case in OpenSCAD so each option can be chosen on its own:
 
 - lid held by snap-fit or by four screws
 - vents in the lid top, the lid walls and the floor, each on or off
@@ -29,16 +28,16 @@ The base prints outer face down, and each screw counterbore has the standoff sit
 - raised feet, wall-mount holes, extra headroom for a heatsink or HAT
 - the Home Assistant logo inlay and the three colors
 
-MakerWorld's customizer cannot hide a field that does not apply, but a listing can hold several `.scad` files and the visitor picks one. So `python3 cad/make_variants.py` splits the menu into two files, and those are what get uploaded:
+MakerWorld's customizer cannot hide a field that does not apply, but a listing can hold several `.scad` files and the visitor picks one. So `python3 cad/make_variants.py`, run from the `Parametric/` folder, splits the menu into two files, and those are what get uploaded:
 
-- `out/Parametric/RPi 4 Case without Fan.scad` has no fan fields
-- `out/Parametric/RPi 4 Case with Fan.scad` has the fan fields and no logo inlay
+- `Parametric/out/RPi 4 Case without Fan.scad` has no fan fields
+- `Parametric/out/RPi 4 Case with Fan.scad` has the fan fields and no logo inlay
 
 Edit `cad/case.scad` and regenerate; do not edit the two files by hand.
 
-It was measured from the files in `out/`. With matching options it reproduces the snap-fit lid and base, the screw lid and base, and the 30 mm fan lid to within a few cubic millimeters, apart from three deliberate changes: the screw version also gets the SD card notch, the logo sits in a pocket instead of overlapping the lid, and the fan grill is the plain logo outline.
+It was measured from the printable files of the three fixed versions. With matching options it reproduces the snap-fit lid and base, the screw lid and base, and the 30 mm fan lid to within a few cubic millimeters, apart from three deliberate changes: the screw version also gets the SD card notch, the logo sits in a pocket instead of overlapping the lid, and the fan grill is the plain logo outline.
 
-`python3 cad/check.py` renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, that a Pi 4 board and each fan size fit, and that the two MakerWorld files are current and build the same parts. It needs OpenSCAD and the packages in `cad/requirements.txt`.
+`python3 cad/check.py`, also run from `Parametric/`, renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, that a Pi 4 board and each fan size fit, and that the two MakerWorld files are current and build the same parts. It needs OpenSCAD and the packages in `cad/requirements.txt`.
 
 Only the three fixed versions have been printed. The script has not yet been tried inside MakerWorld's customizer.
 

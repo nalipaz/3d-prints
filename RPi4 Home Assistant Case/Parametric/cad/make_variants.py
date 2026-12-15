@@ -4,17 +4,17 @@
 MakerWorld's customizer cannot hide a field that does not apply, but a listing can carry
 several .scad files and the visitor picks one. So the menu is split in two:
 
-    out/Parametric/RPi 4 Case without Fan.scad     no fan fields; logo inlay
-    out/Parametric/RPi 4 Case with Fan.scad   fan fields; no logo inlay fields
+    out/RPi 4 Case without Fan.scad   no fan fields; logo inlay
+    out/RPi 4 Case with Fan.scad      fan fields; no logo inlay fields
 
 Each is case.scad with the fields that do not apply moved out of the menu and fixed.
-Edit case.scad, then run:  python3 cad/make_variants.py
+Edit case.scad, then run from the Parametric folder:  python3 cad/make_variants.py
 """
 import re
 from pathlib import Path
 
 CAD = Path(__file__).resolve().parent
-OUT = CAD.parent / "out" / "Parametric"
+OUT = CAD.parent / "out"
 HIDDEN = "/* [Hidden] */\n"
 
 HEADER = {
