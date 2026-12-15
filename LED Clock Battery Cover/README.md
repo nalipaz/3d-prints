@@ -1,13 +1,37 @@
 # LED Clock Battery Cover
 
-Replacement battery cover for a small square LED alarm clock with a temperature display and a 3 x AAA compartment. The brand is unknown. The cover has "PRC REG. NO. 201830524492.3" molded into it. Modeled from caliper measurements and photos of the cover from a second clock of the same kind. Prints inside face down with no supports.
+Replacement battery cover for the VOILEIPAGI digital travel alarm clock, a small square LCD clock with indoor temperature and humidity that runs on 3 AAA batteries. The cover has "PRC REG. NO. 201830524492.3" molded into it. Modeled from caliper measurements and photos of the cover from a second clock of the same kind. Prints inside face down with no supports.
+
+## The clock
+
+From its Amazon listing:
+
+| | |
+| --- | --- |
+| Brand and manufacturer | VOILEIPAGI |
+| Model number | 363 |
+| Manufacturer part number | 361 |
+| ASIN | B0C5XBT57B |
+| Listed as | Digital Travel Alarm Clocks Desk Clock with Indoor Temperature Humidity |
+| Color | Acrylic White |
+| Size | 4.64 x 4.64 in (118 x 118 mm), square |
+| Screen | LCD, 3.93 in |
+| Weight | 6.7 oz |
+| Batteries | 3 AAA |
+
+The folder is named "LED Clock" from before the clock was identified; the display is an LCD.
+
+## Status
 
 A first print came out 1 mm short in both length and width next to the original, and its clip was a square block where the original has a wedge. The sizes below include those corrections. The corrected version has not been printed or test-fitted yet.
+
+## Files
 
 - `cad/cover.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/battery-cover.3mf` Bambu Studio project with the cover (A1, 0.20 mm, PETG settings)
 - `out/battery-cover.stl` the same cover as a bare mesh
-- `out/previews/cover-outside.png` render of the outside face
+- `out/previews/` renders: `cover-4x3.png` and `cover-3x4.png` (the MakerWorld covers), `cover-outside.png`, and `clip-side.png`, the clip seen from the side
+- `makerworld-listing.md` the text for the MakerWorld listing, not published yet
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
 
