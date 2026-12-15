@@ -37,8 +37,6 @@ If you want to check the fit on your screen first, `test-screen-frame.3mf` is th
 
 The photos show the version before the last change. In the current file the bottom catch is half as wide and sits closer to the hygrometer, so it stays clear of the printer body.
 
-This model was generated with AI assistance.
-
 ## Print profile
 
 **Profile name**
