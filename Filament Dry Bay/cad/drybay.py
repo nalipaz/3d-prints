@@ -148,8 +148,7 @@ class P:
     side_rail_len: float = 60.0  # hook rails only run this far forward from the back wall
     side_rib_h: float = 4.0      # stiffening ribs outside the side walls; two facing neighbours' ribs fit in the column gap
     side_rib_t: float = 1.68     # four lines
-    side_rib_n: int = 5          # ribs running mouth to back, evenly spaced up each side wall
-    side_band_y: tuple = (62.0, 122.0)   # cross ribs running floor to roof, at these depths
+    side_band_y: tuple = (55.0, 105.0)   # cross ribs running floor to roof, at these depths
     foot_web: float = 0.84       # feet are hollow box ribs with walls this thick
     foot_sole: float = 1.4
     # drop-and-slide lock: dovetail lugs on the outer side of each foot slide forward under
@@ -372,14 +371,16 @@ def sleeve(p: P, depth=None):
 
 def side_ribs(p: P, y_end):
     """A grid of ribs outside each side wall. Without them the tall thin side walls are pulled
-    inward as the print cools (7 mm a side on the first full sleeve). They stay in front of the
-    zone the neighbours' hook rails pass through when a bay is lowered in and slid forward, and
-    every face that looks at the bed is a 45 degree ramp, so they print mouth-up without supports."""
+    inward as the print cools (7 mm a side on the first full sleeve). Two ribs on each side line
+    up with the hook rails and run into them, so rib and rail together stiffen the wall from the
+    mouth to the back. The others stop where the rails start, because a neighbour's hook comes
+    down past that part of the wall. Every face that looks at the bed is a 45 degree ramp or
+    sits on a rail, so they print mouth-up without supports."""
     W, H, t = p.inner_w, p.inner_h, p.wall
     h, w = p.side_rib_h, p.side_rib_t
     xw = W / 2 + t
-    y_clear = y_end - p.side_rail_len - p.lock_slide - 2.0
-    ya, yb = p.flange_d, y_clear - h      # the front end is buried in the flange chamfer
+    r0 = max(p.flange_d + p.flange + 0.3, y_end - p.side_rail_len)    # front end of the hook rails
+    ya = p.flange_d                       # the front end is buried in the flange chamfer
     parts = []
 
     def ramped(sx, y0, y1, z0, z1):
@@ -388,11 +389,17 @@ def side_ribs(p: P, y_end):
         return Manifold.batch_hull([box(x0, x1, y0, y1, z0, z1), box(e0, e1, y1 + h - 0.01, y1 + h, z0, z1)])
 
     for sx in (-1, 1):
-        for i in range(1, p.side_rib_n + 1):
-            z = H * i / (p.side_rib_n + 1)
-            parts.append(ramped(sx, ya, yb, z - w / 2, z + w / 2))
+        # centre of each rail's web: under the rail on the right, above the hook on the left
+        on_rail = [z - 1.0 if sx > 0 else z + p.side_lip + 1.4 for z in p.side_rail_z]
+        edges = [0.0] + on_rail + [H]
+        between = [(a + b) / 2 for a, b in zip(edges, edges[1:])]
+        for z in on_rail:
+            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
+            parts.append(box(x0, x1, ya, r0 + 1.0, z - w / 2, z + w / 2))
+        for z in between:
+            parts.append(ramped(sx, ya, r0 - h - 0.5, z - w / 2, z + w / 2))
         for yc in p.side_band_y:
-            assert yc + w + h <= y_clear
+            assert yc + w + h <= r0
             parts.append(ramped(sx, yc, yc + w, 2.0, H - 2.0))
     return parts
 
