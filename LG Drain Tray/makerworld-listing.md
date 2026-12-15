@@ -1,8 +1,12 @@
 # MakerWorld listing: LG drain tray (one piece)
 
-## Model name
+Live listing: https://makerworld.com/en/models/3775576-lg-washer-drain-filter-catch-tray-wm6998hba
 
-LG Washer Drain Filter Catch Tray with Chute (WM6998HBA, one piece)
+Copied from the live page on 2026-12-13. Published 2026-12-08, last edited 2026-12-13. On MakerWorld the summary is the first paragraph of the description, and the print settings below are its last section.
+
+## Title (45 characters, limit is 50)
+
+LG Washer Drain Filter Catch Tray (WM6998HBA)
 
 ## Summary
 
@@ -35,10 +39,6 @@ If you try it on another model, please leave a comment with the model number.
 3. Unscrew the cap slowly and let the water drain down the chute.
 4. Clean the filter, screw it back in, and empty the tray.
 
-**Too big for your printer?**
-
-A five-part split version for smaller beds is available here: [link to 5-part version]
-
 ## Print profile
 
 **Profile name**
@@ -49,7 +49,17 @@ A five-part split version for smaller beds is available here: [link to 5-part ve
 
 One-piece tray printed flat on its base on a textured PEI plate. Standard 0.20 mm A1 settings with a 0.4 mm nozzle, PLA, 2 walls, 15% grid infill. Tree supports are required under the chute and are already enabled on the model in this profile. Uses about 215 g of filament plus support material. Fits any 256 mm bed.
 
+**Profile details shown on the page**
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Filament: PLA, white, 222 g
+- Print time: 5 h
+- Plates: 1
+- Layer height 0.2 mm, 2 walls, 15% infill
+
 ## Print settings
+
+On the live page this is the last section of the description, under the heading "Print settings".
 
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
@@ -64,14 +74,26 @@ PLA is fine for this since the tray only holds water for a few minutes. Use PETG
 
 ## Tags
 
-LG, washer, washing machine, front loader, drain filter, pump filter, drain tray, catch tray, drip tray, laundry, appliance, WM6998HBA, household, maintenance
+lg, washer, washer and dryer, washer dryer, washing machine, front loader, drain filter, pump filter, drain tray, catch tray, drip tray, laundry, appliance, wm6998hba, household, maintenance
 
 ## Category
 
-Household > Other House Models (or Tools > Other, if you prefer)
+Household > Other House Models
+
+## License
+
+CC BY-NC-SA. Original model, not a remix.
+
+## Model files
+
+- `lg-drain-tray-one-piece-192x182.stl` from `out/One Piece 192x182/`
+
+The five-part split in `out/5-Part Split/` is not on MakerWorld.
 
 ## Photos
 
-1. `lg-drain-tray-one-piece-2.jpeg` as the cover (shows the tray in place under the filter cap)
-2. `lg-drain-tray-one-piece-1.jpeg` (tray on its own)
+In `pictures/One Piece 192x182/`, after the cover image:
+
+1. `lg-drain-tray-one-piece-1.jpeg`
+2. `lg-drain-tray-one-piece-2.jpeg`
 3. `lg-model-number.jpeg`

@@ -1,6 +1,6 @@
 // Size 00 capsule filler with a round holder base, a steeper funnel and a size label.
 // Remix of "Size 0 Capsule Filling Kit" (EDW_Blambu), itself a remix of
-// "Capsule filler for cap sizes #2 and #3" (sammyb, makerworld.com/models/412022). License: CC BY-NC.
+// "Capsule filler for cap sizes #2 and #3" (sammyb, makerworld.com/models/412022). The originals are CC BY-NC; this remix is CC BY-NC-SA.
 //
 // The original meshes (cad/original/*.stl) are in the #2/#3 kit's native units.
 // The size 0 kit printed them at 1.17x. Size 00 is 8.18 mm body diameter against

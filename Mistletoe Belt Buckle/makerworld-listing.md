@@ -2,6 +2,8 @@
 
 Live listing: https://makerworld.com/en/models/3784241-mistletoe-belt-buckle-working-christmas-gag-gift
 
+Checked against the live page on 2026-12-13 (published 2026-12-10, last edited 2026-12-11). The text here is newer than the live page in a few places. They are listed under "Differences from the live page" at the end.
+
 ## Title (49 characters, limit is 50)
 
 Mistletoe Belt Buckle: Working Christmas Gag Gift
@@ -148,3 +150,54 @@ To assemble, lay the phrase plate on the front of the buckle and clip the frame 
 ## Assembly Guide upload
 
 Upload `out/listing/mistletoe-buckle-assembly-guide.pdf` under Documentation, Assembly Guide. It has eight pages: parts, jaws, pins, phrase plate, frame, finished buckle, and belt threading.
+
+## Print profile details shown on the page
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Filament: PLA in five colors, 116 g in all: green 46 g, white 30 g, black 17 g, red 16 g, gold 7 g. Marked as needing an AMS.
+- Print time: 6.4 h for all ten plates
+- Layer height 0.2 mm, 6 walls, 25% infill
+- Plate names: Buckle; Phrase plate; Frame - plain; Frame - candy cane; Frame - holly; Frame - snowflakes; Frame - string lights; New Year's phrase plate; New Year's frame - fireworks; New Year's frame - stars
+
+## Category
+
+Fashion > Other Fashion Models
+
+## License
+
+CC BY-NC-SA. Original model, not a remix. The listing has the MakerWorld customizer turned on.
+
+## Model files
+
+`buckle.scad` (the customizer script, `cad/buckle.scad`) and 25 STL files:
+
+- `buckle-39mm-blank-body.stl`
+- `mistletoe-buckle-39mm-3-jaw-print-two.stl`
+- `mistletoe-buckle-39mm-4-pin-print-two.stl`
+- `phrase-plate-merry-christmas-1-face.stl`, `phrase-plate-merry-christmas-2-back-red.stl`
+- `phrase-plate-kiss-me-at-midnight-1-face.stl`, `phrase-plate-kiss-me-at-midnight-2-back-gold.stl`
+- `frame-0-plain.stl`
+- `frame-1-candy-cane-base.stl`, `frame-1-candy-cane-red-stripes.stl`
+- `frame-2-holly-base.stl`, `frame-2-holly-red-berries.stl`, `frame-2-holly-green-leaves.stl`
+- `frame-3-snowflakes-base.stl`, `frame-3-snowflakes-snow.stl`
+- `frame-4-string-lights-base.stl`, `frame-4-string-lights-red-bulbs.stl`, `frame-4-string-lights-gold-bulbs.stl`, `frame-4-string-lights-wire.stl`
+- `frame-5-fireworks-base.stl`, `frame-5-fireworks-gold-bursts.stl`, `frame-5-fireworks-white-bursts.stl`
+- `frame-6-stars-base.stl`, `frame-6-stars-gold-stars.stl`, `frame-6-stars-white-stars.stl`
+
+Documentation: `mistletoe-buckle-assembly-guide.pdf` as the Assembly Guide.
+
+## Photos
+
+In `pictures/`, after the cover image, in this order: `mistletoe-buckle-39mm-1.jpeg`, `-2`, `-3`, `-6`, `-5`, `-4`, `-8`, `-7`, `-9`.
+
+## Differences from the live page
+
+The live page still has older text in these places:
+
+- **Size** (under "What to print"): live says "About 85 x 71 x 22 mm". This file says 82.
+- **Assembly step 5**: live says "Push the frame on over it until the four clips snap into the notches on the top and bottom edges of the buckle." and has no sentence about pressing along the whole edge.
+- **Changing the phrase** (after the assembly steps): live says "To change the phrase, pull the frame off, swap plates, and clip it back on."
+- **Last line of the print profile description**: live says "To assemble, lay the phrase plate on the front of the buckle and clip the frame over it. To change the phrase, unclip the frame and swap plates."
+- **Tags**: live has "xmas" where this file has "customizable", and "Christmas" is capitalized.
+- **Summary**: the live description starts at "Every December". The summary line above is not in it.
+- The closing line "Consent still applies under the buckle..." is in italics on the live page.

@@ -29,9 +29,9 @@ class P:
     r_in: float = 2.4            # interior corner radius
 
     # ---- sleeve
-    wall: float = 0.84           # side, top and floor wall (two 0.42 mm lines)
+    wall: float = 1.26           # side, top and floor wall (three 0.42 mm lines)
     back: float = 1.6            # back wall (first layers of the print)
-    flange: float = 5.86         # how far the mouth flange stands out from the wall (wall + flange = 6.7 sealing face)
+    flange: float = 5.44         # how far the mouth flange stands out from the wall (wall + flange = 6.7 sealing face)
     flange_d: float = 5.0        # straight depth of the flange before its 45 degree chamfer
 
     # ---- door
@@ -109,8 +109,9 @@ class P:
     arm_end_t: float = 1.0       # the arm is thinned to this at its door end, which makes the room for that tab
     arm_end_r: float = 9.5       # ... within this distance of the door pivot
     ear_r: float = 4.0           # flat round the pivot hole on the door's pivot ears
-    arm_hole: float = 2.3        # free-turning hole in the arm for 1.75 mm filament
-    arm_pin_press: float = 2.0   # tight hole in the door and wedge
+    arm_hole: float = 2.0        # free-turning hole in the arm for 1.75 mm filament
+    arm_pin_press: float = 2.0   # tight hole in the wedge (9.5 mm deep, so it grips)
+    door_pin_press: float = 1.7  # tight hole in the door's rib and tab: only 2.9 mm of grip in all, so it is undersize
     arm_pin_depth: float = 8.0
     wedge_pin_y: float = 193.0   # wedge pivot with the door closed
     wedge_pin_z: float = 36.0
@@ -120,10 +121,14 @@ class P:
     wedge_spool_clear: float = 1.5
     wedge_floor_clear: float = 0.3
     lid_slot: float = 1.2        # vent slots in the wedge lid
-    lid_snap: float = 0.5        # ridge inside the wedge's back wall that the lid clicks under
-    lid_snap_gap: float = 0.6    # room between the lid's skirt and the back wall for that ridge
+    lid_snap: float = 0.75       # ridge inside the wedge's back wall that the lid clicks under
+    lid_bump: float = 0.7        # bump on the lid skirt that clicks under that ridge (overlap = snap + bump - gap)
+    lid_snap_gap: float = 0.85   # room between the lid's skirt and the back wall for that ridge
     lid_snap_w: float = 30.0     # the catch runs this far along the middle of the back wall
-    arm_neck: float = 1.9        # the arm's wedge end is an open hook; its mouth is a little narrower than the pin
+    arm_neck: float = 1.4        # the arm's wedge end is an open hook; its mouth is narrower than the 1.75 mm pin, so it snaps on
+    hook_finger: float = 1.0     # the door-side jaw of that hook is a spring finger this thick beside the hole
+    keeper_gap: float = 0.6      # room between the arm's outer face and the keeper wall on the wedge
+    hook_slit: float = 0.6       # relief slit behind the finger
     vent_slot: float = 1.2       # vent slots in the wedge's face and sides; narrow enough to hold 2 mm beads
     vent_bar: float = 2.0        # solid strip between slots
     vent_seg: float = 10.0       # longest slot on the sloped face; this puts one tie halfway up the lower slots
@@ -580,11 +585,11 @@ def door(p: P):
         a, b = sorted((sx * (rx1 - p.rib_t), sx * rx1))
         if py + p.ear_r > y_rib:
             d += prism_yz(ear, a, b)
-        d -= cyl_x(p.arm_pin_press, a - 0.1, b + 0.1, py, pz)
+        d -= cyl_x(p.door_pin_press, a - 0.1, b + 0.1, py, pz)
         a, b = sorted((sx * bx, sx * (bx + p.pin_tab_t)))
         d += prism_yz([(yp - 0.01, pz - 6.0), (py + 1.5, pz - 6.0), (py + 4.0, pz - 3.5), (py + 4.0, pz + 3.5),
                        (py + 1.5, pz + 6.0), (yp - 0.01, pz + 6.0)], a, b)
-        d -= cyl_x(p.arm_pin_press, a - 0.1, b + 0.1, py, pz)
+        d -= cyl_x(p.door_pin_press, a - 0.1, b + 0.1, py, pz)
     # pin hole and magnet pockets
     d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
     for sx in (-1, 1):
@@ -631,16 +636,29 @@ def arm(p: P, a, b, side=1):
     ring = [(y0 + p.arm_end_r * math.cos(t), z0 + p.arm_end_r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 49)[:-1]]
     c0, c1 = sorted((side * (p.arm_x0 - 0.5), side * (p.arm_x1 - p.arm_end_t)))
     m -= prism_yz(ring, c0, c1)
-    # The wedge end is an open hook: a mouth runs from the hole out through the arm's lower edge, so
-    # the arm lifts off the wedge's pin and the wedge comes out for refilling. Push and pull act
-    # along the arm, across the mouth, so they cannot unhook it.
+    # Both ends are open hooks: a mouth runs from the hole out through the arm's lower edge, so the
+    # arm lifts off its two pins. The wedge comes out for refilling, and a broken arm can be swapped
+    # without touching the pins (which may be glued into the door). Push and pull act along the arm,
+    # across the mouths, so they cannot unhook it.
     dy, dz = math.sin(ang), -math.cos(ang)            # square to the arm, towards its lower edge
     n = p.arm_neck / 2
-    ty, tz = math.cos(ang), math.sin(ang)
     far = r + 1.0
-    m -= prism_yz([(y1 - ty * n, z1 - tz * n), (y1 + ty * n, z1 + tz * n),
-                   (y1 + ty * n + dy * far, z1 + tz * n + dz * far), (y1 - ty * n + dy * far, z1 - tz * n + dz * far)],
-                  x0 - 1, x1 + 1)
+    for (yc, zc), sgn in ((b, 1.0), (a, -1.0)):       # sgn: +1 at the wedge end, -1 at the door end
+        ty, tz = sgn * math.cos(ang), sgn * math.sin(ang)   # u points at the arm's tip, away from its middle
+
+        def local(uv):                                # u along the arm from the pin, v towards the lower edge
+            pts = [(yc + ty * u + dy * v, zc + tz * u + dz * v) for u, v in uv]
+            return pts if sgn > 0 else pts[::-1]
+
+        # mouth, with a lead-in at the edge so the pin finds it
+        m -= prism_yz(local([(-n, 0), (n, 0), (n, r - 1.2), (n + 0.6, r + 0.01), (n + 0.6, far),
+                             (-n - 0.6, far), (-n - 0.6, r + 0.01), (-n, r - 1.2)]), x0 - 1, x1 + 1)
+        # The mouth is narrower than the pin, so the jaw towards the middle of the arm is cut free as
+        # a spring finger by a slit behind it: it bends into the slit as the pin snaps past. Opening
+        # the door pulls on the solid jaws at the arm's two tips; the fingers only carry the light
+        # push that slides the wedge home.
+        u1 = -(p.arm_hole / 2 + p.hook_finger)
+        m -= prism_yz(local([(u1 - p.hook_slit, -2.5), (u1, -2.5), (u1, far), (u1 - p.hook_slit, far)]), x0 - 1, x1 + 1)
     return m
 
 
@@ -686,6 +704,15 @@ def wedge(p: P):
         if sx < 0:
             pts = pts[::-1]
         m += prism_xz(CrossSection([pts]), k + 17.0 + 1.0, back)
+        # keeper: a wall standing on the skid outboard of the arm, so the arm's hook sits in a slot
+        # and cannot slide off the end of the pin. The pin goes in from outside, through the keeper,
+        # across the slot and into the boss, so it is held at both ends. The slot is open at the top:
+        # the arm still lifts off the pin through its hook.
+        a, b = sorted((sx * (p.arm_x1 + p.keeper_gap), sx * xo))
+        m += prism_yz([(wy - 6, 17.0 - 0.01), (wy + 6, 17.0 - 0.01), (wy + 6, wz + 3.0), (wy + 3, wz + 6.0),
+                       (wy - 3, wz + 6.0), (wy - 6, wz + 3.0)], a, b)
+        a, b = sorted((sx * (bx - 0.1), sx * (xo + 0.1)))
+        m -= cyl_x(p.arm_pin_press, a, b, wy, wz)
     # Vents. The sloped face looks straight at the spool, so most of the openings go there: slots
     # running up the slope, so each one closes with a bridge only as wide as the slot.
     s, pitch = p.vent_slot, p.vent_slot + p.vent_bar
@@ -706,6 +733,9 @@ def wedge(p: P):
     y = kin + 22.0 + 6.0
     while y + s < back - w - 2.0:
         zt = min(p.wedge_h - 4.0, y - kin - 1.5)
+        if wy - 6.5 < y + s and y < wy + 6.5:
+            y += pitch                     # no slots over the solid pin boss: they would only be blind
+            continue                       # grooves, and one of them ran straight across the pin hole
         for sx in (-1, 1):
             a, b = sorted((sx * (bx - w - 0.3), sx * (bx + 0.3)))
             cuts.append(box(a, b, y, y + s, 22.0, zt))
@@ -741,7 +771,9 @@ def wedge_lid(p: P):
     tip = kin + top - 2.6
     m += prism_yz([(sy0 + 0.01, top - 3.0), (tip, top - 3.0), (sy0 + 0.01, top - 3.0 + (sy0 - tip))],
                   -bx + w + c + 4.0, bx - w - c - 4.0)
-    bump = [(sy1 - 0.01, top - 0.95), (sy1 + 0.45, top - 1.4), (sy1 + 0.45, top - 1.65), (sy1 - 0.01, top - 2.1)]
+    b = p.lid_bump
+    zb = top + p.lid_snap_gap - 0.4 - 2 * p.lid_snap - 0.15   # 0.15 mm under the ridge's sloped underside when seated
+    bump = [(sy1 - 0.01, zb), (sy1 + b, zb - b), (sy1 + b, zb - b - 0.25), (sy1 - 0.01, zb - 2 * b - 0.25)]
     m += prism_yz(bump, -p.lid_snap_w / 2 + 2.0, p.lid_snap_w / 2 - 2.0)
     x = -bx + w + 4.0
     while x + p.lid_slot < bx - w - 4.0:
@@ -844,8 +876,13 @@ if __name__ == "__main__":
         "test-door": to_print_flat(door(p), -(p.door_gap + p.door_t)),
         "test-gasket-tpu": to_print_flat(gasket(p), -(p.door_gap + p.groove_depth)),
     }
+    # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
+    cut = p.wedge_h - 7.0
+    test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
     for name, mf in test.items():
         save_stl(mf, root / "test-fit" / f"{name}.stl")
+    plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
+          root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
     plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
 
     # --- full bay
@@ -864,10 +901,13 @@ if __name__ == "__main__":
         save_stl(mf, root / "bay" / f"{name}.stl")
         print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
     print("plate 1 footprint", plate([[("sleeve", bay["sleeve"])]], root / "bay" / "plate-1-sleeve.3mf"))
-    print("plate 2 footprint", plate(
-        [[("door", bay["door"])], [("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
+    # one material per plate: PETG door, PLA yoke parts, TPU gasket
+    print("plate 2 footprint", plate([[("door", bay["door"])]], root / "bay" / "plate-2-door.3mf"))
+    print("plate 4 footprint", plate(
+        [[("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
-        root / "bay" / "plate-2-door-and-yoke.3mf"))
+        root / "bay" / "plate-4-yoke-and-wedge.3mf"))
+    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
