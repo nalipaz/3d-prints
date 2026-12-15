@@ -4,8 +4,8 @@
 MakerWorld's customizer cannot hide a field that does not apply, but a listing can carry
 several .scad files and the visitor picks one. So the menu is split in two:
 
-    out/Parametric/rpi4-case-no-fan.scad     no fan fields; logo inlay
-    out/Parametric/rpi4-case-with-fan.scad   fan fields; no logo inlay fields
+    out/Parametric/RPi 4 Case without Fan.scad     no fan fields; logo inlay
+    out/Parametric/RPi 4 Case with Fan.scad   fan fields; no logo inlay fields
 
 Each is case.scad with the fields that do not apply moved out of the menu and fixed.
 Edit case.scad, then run:  python3 cad/make_variants.py
@@ -18,12 +18,12 @@ OUT = CAD.parent / "out" / "Parametric"
 HIDDEN = "/* [Hidden] */\n"
 
 HEADER = {
-    "no-fan": "// Raspberry Pi 4 case for Home Assistant, without a fan. Customizable version for\n"
+    "without Fan": "// Raspberry Pi 4 case for Home Assistant, without a fan. Customizable version for\n"
               "// MakerWorld's Parametric Model Maker: snap-fit or screws, vents, feet, wall-mount holes.\n"
-              "// For a fan, use rpi4-case-with-fan.scad from the same listing.\n",
-    "with-fan": "// Raspberry Pi 4 case for Home Assistant, with a 25 to 50 mm fan in the lid. Customizable\n"
+              "// For a fan, use RPi 4 Case with Fan.scad from the same listing.\n",
+    "with Fan": "// Raspberry Pi 4 case for Home Assistant, with a 25 to 50 mm fan in the lid. Customizable\n"
                 "// version for MakerWorld's Parametric Model Maker: snap-fit or screws, vents, feet,\n"
-                "// wall-mount holes. Without a fan, use rpi4-case-no-fan.scad from the same listing.\n",
+                "// wall-mount holes. Without a fan, use RPi 4 Case without Fan.scad from the same listing.\n",
 }
 
 
@@ -43,7 +43,7 @@ def variant(src, name):
     # the first two comment lines describe the full menu; each file gets its own
     text = HEADER[name] + src.split("\n", 2)[2]
     text = swap(text, "//\n// A rebuild", "//\n// Generated from cad/case.scad by cad/make_variants.py; edit that file, not this one.\n// A rebuild")
-    if name == "no-fan":
+    if name == "without Fan":
         text = cut(text, r"/\* \[Fan\] \*/\n.*?\n\n(?=/\* \[Logo and colors\] \*/)")
         text = swap(text, " (a fan adds its own thickness)", "")
         text = swap(text, " (not used when a fan is fitted)", "")
@@ -60,7 +60,7 @@ def variant(src, name):
 
 def build():
     src = (CAD / "case.scad").read_text()
-    return {f"rpi4-case-{name}.scad": variant(src, name) for name in HEADER}
+    return {f"RPi 4 Case {name}.scad": variant(src, name) for name in HEADER}
 
 
 if __name__ == "__main__":

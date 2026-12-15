@@ -114,7 +114,7 @@ for filename, text in build().items():
     path = OUT / filename
     expect(path.exists() and path.read_text() == text, f"{filename}: up to date with case.scad")
 same = lambda a, b: abs(a.volume - b.volume) < 0.01 and np.allclose(a.bounds, b.bounds, atol=1e-4)
-no_fan, with_fan = OUT / "rpi4-case-no-fan.scad", OUT / "rpi4-case-with-fan.scad"
+no_fan, with_fan = OUT / "RPi 4 Case without Fan.scad", OUT / "RPi 4 Case with Fan.scad"
 for part in ("lid", "inlay", "base"):
     expect(same(render(part, no_fan), render(part)), f"no-fan file, defaults: {part} matches case.scad")
     if part != "inlay":

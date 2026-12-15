@@ -25,8 +25,8 @@ The base prints outer face down, and each screw counterbore has the standoff sit
 
 MakerWorld's customizer cannot hide a field that does not apply, but a listing can hold several `.scad` files and the visitor picks one. So `python3 cad/make_variants.py` splits the menu into two files, and those are what get uploaded:
 
-- `out/Parametric/rpi4-case-no-fan.scad` has no fan fields
-- `out/Parametric/rpi4-case-with-fan.scad` has the fan fields and no logo inlay
+- `out/Parametric/RPi 4 Case without Fan.scad` has no fan fields
+- `out/Parametric/RPi 4 Case with Fan.scad` has the fan fields and no logo inlay
 
 Edit `cad/case.scad` and regenerate; do not edit the two files by hand.
 

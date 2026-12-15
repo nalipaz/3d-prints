@@ -1,6 +1,6 @@
 // Raspberry Pi 4 case for Home Assistant, without a fan. Customizable version for
 // MakerWorld's Parametric Model Maker: snap-fit or screws, vents, feet, wall-mount holes.
-// For a fan, use rpi4-case-with-fan.scad from the same listing.
+// For a fan, use RPi 4 Case with Fan.scad from the same listing.
 //
 // Generated from cad/case.scad by cad/make_variants.py; edit that file, not this one.
 // A rebuild of the fixed versions in out/, measured from their meshes. Based on
