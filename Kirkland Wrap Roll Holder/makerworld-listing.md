@@ -1,20 +1,22 @@
-# MakerWorld listing: Jonakee Wrap Roll Holder
+# MakerWorld listing: Kirkland Wrap Roll Holder
 
 Not published yet. When it is, add the link to the listing here and a `MakerWorld:` link to `README.md`.
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-## Title (48 characters, limit is 50)
+## Title (47 characters, limit is 50)
 
-Expanding Roll Holder for Jonakee Wrap Dispenser
+Kirkland Cling Wrap Roll Holder for a 10 mm Rod
 
 ## Summary
 
-Replacement end holders for the Jonakee bamboo wrap dispenser that grip a Costco (Kirkland) stretch wrap roll. Spring arms press against the inside of the core, and a split sleeve holds the 10 mm rod.
+End holders that mount a Kirkland (Costco) cling wrap roll on a 10 mm rod. The Kirkland roll has a wider core than most rolls, 35.28 mm inside. Spring arms press against the inside of the core, and a split sleeve grips the rod.
 
 ## Description
 
-The holders that come with the Jonakee dispenser are too small for a Costco roll. The core of that roll measures 35.28 mm inside, and the stock holders sit loose in it, so the roll wobbles and does not turn with the rod. These replace them. They go on the same rod and need no other parts.
+Kirkland cling wrap from Costco comes on a wider tube than most rolls: the core measures 35.28 mm inside. Wrap dispensers that carry the roll on a rod are usually made for smaller cores. Mine is a Jonakee bamboo dispenser for 15 inch rolls: a box 17 x 3.5 x 3.5 inches with a stainless steel rod, 10 mm across, running its length. The roll sits on the rod between two plastic end holders. Its listing gives 28 mm as the largest core it takes. Its holders sit loose in the Kirkland core, so the roll wobbles and does not turn with the rod.
+
+These holders replace them. They should work in any dispenser that carries the roll on a 10 mm rod, and they need no other parts. The Jonakee is the only one I have tried.
 
 **How it holds the roll**
 
@@ -28,7 +30,7 @@ Inside the hub is a sleeve split into four fingers. The hole is 10.3 mm at the f
 
 **What you can change**
 
-The customizer has these settings, so the holder can be fitted to other rolls and rods:
+The defaults are for the Kirkland roll on a 10 mm rod. The customizer has these settings, so the holder can be fitted to other rolls and rods:
 
 - Core diameter. Measure the inside of your roll's core.
 - Squeeze. Raise it if the roll slips, lower it if the roll is hard to push on.
@@ -36,7 +38,7 @@ The customizer has these settings, so the holder can be fitted to other rolls an
 - Number of arms, arm thickness and arm height.
 - Flange diameter, overall length and how many holders are on the plate.
 
-The stock holder has two key slots beside the rod hole. They are left out here because a round rod does not use them. Set the key slot width to 5.2 to bring them back.
+The Jonakee holder has two key slots beside the rod hole. They are left out here because a round rod does not use them. Set the key slot width to 5.2 to bring them back.
 
 **Printing**
 
@@ -46,7 +48,7 @@ I printed a pair with a squeeze of 1 mm. They held the rod well and held the rol
 
 **Source**
 
-The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Jonakee%20Wrap%20Roll%20Holder
+The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Kirkland%20Wrap%20Roll%20Holder
 
 ## Print profile
 
@@ -63,7 +65,7 @@ Two holders for a 35.28 mm core, flange down on the plate. Standard 0.20 mm sett
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
 - Filament: Sunlu PETG, 14.78 g for the pair
-- Print time: 56 min 35 s
+- Print time: 56 min 36 s
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
@@ -74,7 +76,7 @@ Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged.
 
 ## Tags
 
-jonakee, wrap dispenser, plastic wrap, stretch wrap, costco, kirkland, roll holder, kitchen, replacement part, parametric, customizable, openscad, no supports
+kirkland, costco, cling wrap, plastic wrap, stretch wrap, wrap dispenser, roll holder, 10mm rod, jonakee, kitchen, replacement part, parametric, customizable, openscad, no supports
 
 ## Category
 
@@ -99,6 +101,8 @@ Both covers are computer renders, in `out/previews/`:
 - `cover-4x3.png` the 4:3 cover, 1600 x 1200, the pair as printed
 - `cover-3x4.png` the 3:4 cover, 1200 x 1600, one holder close up
 
+Upload `out/previews/how-it-works.png` as the second picture. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates, and the rod is drawn resting in the box ends, which was taken from the product pictures and not measured.
+
 Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
-There are no photos yet, so there is no `pictures/` folder. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
+There are no photos yet, so there is no `pictures/` folder. The dispenser's Amazon product images show the rod and the stock holders well, but they are the seller's and cannot be used here; take our own. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
