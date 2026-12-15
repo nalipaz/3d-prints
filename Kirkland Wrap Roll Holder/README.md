@@ -5,11 +5,14 @@ End holders that mount a Kirkland (Costco) cling wrap roll on a 10 mm rod. The K
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
-- `out/previews/` renders, the two MakerWorld covers, and `how-it-works.png`, a drawing of the roll and holders in the box
+- `out/previews/` renders, and `how-it-works.png`, a drawing of the roll and holders in the box
+- `pictures/` photos of the printed holders in the dispenser, and the two MakerWorld covers cut from one of them
 - `cad/how-it-works.svg` the source of that drawing. To make the picture, open it in Chrome at 1664 x 1248 and take a screenshot.
 - `makerworld-listing.md` the text for the MakerWorld listing
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
+
+![A printed holder on the rod, pushed into the end of the roll](pictures/cover-4x3.jpeg)
 
 ## How it works
 

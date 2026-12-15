@@ -96,13 +96,22 @@ CC BY-NC-SA 4.0
 
 ## Covers and pictures
 
-Both covers are computer renders, in `out/previews/`:
+Both covers are cut from `pictures/IMG_2397.jpeg` and are in `pictures/`:
 
-- `cover-4x3.png` the 4:3 cover, 1600 x 1200, the pair as printed
-- `cover-3x4.png` the 3:4 cover, 1200 x 1600, one holder close up
+- `cover-4x3.jpeg` the 4:3 cover, 2000 x 1500
+- `cover-3x4.jpeg` the 3:4 cover, 1500 x 2000
 
-Upload `out/previews/how-it-works.png` as the second picture. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates, and the rod is drawn resting in the box ends, which was taken from the product pictures and not measured.
+Photos in `pictures/`, in upload order after the cover. The printed holders are gray PETG, printed with the squeeze at 1 mm.
+
+1. `IMG_2397.jpeg` a holder on the rod, pushed into the end of the Kirkland roll, in the open box
+2. `IMG_2395.jpeg` the roll on the rod with a holder seated in its end, seen from the flange side
+3. `IMG_2394.jpeg` a holder on the rod before the roll is pushed over it
+4. `IMG_2396.jpeg` the printed holder next to the dispenser's own holder
+5. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
+6. `IMG_2392.jpeg` the closed dispenser from the front
+
+Upload `out/previews/how-it-works.png` after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
 
 Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
-There are no photos yet, so there is no `pictures/` folder. The dispenser's Amazon product images show the rod and the stock holders well, but they are the seller's and cannot be used here; take our own. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
+The photos are stored sideways with a rotation tag, the way the phone saved them. If MakerWorld shows one on its side, rotate it there. The covers have the rotation applied.
