@@ -70,7 +70,7 @@ Two holders for a 35.28 mm core, flange down on the plate. Standard 0.20 mm sett
 - Supports: none
 - Orientation: flange down
 
-Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The printer and filament are the ones in the profile; they have not been confirmed as what the test pair was printed with.
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed from this profile on the A1 in gray Sunlu PETG, with the squeeze at 1 mm.
 
 ## Tags
 
