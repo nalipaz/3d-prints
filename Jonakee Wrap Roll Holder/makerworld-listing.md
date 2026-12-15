@@ -14,7 +14,7 @@ End holders that mount a Kirkland (Costco) cling wrap roll on a 10 mm rod. The K
 
 ## Description
 
-Kirkland cling wrap from Costco comes on a wider tube than most rolls: the core measures 35.28 mm inside. Wrap dispensers that carry the roll on a rod are usually made for smaller cores. Mine is a Jonakee bamboo dispenser with a 10 mm rod, and its listing gives 28 mm as the largest core it takes. Its holders sit loose in the Kirkland core, so the roll wobbles and does not turn with the rod.
+Kirkland cling wrap from Costco comes on a wider tube than most rolls: the core measures 35.28 mm inside. Wrap dispensers that carry the roll on a rod are usually made for smaller cores. Mine is a Jonakee bamboo dispenser for 15 inch rolls: a box 17 x 3.5 x 3.5 inches with a stainless steel rod, 10 mm across, running its length. The roll sits on the rod between two plastic end holders. Its listing gives 28 mm as the largest core it takes. Its holders sit loose in the Kirkland core, so the roll wobbles and does not turn with the rod.
 
 These holders replace them. They should work in any dispenser that carries the roll on a 10 mm rod, and they need no other parts. The Jonakee is the only one I have tried.
 
@@ -103,4 +103,4 @@ Both covers are computer renders, in `out/previews/`:
 
 Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
-There are no photos yet, so there is no `pictures/` folder. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
+There are no photos yet, so there is no `pictures/` folder. The dispenser's Amazon product images show the rod and the stock holders well, but they are the seller's and cannot be used here; take our own. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
