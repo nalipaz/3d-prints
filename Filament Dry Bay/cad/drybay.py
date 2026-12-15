@@ -373,9 +373,10 @@ def side_ribs(p: P, y_end):
     """A grid of ribs outside each side wall. Without them the tall thin side walls are pulled
     inward as the print cools (7 mm a side on the first full sleeve). Two ribs on each side line
     up with the hook rails and run into them, so rib and rail together stiffen the wall from the
-    mouth to the back. The others stop where the rails start, because a neighbour's hook comes
-    down past that part of the wall. Every face that looks at the bed is a 45 degree ramp or
-    sits on a rail, so they print mouth-up without supports."""
+    mouth to the back. The others sit halfway between and also run to the back. A neighbour's
+    hook only passes the strip of wall just above each rail (it is brought in from the side a
+    few mm high, then set down), and no rib is in that strip. The cross ribs' bed-facing sides
+    are 45 degree ramps, so everything prints mouth-up without supports."""
     W, H, t = p.inner_w, p.inner_h, p.wall
     h, w = p.side_rib_h, p.side_rib_t
     xw = W / 2 + t
@@ -397,7 +398,8 @@ def side_ribs(p: P, y_end):
             x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
             parts.append(box(x0, x1, ya, r0 + 1.0, z - w / 2, z + w / 2))
         for z in between:
-            parts.append(ramped(sx, ya, r0 - h - 0.5, z - w / 2, z + w / 2))
+            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
+            parts.append(box(x0, x1, ya, y_end, z - w / 2, z + w / 2))
         for yc in p.side_band_y:
             assert yc + w + h <= r0
             parts.append(ramped(sx, yc, yc + w, 2.0, H - 2.0))
