@@ -146,6 +146,9 @@ class P:
     side_rail_z: tuple = (60.0, 160.0)
     side_lip: float = 3.0
     side_rail_len: float = 60.0  # hook rails only run this far forward from the back wall
+    side_rib_h: float = 4.0      # stiffening ribs outside the side walls; two facing neighbours' ribs fit in the column gap
+    side_rib_t: float = 1.68     # four lines
+    side_band_y: tuple = (55.0, 105.0)   # cross ribs running floor to roof, at these depths
     foot_web: float = 0.84       # feet are hollow box ribs with walls this thick
     foot_sole: float = 1.4
     # drop-and-slide lock: dovetail lugs on the outer side of each foot slide forward under
@@ -352,6 +355,7 @@ def sleeve(p: P, depth=None):
     if depth is None:
         stack_parts, cuts = stacking(p, y_end)
         parts += stack_parts
+        parts += side_ribs(p, y_end)
 
     s = union(parts)
     for c in cuts:
@@ -363,6 +367,43 @@ def sleeve(p: P, depth=None):
     if depth is not None:
         s = s ^ box(-200, 200, -50, depth, -200, 500)
     return s
+
+
+def side_ribs(p: P, y_end):
+    """A grid of ribs outside each side wall. Without them the tall thin side walls are pulled
+    inward as the print cools (7 mm a side on the first full sleeve). Two ribs on each side line
+    up with the hook rails and run into them, so rib and rail together stiffen the wall from the
+    mouth to the back. The others sit halfway between and also run to the back. A neighbour's
+    hook only passes the strip of wall just above each rail (it is brought in from the side a
+    few mm high, then set down), and no rib is in that strip. The cross ribs' bed-facing sides
+    are 45 degree ramps, so everything prints mouth-up without supports."""
+    W, H, t = p.inner_w, p.inner_h, p.wall
+    h, w = p.side_rib_h, p.side_rib_t
+    xw = W / 2 + t
+    r0 = max(p.flange_d + p.flange + 0.3, y_end - p.side_rail_len)    # front end of the hook rails
+    ya = p.flange_d                       # the front end is buried in the flange chamfer
+    parts = []
+
+    def ramped(sx, y0, y1, z0, z1):
+        x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
+        e0, e1 = sorted((sx * (xw - 0.01), sx * (xw + 0.01)))
+        return Manifold.batch_hull([box(x0, x1, y0, y1, z0, z1), box(e0, e1, y1 + h - 0.01, y1 + h, z0, z1)])
+
+    for sx in (-1, 1):
+        # centre of each rail's web: under the rail on the right, above the hook on the left
+        on_rail = [z - 1.0 if sx > 0 else z + p.side_lip + 1.4 for z in p.side_rail_z]
+        edges = [0.0] + on_rail + [H]
+        between = [(a + b) / 2 for a, b in zip(edges, edges[1:])]
+        for z in on_rail:
+            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
+            parts.append(box(x0, x1, ya, r0 + 1.0, z - w / 2, z + w / 2))
+        for z in between:
+            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
+            parts.append(box(x0, x1, ya, y_end, z - w / 2, z + w / 2))
+        for yc in p.side_band_y:
+            assert yc + w + h <= r0
+            parts.append(ramped(sx, yc, yc + w, 2.0, H - 2.0))
+    return parts
 
 
 def stacking(p: P, y_end):

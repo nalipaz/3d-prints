@@ -172,7 +172,7 @@ print("stacked: worst door-swing overlap with neighbours %.3f" % w2)
 # fitting a bay: set it down lock_slide behind its place, beside its left neighbour and onto the
 # bay below, then push it forward until the bump snaps into the foot
 S = p.lock_slide
-w3 = max(overlap(unit.translate([0, S, h]), below + left) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0))
+w3 = max(overlap(unit.translate([0, S, h]), below + left) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0, 15.0))
 print("setting down %.0f mm back: worst overlap on the way down %.3f" % (S, w3))
 slide = [(sy, overlap(unit.translate([0, sy, 0]), below + left)) for sy in np.arange(S, 5.99, -1.0)]
 print("sliding forward from %.0f to 6 mm: worst overlap %.3f" % (S, max(v for _, v in slide)))
@@ -274,7 +274,8 @@ render([(ring, grey), (swing(d, p, end), teal)], out / "open.png", 25, -55, "Ope
 render([(d, teal), (g, coral)], out / "door-inside.png", 25, 50, "Door from the inside, gasket fitted")
 render([(d ^ box(-200, 200, -50, 50, -50, 95), teal)], out / "door-section.png", 35, 60,
        "Door cut across the middle: thin panel, edge band, ribs and rails")
-render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails")
+render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails, side wall ribs")
+render([(full, grey)], out / "sleeve-right.png", 22, -55, "Full sleeve from the right: rails with upturned lips, side wall ribs")
 
 # cut-away side views of the mechanism: remove the +X half of the sleeve
 cut = box(-200, 6, -300, 400, -200, 500)

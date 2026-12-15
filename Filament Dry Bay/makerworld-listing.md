@@ -2,6 +2,8 @@
 
 Draft, not published. Written 2026-12-14 while the first full sleeve was printing. Items marked TO FILL IN wait on the finished bay: the humidity result, the photos, whether the stacking parts have been tried, and the category.
 
+TO FILL IN: the sleeve gained outside ribs on its side walls after the first full print bowed inward (about 20 cm3 more plastic, roughly 25 g). Every sleeve weight, time and total below is from the slice before the ribs and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
+
 ## Title (44 characters, limit is 50)
 
 Filament Dry Bay: Stackable Sealed Spool Box
@@ -56,7 +58,7 @@ Everything prints without supports on a 256 mm bed.
 - The two arms are mirror images, marked left and right.
 - The gasket prints flat in TPU. On the A1 that means feeding from the external spool, because the AMS lite does not take TPU.
 
-Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle.
+Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle. The grid of ribs on the outside of the side walls keeps those walls from pulling inward as the print cools.
 
 **Assembly**
 
