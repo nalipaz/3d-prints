@@ -39,7 +39,7 @@ It was measured from the printable files of the three fixed versions. With match
 
 `python3 cad/check.py`, also run from `Parametric/`, renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, that a Pi 4 board and each fan size fit, and that the two MakerWorld files are current and build the same parts. It needs OpenSCAD and the packages in `cad/requirements.txt`.
 
-Only the three fixed versions have been printed. Both files were tried in MakerWorld's customizer on 2026-12-14, one configuration each: the no-fan file with four screws, no feet, wall-mount holes and 5 mm of extra headroom, and the fan file with a 40 mm fan, 10 mm thick, on screw holes. The lid and base MakerWorld generated matched a local OpenSCAD render of the same settings in size, volume and surface area. The customizer's own Download step was not checked: it did not finish in an automated browser session.
+Only the three fixed versions have been printed. Both files were tried in MakerWorld's customizer on 2026-12-14, one configuration each: the no-fan file with four screws, no feet, wall-mount holes and 5 mm of extra headroom, and the fan file with a 40 mm fan, 10 mm thick, on screw holes. The lid and base MakerWorld generated matched a local OpenSCAD render of the same settings in size, volume and surface area. The `.3mf` files the customizer exported for those two configurations hold the same parts on two plates and slice in Bambu Studio without errors. In the export the logo is not a separate part: the inlay is fused into the lid and the logo's faces are painted with the second filament.
 
 ## Credit and license
 

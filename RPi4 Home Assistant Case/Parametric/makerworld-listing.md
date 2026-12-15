@@ -155,6 +155,6 @@ There are no photos of a case made with the customizer. Until there are:
 
 ## Open points
 
-- Both `.scad` files load in MakerWorld's customizer and each makes two plates in the right colors (checked 2026-12-14, one configuration per file; the meshes matched local renders). Not yet checked: the `.3mf` the customizer's Download button exports, and whether the logo inlay arrives in it as its own part with its own color. In the customizer's preview mesh the inlay is fused into the lid and shown only as white faces on the lid's top.
+- Both `.scad` files load in MakerWorld's customizer and each makes two plates in the right colors (checked 2026-12-14, one configuration per file; the meshes matched local renders). The exported `.3mf` files were checked too: two plates, A1 at 0.20 mm, blue and white PLA, and both slice in Bambu Studio. The logo arrives as painted faces on a lid with the inlay fused in, not as its own part, so its printed depth is the slicer's choice and not the inlay depth in the script. Not yet printed.
 - Auto Arrangement in the profile configuration may pull the logo inlay away from the lid. If it does, turn it off.
 - The Fan Snapfit listing describes a base with 30 floor slots of 13 mm and wall-mount holes 44 mm apart. The base in `../Fan Snapfit/out/` has 24 slots of 21 mm and holes 40 mm apart, the same as the Vented Snapfit base, and that is what the customizer reproduces. One of the two is out of date.
