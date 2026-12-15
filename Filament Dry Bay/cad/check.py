@@ -275,6 +275,7 @@ render([(d, teal), (g, coral)], out / "door-inside.png", 25, 50, "Door from the 
 render([(d ^ box(-200, 200, -50, 50, -50, 95), teal)], out / "door-section.png", 35, 60,
        "Door cut across the middle: thin panel, edge band, ribs and rails")
 render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails, side wall ribs")
+render([(full, grey)], out / "sleeve-right.png", 22, -55, "Full sleeve from the right: rails with upturned lips, side wall ribs")
 
 # cut-away side views of the mechanism: remove the +X half of the sleeve
 cut = box(-200, 6, -300, 400, -200, 500)
