@@ -101,6 +101,8 @@ Both covers are computer renders, in `out/previews/`:
 - `cover-4x3.png` the 4:3 cover, 1600 x 1200, the pair as printed
 - `cover-3x4.png` the 3:4 cover, 1200 x 1600, one holder close up
 
+Upload `out/previews/how-it-works.png` as the second picture. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates, and the rod is drawn resting in the box ends, which was taken from the product pictures and not measured.
+
 Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
 There are no photos yet, so there is no `pictures/` folder. The dispenser's Amazon product images show the rod and the stock holders well, but they are the seller's and cannot be used here; take our own. Still worth adding before or after publishing: the printed pair, a holder on the rod, and the roll mounted in the dispenser. A photo of the real part would make a better cover than the render.
