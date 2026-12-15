@@ -1,4 +1,4 @@
-// Battery cover for a small LCD alarm clock with a 3 x AAA compartment.
+// Battery cover for the VOILEIPAGI 363 LCD alarm clock, which has a 3 x AAA compartment.
 // Modeled in print orientation: the inside face is flat on the bed, the outside
 // face (raised panel) points up. No supports needed.
 //

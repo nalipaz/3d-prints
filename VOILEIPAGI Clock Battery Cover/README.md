@@ -1,4 +1,4 @@
-# LCD Clock Battery Cover
+# VOILEIPAGI Clock Battery Cover
 
 Replacement battery cover for the VOILEIPAGI digital travel alarm clock, a small square LCD clock with indoor temperature and humidity that runs on 3 AAA batteries. The cover has "PRC REG. NO. 201830524492.3" molded into it. Modeled from caliper measurements and photos of the cover from a second clock of the same kind. Prints inside face down with no supports.
 
