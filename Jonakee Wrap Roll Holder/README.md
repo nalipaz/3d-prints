@@ -1,6 +1,6 @@
 # Jonakee Wrap Roll Holder
 
-Replacement end holders for the Jonakee bamboo wrap dispenser, sized for a Costco (Kirkland) stretch wrap roll. The stock holders are too small to grip that roll's core, which measures 35.28 mm inside. These go on the same 10 mm rod, grip it with a split sleeve so they stay put, and hold the core with three curved spring arms. Prints flange down with no supports.
+End holders that mount a Kirkland (Costco) cling wrap roll on a 10 mm rod. The Kirkland roll has a wider core than most rolls, 35.28 mm inside. These were made for a Jonakee bamboo wrap dispenser, whose listing gives 28 mm as the largest core it takes and whose own holders are too small to grip the Kirkland core. They grip the 10 mm rod with a split sleeve so they stay put, and hold the core with three curved spring arms. The Jonakee dispenser was listed as unavailable on Amazon on 2026-12-15; the holders should work in any dispenser that carries the roll on a 10 mm rod, but the Jonakee is the only one tried. Prints flange down with no supports.
 
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
@@ -20,7 +20,7 @@ Print it in PETG. The arms stay squeezed for as long as a roll is on, and PLA re
 
 ## Measurements
 
-Taken from the stock holder with calipers:
+Taken from the Jonakee holder with calipers:
 
 | What | Stock | Model |
 |---|---|---|

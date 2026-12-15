@@ -1,5 +1,5 @@
-// Expanding roll holder for the Jonakee wrap dispenser.
-// Replaces the stock end holders, which are too small to grip a Costco (Kirkland) roll.
+// Expanding roll holder that mounts a Kirkland (Costco) cling wrap roll on a 10 mm rod.
+// Made for the Jonakee wrap dispenser, whose own end holders are too small for that roll's wide core.
 // Curved spring arms press outward against the inside of the cardboard core.
 // Modeled in print orientation: flange on the bed, hub pointing up. No supports needed.
 
