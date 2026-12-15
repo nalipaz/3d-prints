@@ -30,8 +30,6 @@ Measure the body of your scale before you print. The ledges hold only the outer 
 
 Both rails are already oriented with the long side wall on the bed, and they print without supports. Printed in white PLA at 0.2 mm with 15% infill.
 
-This model was generated with AI assistance.
-
 ## Print profile
 
 **Profile name**
