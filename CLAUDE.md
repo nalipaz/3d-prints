@@ -9,6 +9,7 @@
 - Every MakerWorld listing needs a print profile, customizable ones included. A project with a customizer `.scad` also keeps a `.3mf` of that script at its default settings in `out/`, built by a script in `cad/` and sliced once in Bambu Studio to check it. Build it in the same piece of work as the `.scad`, and name it in the listing file; a customizer version without one is not ready to publish.
 - Everything belongs in a project folder. Loose files in the top folder are git-ignored, apart from `README.md`, `LICENSE.md`, `CLAUDE.md` and `.gitignore`.
 - Each project folder uses `cad/` (sources), `out/` (printable files and previews) and `pictures/` (photos). Variants of a project are subfolders of `out/` and `pictures/`.
+- Photos, and images made from photos such as MakerWorld covers, go in `pictures/`. Computer renders go in `out/previews/`, not loose in `out/` or beside the printable files.
 - Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
 - Files saved from Bambu Studio can overwrite generated `.3mf` files in `out/`. Where a project has a build script, rebuild from `cad/` instead of editing the `.3mf` by hand.
 - `.venv/` folders are ignored. Keep `requirements.txt` current when a project's Python dependencies change.

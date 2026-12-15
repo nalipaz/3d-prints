@@ -10,7 +10,8 @@ Raspberry Pi 4 case variants for a Home Assistant box:
 - `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
 - `cad/build_3mf.py` builds the print profile, a `.3mf` of `cad/case.scad` at its default settings
 - `cad/make_cover.py` makes the two MakerWorld covers (4:3 and 3:4) from a photo of the printed vented case
-- `out/Parametric/` the two MakerWorld files, the print profile and a rendered preview
+- `out/Parametric/` the two MakerWorld files and the print profile
+- `out/previews/` rendered previews
 - `pictures/Parametric/` the two covers
 - `makerworld-listing-vented-2-plate.md`, `makerworld-listing-vented-snapfit.md`, `makerworld-listing-fan-snapfit.md` listing text as published on MakerWorld, one file per listing
 - `makerworld-listing-parametric.md` draft listing for the customizable version, not yet published
