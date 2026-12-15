@@ -27,7 +27,7 @@ To take it off, pull the two side catches outward with a fingernail and lift the
 What it fits:
 
 - Printer: Bambu Lab A1. The screen housing measures 87.5 x 70.5 mm and 8.35 mm thick. The A1 mini has a different screen, and I have not tried it there.
-- Hygrometer: I use the Serundo Auto mini hygrometer thermometer, sold on Amazon in a 20-pack (ASIN B0GLXN1GB7, https://www.amazon.com/dp/B0GLXN1GB7). It is the common round mini digital type with a 41.5 mm body and a 45 mm front bezel, and the same part is sold under many brand names. The hole is 42.2 mm. Measure yours before you print.
+- Hygrometer: I use the Serundo Auto Digital Hygrometer Thermometer from Amazon, sold in packs of 2 to 20 (https://www.amazon.com/dp/B0GLXN1GB7 opens the 20-pack; pick the pack size on that page). It is the common round mini digital type with a 41.5 mm body and a 45 mm front bezel, and the same part is sold under many brand names. The hole is 42.2 mm. Measure yours before you print.
 
 Print it front face down, the way the file is already oriented. It needs no supports. On a textured PEI plate the front of the frame picks up the plate texture.
 
