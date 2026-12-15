@@ -65,7 +65,7 @@ Two holders for a 35.28 mm core, flange down on the plate. Standard 0.20 mm sett
 - Printer: Bambu Lab A1, 0.4 mm nozzle
 - Plate: Textured PEI
 - Filament: Sunlu PETG, 14.78 g for the pair
-- Print time: 56 min 35 s
+- Print time: 56 min 36 s
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
