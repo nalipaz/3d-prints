@@ -34,7 +34,7 @@ Every size is a setting in the customizer: plate length and width, the lips at e
 
 **Source**
 
-The OpenSCAD file and the measurements are on GitHub: https://github.com/nalipaz/3d-prints/tree/main/LED%20Clock%20Battery%20Cover
+The OpenSCAD file and the measurements are on GitHub: https://github.com/nalipaz/3d-prints/tree/main/LCD%20Clock%20Battery%20Cover
 
 ## Print profile
 

@@ -23,7 +23,7 @@ SCAD = os.path.join(HERE, "cover.scad")
 PRINT_SETTINGS = os.path.join(HERE, "project_settings.config")
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
 NAME = "battery-cover"
-TITLE = "LED Clock Battery Cover"
+TITLE = "LCD Clock Battery Cover"
 PROFILE_TITLE = "0.2mm layer, 2 walls, PETG, no supports"
 PROFILE_DESCRIPTION = ("The cover with its inside face down on the plate. Standard 0.20 mm settings for the A1 with a "
                        "0.4 mm nozzle on a textured PEI plate, 2 walls. No supports are needed. "
