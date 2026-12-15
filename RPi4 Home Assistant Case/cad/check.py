@@ -21,13 +21,13 @@ TMP = Path(tempfile.mkdtemp())
 failures = []
 
 
-def render(part, **opts):
+def render(part, scad=SCAD, **opts):
     out = TMP / "part.stl"
     args = ["openscad", "--backend=manifold", "--export-format", "binstl", "-D", f'check="{part}"']
     for k, v in opts.items():
         quoted = isinstance(v, str) and v not in ("true", "false")
         args += ["-D", f'{k}="{v}"' if quoted else f"{k}={v}"]
-    r = subprocess.run(args + ["-o", str(out), str(SCAD)], capture_output=True, text=True)
+    r = subprocess.run(args + ["-o", str(out), str(scad)], capture_output=True, text=True)
     if r.returncode or "WARNING" in r.stderr or "ERROR" in r.stderr:
         sys.exit(r.stderr)
     return trimesh.load(out)
@@ -103,6 +103,26 @@ for fan, thick in itertools.product((25, 30, 40, 50), (5, 7, 10, 15)):
     sockets = box(-46, -24, -28.5, 25, board_top - 16, board_top)
     cradle = lid ^ box(fx - fan / 2 - 3, fx + fan / 2 + 3, fy - fan / 2 - 3, fy + fan / 2 + 3, 1.43, 1.42 + thick + 1.4)
     expect((cradle ^ sockets).volume() < 0.01, f"fan {fan} x {thick}: cradle clears the USB and Ethernet sockets")
+
+# The two files uploaded to MakerWorld are generated from case.scad; they must be current and
+# must build the same parts as case.scad does with the same settings.
+print("== upload files")
+sys.path.insert(0, str(SCAD.parent))
+from make_variants import OUT, build
+
+for filename, text in build().items():
+    path = OUT / filename
+    expect(path.exists() and path.read_text() == text, f"{filename}: up to date with case.scad")
+same = lambda a, b: abs(a.volume - b.volume) < 0.01 and np.allclose(a.bounds, b.bounds, atol=1e-4)
+no_fan, with_fan = OUT / "rpi4-case-no-fan.scad", OUT / "rpi4-case-with-fan.scad"
+for part in ("lid", "inlay", "base"):
+    expect(same(render(part, no_fan), render(part)), f"no-fan file, defaults: {part} matches case.scad")
+    if part != "inlay":
+        expect(same(render(part, with_fan), render(part, fan=30)), f"with-fan file, defaults: {part} matches case.scad")
+expect(same(render("lid", no_fan, lid_fastening="screws", logo="false", side_vents="false"),
+            render("lid", lid_fastening="screws", logo="false", side_vents="false")), "no-fan file, screws and no logo: lid matches")
+expect(same(render("lid", with_fan, fan=50, fan_thickness=10, fan_mount="screws"),
+            render("lid", fan=50, fan_thickness=10, fan_mount="screws")), "with-fan file, 50 mm screwed fan: lid matches")
 
 print("\n%d failed" % len(failures) if failures else "\nall checks passed")
 sys.exit(1 if failures else 0)

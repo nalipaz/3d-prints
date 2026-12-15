@@ -7,7 +7,8 @@ Raspberry Pi 4 case variants for a Home Assistant box:
 - `out/Fan Snapfit/` snap-fit case with a fan
 - `pictures/` photos of the printed cases
 - `cad/case.scad` the customizable version for MakerWorld's Parametric Model Maker, with `cad/check.py`
-- `out/Parametric/` preview of the customizable version
+- `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
+- `out/Parametric/` the two MakerWorld files and a preview
 - `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
 
 The base prints outer face down, and each screw counterbore has the standoff sitting on top of it, so the standoff's first layer used to print over air. In the Vented 2-Plate base the two layers above each counterbore are now a slot and then a square, which the printer can bridge with straight lines. The screw holes and head recesses are otherwise unchanged.
@@ -22,9 +23,16 @@ The base prints outer face down, and each screw counterbore has the standoff sit
 - raised feet, wall-mount holes, extra headroom for a heatsink or HAT
 - the Home Assistant logo inlay and the three colors
 
+MakerWorld's customizer cannot hide a field that does not apply, but a listing can hold several `.scad` files and the visitor picks one. So `python3 cad/make_variants.py` splits the menu into two files, and those are what get uploaded:
+
+- `out/Parametric/rpi4-case-no-fan.scad` has no fan fields
+- `out/Parametric/rpi4-case-with-fan.scad` has the fan fields and no logo inlay
+
+Edit `cad/case.scad` and regenerate; do not edit the two files by hand.
+
 It was measured from the files in `out/`. With matching options it reproduces the snap-fit lid and base, the screw lid and base, and the 30 mm fan lid to within a few cubic millimeters, apart from three deliberate changes: the screw version also gets the SD card notch, the logo sits in a pocket instead of overlapping the lid, and the fan grill is the plain logo outline.
 
-`python3 cad/check.py` renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, and that a Pi 4 board and each fan size fit. It needs OpenSCAD and the packages in `cad/requirements.txt`.
+`python3 cad/check.py` renders every option combination and checks that each is one closed solid, that the lid and base do not collide, that the snap hooks and fan clips hold, that a Pi 4 board and each fan size fit, and that the two MakerWorld files are current and build the same parts. It needs OpenSCAD and the packages in `cad/requirements.txt`.
 
 Only the three fixed versions have been printed. The script has not yet been tried inside MakerWorld's customizer.
 
