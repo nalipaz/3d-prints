@@ -23,7 +23,7 @@ SCAD = os.path.join(HERE, "roll_holder.scad")
 PRINT_SETTINGS = os.path.join(HERE, "project_settings.config")
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
 NAME = "roll-holder-35mm"
-TITLE = "Jonakee Wrap Dispenser Roll Holder for Costco Rolls"
+TITLE = "Expanding Roll Holder for Jonakee Wrap Dispenser"
 PROFILE_TITLE = "0.2mm layer, 2 walls, PETG, no supports, pair"
 PROFILE_DESCRIPTION = ("Two holders for a 35.28 mm core, flange down on the plate. Standard 0.20 mm settings for the A1 with a "
                        "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. "

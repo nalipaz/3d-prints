@@ -5,13 +5,14 @@ Replacement end holders for the Jonakee bamboo wrap dispenser, sized for a Costc
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
-- `out/previews/` renders
+- `out/previews/` renders, and the two MakerWorld covers
+- `makerworld-listing.md` the text for the MakerWorld listing
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
 
 ## How it works
 
-The arms are spirals in the flat plane, so each layer runs the full length of an arm and the arm bends without splitting along layer lines. Relaxed, the tips sit on a 37.28 mm circle; the core squeezes each one in by 1 mm. The top 5 mm of the arms taper so the core slides on.
+The arms are spirals in the flat plane, so each layer runs the full length of an arm and the arm bends without splitting along layer lines. Relaxed, the tips sit on a 37.88 mm circle; the core squeezes each one in by 1.3 mm. The top 5 mm of the arms taper so the core slides on.
 
 Inside the hub a split sleeve grips the rod. The hole at the flange end is 10.3 mm, a sliding fit on the 10 mm rod. The sleeve narrows to 9.4 mm at its top, 12 mm further in, so its four fingers spring open by 0.3 mm each when the rod goes through. Push the rod in from the flange side. `out/previews/section.png` shows the sleeve in a cutaway.
 
@@ -37,13 +38,13 @@ The rod is 10 mm. The stock holder's two key slots are left out because a round 
 ## Parameters
 
 - **Core diameter**. The inside of the cardboard core.
-- **Squeeze**, 1 mm by default. Raise it if the roll slips, lower it if the roll is hard to push on.
+- **Squeeze**, 1.3 mm by default. Raise it if the roll slips, lower it if the roll is hard to push on.
 - Arm count, thickness and height.
 - **Rod diameter** and **rod grip**, 0.6 mm by default. Raise the grip if the holder slides on the rod, lower it if the rod is hard to push through.
 - Grip finger length, hole clearance, key slots, ring thickness and hub inside diameter.
 - Flange diameter and thickness, overall length, number of copies, color.
 
-Not printed yet.
+Printed in PETG with a squeeze of 1 mm: the holders gripped the rod and held the roll, with the roll a little looser than wanted. The default squeeze is now 1.3 mm, and that setting has not been printed yet.
 
 ## Rebuild
 
