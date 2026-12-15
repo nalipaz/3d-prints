@@ -10,6 +10,7 @@ Raspberry Pi 4 case variants for a Home Assistant box:
 - `cad/make_variants.py` writes the two files that go on MakerWorld from `cad/case.scad`
 - `out/Parametric/` the two MakerWorld files and a preview
 - `makerworld-listing-vented-2-plate.md`, `makerworld-listing-vented-snapfit.md`, `makerworld-listing-fan-snapfit.md` listing text as published on MakerWorld, one file per listing
+- `makerworld-listing-parametric.md` draft listing for the customizable version, not yet published
 - `cad/bridge_counterbores.py` reshapes the base's screw counterbores so they print without supports
 
 The base prints outer face down, and each screw counterbore has the standoff sitting on top of it, so the standoff's first layer used to print over air. In the Vented 2-Plate base the two layers above each counterbore are now a slot and then a square, which the printer can bridge with straight lines. The screw holes and head recesses are otherwise unchanged.
