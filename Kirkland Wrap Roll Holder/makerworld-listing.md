@@ -1,4 +1,4 @@
-# MakerWorld listing: Jonakee Wrap Roll Holder
+# MakerWorld listing: Kirkland Wrap Roll Holder
 
 Not published yet. When it is, add the link to the listing here and a `MakerWorld:` link to `README.md`.
 
@@ -48,7 +48,7 @@ I printed a pair with a squeeze of 1 mm. They held the rod well and held the rol
 
 **Source**
 
-The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Jonakee%20Wrap%20Roll%20Holder
+The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Kirkland%20Wrap%20Roll%20Holder
 
 ## Print profile
 
