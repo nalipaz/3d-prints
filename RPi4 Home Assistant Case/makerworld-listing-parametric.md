@@ -105,9 +105,20 @@ The case with the customizer's default settings: snap-fit lid, vents in the roof
 
 Plate 1 is the lid, printed upside down, with the logo in its first five layers. Plate 2 is the base, in one color.
 
-**Not done yet**
+**Profile file**
 
-There is no `.3mf` for this profile in the repository. It has to be built from `cad/case.scad` at its default settings before the listing can be published. Printer, time and weights go here once it is sliced. The settings above are the ones used for the three fixed versions (Bambu Lab A1, 0.4 mm nozzle).
+`out/Parametric/rpi4-home-assistant-case-parametric-default.3mf`, built by `cad/build_3mf.py` from `cad/case.scad` at its default settings. Printer, process and filament settings come from the Vented 2-Plate project.
+
+## Print settings
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Filament: PLA, blue 19.6 g and white 16.5 g, 36 g in all
+- Plate 1: "Lid (blue + white logo)", 19.6 g blue and 2.9 g white, 1 h 8 min, 6 filament changes
+- Plate 2: "Base (white)", 13.6 g, 40 min, no filament changes
+- Layer height 0.2 mm, 2 walls, 15% infill
+- Supports: none
+
+Times and weights are from slicing the profile file with Bambu Studio 2.9.2 on the command line on 2026-12-14. It has not been printed from this file.
 
 ## Tags
 
@@ -122,6 +133,8 @@ Hobby & DIY > Electronics
 CC BY-SA, the same as the original.
 
 ## Model files
+
+- `out/Parametric/rpi4-home-assistant-case-parametric-default.3mf` the print profile
 
 Two files for the Parametric Model Maker, in `out/Parametric/`. Each has a note field on the upload form:
 
