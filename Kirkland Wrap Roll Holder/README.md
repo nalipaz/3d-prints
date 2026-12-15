@@ -1,6 +1,6 @@
 # Kirkland Wrap Roll Holder
 
-End holders that mount a Kirkland (Costco) cling wrap roll on a 10 mm rod. The Kirkland roll has a wider core than most rolls, 35.28 mm inside. These were made for a Jonakee bamboo wrap dispenser, whose listing gives 28 mm as the largest core it takes and whose own holders are too small to grip the Kirkland core. They grip the 10 mm rod with a split sleeve so they stay put, and hold the core with three curved spring arms. The dispenser is the Jonakee 15 inch model (Amazon ASIN B0F1KCL5MY): a bamboo box 17 x 3.5 x 3.5 inches with a stainless steel rod along its length and a plastic holder at each end of the roll. It was listed as unavailable on Amazon on 2026-12-15; the holders should work in any dispenser that carries the roll on a 10 mm rod, but the Jonakee is the only one tried. Prints flange down with no supports.
+End holders that mount a roll of wrap on a dispenser's rod. The model is parametric: give it the core and rod diameters and the hub, arms and flange size themselves. The defaults fit a Kirkland (Costco) cling wrap roll, which has a wider core than most rolls at 35.28 mm inside, on a 10 mm rod. These were made for a Jonakee bamboo wrap dispenser, whose listing gives 28 mm as the largest core it takes and whose own holders are too small to grip the Kirkland core. They grip the 10 mm rod with a split sleeve so they stay put, and hold the core with three curved spring arms. The dispenser is the Jonakee 15 inch model (Amazon ASIN B0F1KCL5MY): a bamboo box 17 x 3.5 x 3.5 inches with a stainless steel rod along its length and a plastic holder at each end of the roll. It was listed as unavailable on Amazon on 2026-12-15; the holders should work in any dispenser that carries the roll on a 10 mm rod, but the Jonakee is the only one tried. Prints flange down with no supports.
 
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
@@ -43,12 +43,23 @@ The rod is 10 mm. The stock holder's two key slots are left out because a round 
 
 ## Parameters
 
-- **Core diameter**. The inside of the cardboard core.
+- **Core diameter**, 25 to 60 mm. The inside of the cardboard core.
+- **Rod diameter**, 6 to 16 mm.
 - **Squeeze**, 1.3 mm by default. Raise it if the roll slips, lower it if the roll is hard to push on.
-- Arm count, thickness and height.
-- **Rod diameter** and **rod grip**, 0.6 mm by default. Raise the grip if the holder slides on the rod, lower it if the rod is hard to push through.
-- Grip finger length, hole clearance, key slots, ring thickness and hub inside diameter.
-- Flange diameter and thickness, overall length, number of copies, color.
+- **Rod grip**, 0.6 mm by default. Raise it if the holder slides on the rod, lower it if the rod is hard to push through.
+- Arm count and height.
+- Grip finger length, hole clearance, key slots and ring thickness.
+- Flange thickness, overall length, number of copies, color.
+
+Three settings are automatic when left at 0:
+
+- **Hub inside diameter**: the rod plus 7.6 mm, or 45% of the core if that is larger, and never so large that the arms have less than 5 mm of room between hub and core.
+- **Arm thickness**: 1.4 mm at the default size, scaled with the length of the arm between 1.0 and 2.4 mm, so the arms of large and small holders are about as stiff.
+- **Flange diameter**: the core plus 9.59 mm, which gives the Jonakee holder's 44.87 mm at the default size.
+
+When the core is too small to fit a hub and arms around the rod, the script draws a message giving the smallest core that works, in place of the part. A 16 mm rod needs a core of at least 30.5 mm.
+
+Twelve combinations across those ranges were built on 2026-12-15 and all came out as closed, printable meshes: cores of 25, 28, 30, 32, 35.28, 45, 50 and 60 mm with rods of 6, 8, 10, 12 and 16 mm, with 3 and 4 arms. The default model is the same shape as before the automatic sizing was added. Only the default size has been printed.
 
 Printed in PETG with a squeeze of 1 mm: the holders gripped the rod and held the roll, with the roll a little looser than wanted. The default squeeze is now 1.3 mm, and that setting has not been printed yet.
 
