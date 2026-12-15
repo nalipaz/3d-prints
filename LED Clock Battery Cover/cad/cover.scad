@@ -22,10 +22,10 @@ fit_clearance = 0.1; // [0:0.05:0.4]
 /* [Raised panel] */
 // Thickness of the cover at the raised panel (mm). Measured 1.93; 2.0 is a whole number of 0.2 mm layers.
 total_thickness = 2.0; // [1:0.1:4]
-// Thin lip between the tab end of the plate and the panel (mm). Measured 4, less half of the 1 mm the readings disagree by.
+// Thin lip between the tab end of the plate and the panel (mm). Measured 4; 3.5 here so the lip, panel and strip fit the 54 mm plate.
 lip_tab_end = 3.5; // [0:0.1:10]
-// Thin strip at the end opposite the tab (mm). Measured 5, less half of the 1 mm the readings disagree by.
-strip_far_end = 4.5; // [0:0.1:15]
+// Thin strip at the end opposite the tab (mm). Measured 5, twice.
+strip_far_end = 5.0; // [0:0.1:15]
 // Thin lip along one long edge (mm). The original has none: the panel runs the full width.
 lip_side_a = 0; // [0:0.1:5]
 // Thin lip along the other long edge (mm). The original has none.

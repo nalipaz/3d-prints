@@ -24,10 +24,10 @@ All measured with calipers on the original, in mm:
 | Plate and tab together | 57.2 | 57.2 |
 | Plate length without the tab | 53.98, 54.10 | 54.0 |
 | Plate width | 36.1 | 36.1 |
-| Raised panel, along the length | 46 | 46.0 |
+| Raised panel, along the length | 46 | 45.5 |
 | Raised panel, across the width | full width, no lips | 36.1 |
 | Thin lip at the tab end | 4 | 3.5 |
-| Thin strip at the far end | 5 | 4.5 |
+| Thin strip at the far end | 5, measured twice | 5.0 |
 | Lip and tab together | 7 | 6.7 |
 | Tab length | 3 (7 less 4), 3.2 (57.2 less 54.0) | 3.2 |
 | Tab width | 9.2 | 9.2 |
@@ -36,7 +36,7 @@ All measured with calipers on the original, in mm:
 | Thin plate thickness | 0.95, 0.99 | 1.0 |
 | Thickness at the raised panel | 1.93 | 2.0 |
 
-The lip, panel and strip readings add up to 55 mm (4 + 46 + 5), and the plate is 54 mm. The model keeps the plate at 54.0 and the panel at 46.0, and takes 0.5 mm off the lip and 0.5 mm off the strip. Change `lip_tab_end` and `strip_far_end` if one of them should be held instead.
+The lip, panel and strip readings add up to 55 mm (4 + 46 + 5), and the plate is 54 mm. The model keeps the plate at 54.0 and the strip at 5.0, and takes 0.5 mm off the lip and 0.5 mm off the panel. The panel is whatever is left between the lip and the strip, so change `lip_tab_end` to move its edge at the tab end.
 
 The thicknesses are rounded to whole 0.2 mm layers. The model takes 0.1 mm off each edge of the plate and each side of the tab so the print drops into the opening; set `fit_clearance` to change that.
 
