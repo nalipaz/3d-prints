@@ -97,6 +97,12 @@ class P:
     hygro_body: float = 12.0     # how deep the hygrometer reaches behind its bezel
     hygro_collar: float = 6.0    # collar round the bore on the inside, for a longer push fit
     hygro_collar_t: float = 2.0
+    hygro_body_d: float = 41.5   # measured body of the round hygrometer; the bore leaves 0.45 mm of air all round it
+    hygro_bezel_d: float = 45.25 # measured front bezel
+    hseal_flange_t: float = 0.6  # TPU seal ring: flat flange squeezed between the bezel and the door's face
+    hseal_wall: float = 0.45     # ... and a one-line sleeve that fills the air gap round the body
+    hseal_h: float = 2.5         # how far that sleeve reaches into the bore
+    hseal_grip: float = 0.2      # the ring's hole is this much smaller than the body, so it stretches on
     spool_recess: float = 12.0   # a full spool's filament sits at least this far below the flange rims
     spool_flange_t: float = 3.5
 
@@ -667,6 +673,15 @@ def gasket(p: P):
     return base + union(lip)
 
 
+def hygro_seal(p: P):
+    """TPU ring for the hygrometer, in print position: flange on the bed, sleeve standing up.
+    Stretch it over the body up to the bezel, then push the hygrometer into the door."""
+    ri = (p.hygro_body_d - p.hseal_grip) / 2
+    flange = Manifold.cylinder(p.hseal_flange_t, p.hygro_bezel_d / 2, circular_segments=180)
+    sleeve_ = Manifold.cylinder(p.hseal_flange_t + p.hseal_h, ri + p.hseal_wall, circular_segments=180)
+    return flange + sleeve_ - Manifold.cylinder(20, ri, circular_segments=180).translate([0, 0, -1])
+
+
 # ------------------------------------------------------------------ yoke
 
 def arm(p: P, a, b, side=1):
@@ -927,8 +942,12 @@ if __name__ == "__main__":
     # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
     cut = p.wedge_h - 7.0
     test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
+    test["hygrometer-seal-tpu"] = hygro_seal(p)
     for name, mf in test.items():
         save_stl(mf, root / "test-fit" / f"{name}.stl")
+    plate([[("hygrometer-seal-tpu", test["hygrometer-seal-tpu"])]], root / "test-fit" / "test-hygrometer-seal-tpu-plate.3mf")
+    print("hygrometer seal:", size(test["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
+          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
     plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
