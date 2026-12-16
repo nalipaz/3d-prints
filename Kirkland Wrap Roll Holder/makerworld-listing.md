@@ -1,6 +1,8 @@
 # MakerWorld listing: Kirkland Wrap Roll Holder
 
-Not published yet. When it is, add the link to the listing here and a `MakerWorld:` link to `README.md`.
+Live listing: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder-for-any-core-and-rod
+
+Published 2026-12-16. Checked against the live page the same day: the title, description, profile name, profile description, license and model files match this file, and the tags, category and photo order below are copied from the page. The page has both covers and the customizer. The drawing `out/previews/how-it-works.png` is not on the page.
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
@@ -84,13 +86,11 @@ Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged.
 
 ## Tags
 
-parametric, customizable, customizer, roll holder, wrap dispenser, kirkland, costco, cling wrap, plastic wrap, foil, 10mm rod, jonakee, kitchen, replacement part, openscad, no supports
+kirkland, costco, cling wrap, plastic wrap, stretch wrap, wrap dispenser, roll holder, 10mm rod, jonakee, kitchen, replacement part, parametric, customizable, openscad, no supports
 
 ## Category
 
-Household > Kitchen
-
-Not checked against MakerWorld's category list.
+Household > Other House Models
 
 ## License
 
@@ -109,16 +109,16 @@ Both covers are cut from `pictures/IMG_2397.jpeg` and are in `pictures/`:
 - `cover-4x3.jpeg` the 4:3 cover, 2000 x 1500
 - `cover-3x4.jpeg` the 3:4 cover, 1500 x 2000
 
-Photos in `pictures/`, in upload order after the cover. The printed holders are gray PETG, printed with the squeeze at 1 mm.
+Photos in `pictures/`, in the order they are on the page, after the cover. The printed holders are gray PETG, printed with the squeeze at 1 mm.
 
 1. `IMG_2397.jpeg` a holder on the rod, pushed into the end of the Kirkland roll, in the open box
-2. `IMG_2395.jpeg` the roll on the rod with a holder seated in its end, seen from the flange side
+2. `IMG_2396.jpeg` the printed holder next to the dispenser's own holder
 3. `IMG_2394.jpeg` a holder on the rod before the roll is pushed over it
-4. `IMG_2396.jpeg` the printed holder next to the dispenser's own holder
-5. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
-6. `IMG_2392.jpeg` the closed dispenser from the front
+4. `IMG_2395.jpeg` the roll on the rod with a holder seated in its end, seen from the flange side
+5. `IMG_2392.jpeg` the closed dispenser from the front
+6. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
 
-Upload `out/previews/how-it-works.png` after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
+`out/previews/how-it-works.png` has not been uploaded. It would go after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
 
 Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
