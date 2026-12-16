@@ -1,30 +1,36 @@
 # LR44 AA Organizer
 
-An AA-sized holder for six LR44 / AG13 button cells, with a spring under each cell so the cells click in and stay in. It is the size of an AA battery, so it goes wherever AA batteries are stored.
+An AA-sized holder for six LR44 / AG13 button cells that clips each cell in place. It is the size of an AA battery, so it goes wherever AA batteries are stored.
 
-A remix of ["LR44 / AG13 Button Cell Battery Organizer-AA Sized"](https://makerworld.com/en/models/1095005-lr44-ag13-button-cell-battery-organizer-aa-sized) by j3Dh on MakerWorld (CC BY-NC-SA). The outside shape, the pocket layout and the print orientation are the original's. The model was redrawn in OpenSCAD to add the grip.
+A remix of ["LR44 / AG13 Button Cell Battery Organizer-AA Sized"](https://makerworld.com/en/models/1095005-lr44-ag13-button-cell-battery-organizer-aa-sized) by j3Dh on MakerWorld (CC BY-NC-SA). The AA size and the six-cell layout are the original's. The model was redrawn in OpenSCAD around a clip for each cell.
 
 Button cells are dangerous to small children if swallowed. Keep the holder out of their reach.
 
 ## Status
 
-A first print with 0.52 mm tongues worked: the cells clicked in, but the hold was lighter than wanted (2026-12-15). The tongues are now 0.68 mm thick, which makes the springs about 2.2 times as stiff. That version is not printed yet. It slices in Bambu Studio without errors, and the tongues come out as separate pieces from the first layer.
+The clip version is not printed yet (2026-12-15). Its grip is calculated, not tested. The default build slices in Bambu Studio without errors, and the walls come out separate from the dividers and from each other.
+
+Two earlier versions were printed and did not hold well enough. They kept the original's shape, open on both sides, and added a spring tongue under each cell that pushed it into a shallow seat:
+
+1. Tongue 0.52 mm thick: the cells clicked in, but the hold was light.
+2. Tongue 0.68 mm thick: looser still, the cells wanted to fall out.
+
+A tongue that fits inside one pocket is about 5 mm long. To push with any force over the 0.5 mm it has to move, it bends close to the limit of the plastic, and the likely cause of the second result is that the thicker tongue bent for good the first time a cell went in. That design is in the git history.
 
 ## Why
 
-A print of the original held the cells loosely: they could slide out of the open sides if the holder was not handled with care. Measured from the original file, each pocket is 11.7 mm between the two rails and 5.3 mm between dividers. An LR44 is at most 11.6 mm across and 5.4 mm high, and most are a little under. The rails are flat, so a cell that is not squeezed between the dividers has nothing holding it.
-
-Making the pockets smaller would not fix that for long. Cells differ by a few tenths of a millimeter between brands, and a rigid pocket that grips one brand jams or cracks on the next.
+A print of the original held the cells loosely: they could slide out of the open sides if the holder was not handled with care. Measured from the original file, each pocket is 11.7 mm between the two rails and 5.3 mm between dividers. The cells here measure 11.43 mm across and 5.3 mm high. The rails are flat, so a cell that is not squeezed between the dividers has nothing holding it.
 
 ## How a cell is held
 
-![Cutaway with a cell in the first pocket](out/previews/spring-cutaway.png)
+![A cell clipped into the first pocket, with the end cap cut away](out/previews/clip-cutaway.png)
 
-- The rail that lies on the bed has one spring tongue per pocket, cut free by a U-shaped slit. The tongue starts under the divider before its pocket and has a rounded bump near its tip.
-- The top rail has a shallow seat, 0.2 mm deep, with the same curve as the cell.
-- The bump pushes the cell up into the seat. To go in or out, the cell has to push the tongue down far enough to clear the edges of the seat. Cells go in and come out through either open side, as on the original.
+- Each pocket is a trough with two thin side walls, like a broom clip. The trough is 0.13 mm narrower than the cell, and the walls wrap 12 degrees past the widest point of the cell.
+- A cell is pushed in from the open top. The walls spring apart 0.19 mm each to let it past, then close over it. Seated, each wall is still held open about 0.08 mm, so the cell is squeezed from both sides and pressed down onto the floor of the trough.
+- Cuts between the pockets and at the end caps let each pocket's walls move on their own. The dividers are discs that stand clear of the walls.
+- A slot in the back of each pocket, 5 x 3.6 mm, is for pushing a cell out. The cell has to be lifted about 1.2 mm to come free, so it takes a fingernail, a pen or a key, not a fingertip.
 
-The defaults are set for cells measured with calipers at 11.43 mm across and 5.3 mm high. Such a cell pushes the tongue down 0.23 mm once seated, and 0.2 mm more while it passes the edge of the seat. For the 0.68 mm thick tongue that is a strain of about 1.8% at the root at most, and 1.0% at rest, with a push of about 1.2 N on the seated cell. PLA should take that. PETG will hold its spring longer. The grip range is 11.35 to 11.5 mm; a cell at the 11.6 mm limit still goes in, with a harder push.
+By a beam calculation each wall pushes on a seated cell with about 1.2 N and bends 0.3% at its root, 0.7% while a cell passes. The spring tongues of the earlier versions needed 1.4% to 1.8%.
 
 ## Sizes
 
@@ -33,30 +39,29 @@ In mm, at the default settings:
 | What | Original | This model |
 | --- | --- | --- |
 | Length with the button | 49.95 | 49.95 |
-| Diameter | 14.03 | 14.2 |
-| Height lying on its flat | 13.87 | 13.8 |
-| Flat on the bed, width | 3.0 | 4.7 |
-| Gap between dividers | 5.3 | 5.3 |
+| Diameter | 14.03 | 14.2 at the end caps, 13.0 at the walls |
+| Gap between dividers | 5.3 | 5.25 |
 | Dividers | 2.0 | 2.0 |
-| Opening between the rails | 11.7 | 11.7, with the spring bump in it |
-| Seat to spring bump, no cell in | none | 11.2 |
-| Cells gripped | | 11.35 to 11.5 across |
+| Width a cell sits in | 11.7 | 11.3 |
+| Mouth the cell is pushed through | 11.7 | 11.05 |
+| Wall thickness | | 0.84 |
 
-The gap between dividers is the same 5.3 mm as the original's. The measured cells are also 5.3 mm high and were slightly loose in the printed original, so the gap is left alone: a smaller one may not let them in. The spring keeps a cell from moving along the length. If the cells still shift in a print, lower `pocket_height` by 0.05 at a time.
+The cells are 5.3 mm high and were slightly loose in the 5.3 mm gap of the earlier prints, so the gap is now 5.25 mm. If the cells do not go in between the dividers, raise `pocket_height` to 5.3.
 
 ## Tuning
 
 Settings in `cad/lr44_organizer.scad` that change the grip:
 
-- `cell_diameter_min`, `cell_diameter_max`: the range of cells to hold. Measure a few cells and set these if the grip is too light or too hard.
-- `spring_preload`: how far the smallest cell pushes the spring down once seated. Raise it for a firmer hold.
-- `seat_depth`: how deep the click is. 0.2 is about one layer at 0.16 mm.
-- `tongue_thickness`: 0.68 is four layers at 0.16 mm with a 0.2 mm first layer. Each layer more or less changes the hold a lot: 0.52 gave less than half the push. Use 0.6 or 0.8 for 0.2 mm layers.
+- `cell_diameter`: the measured diameter of the cells. Everything else follows from it.
+- `squeeze`: how much narrower the trough is than the cell. Raise it for a firmer hold on a seated cell.
+- `wrap_angle`: how far the walls wrap past the widest point. Raise it for a harder snap; the cell then has to be lifted further to come out.
+- `wall`: thickness of the walls. The push goes up fast with thickness: 1.0 gives nearly twice the force of 0.84.
 - `pocket_height`: the gap between dividers.
+- `slot_length`, `slot_width`: the push-out slot. A longer slot is easier to push through and makes the holder weaker.
 
 ## Printing
 
-Print it as it lies in the `.3mf`, on its flat, with no supports. The tongues have to be on the plate. The settings are the ones from the original's print profile: A1, 0.4 mm nozzle, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA.
+Print it as it lies in the `.3mf`, on its flat with the pockets facing up, with no supports. The settings are the ones from the original's print profile: A1, 0.4 mm nozzle, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. The layer height does not matter to the fit, so 0.20 mm works as well.
 
 ## Files
 
@@ -66,7 +71,7 @@ Print it as it lies in the `.3mf`, on its flat, with no supports. The tongues ha
 - `cad/original/LR44_Holder.3mf` j3Dh's original, as downloaded from MakerWorld
 - `out/lr44-aa-organizer.3mf` Bambu Studio project with the organizer at the default settings
 - `out/lr44-aa-organizer.stl` the same organizer as a bare mesh
-- `out/previews/` renders: `organizer.png`, `underside.png` with the spring tongues, and `spring-cutaway.png`
+- `out/previews/` renders: `organizer.png`, `underside.png` with the push-out slots, and `clip-cutaway.png`
 
 ## Rebuild
 

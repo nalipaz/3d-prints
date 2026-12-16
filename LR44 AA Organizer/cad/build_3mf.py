@@ -2,7 +2,7 @@
 """Build out/lr44-aa-organizer.3mf and out/lr44-aa-organizer.stl from lr44_organizer.scad.
 
 Renders the organizer with OpenSCAD at the script's default settings and wraps the mesh in a
-Bambu Studio project: one plate, organizer lying on its flat in the middle of the bed. Print
+Bambu Studio project: one plate, organizer lying on its flat, pockets up, in the middle of the bed. Print
 settings come from project_settings.config next to this script, which is the one from j3Dh's
 original print profile (A1, 0.16 mm High Quality, 3 walls, 15% gyroid infill, PLA Basic,
 textured PEI plate).
@@ -24,10 +24,10 @@ SCAD = os.path.join(HERE, "lr44_organizer.scad")
 PRINT_SETTINGS = os.path.join(HERE, "project_settings.config")
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
 NAME = "lr44-aa-organizer"
-TITLE = "LR44 / AG13 AA Organizer with Spring Grip"
+TITLE = "LR44 / AG13 AA Organizer with Clip Grip"
 PROFILE_TITLE = "0.16mm layer, 3 walls, 15% infill, no supports"
-PROFILE_DESCRIPTION = ("The organizer lying on its flat, as modeled. Do not turn it: the spring tongues have to be on "
-                       "the plate. 0.16 mm High Quality settings for the A1 with a 0.4 mm nozzle on a textured PEI "
+PROFILE_DESCRIPTION = ("The organizer lying on its flat with the pockets facing up, as modeled. Do not turn it. "
+                       "0.16 mm High Quality settings for the A1 with a 0.4 mm nozzle on a textured PEI "
                        "plate, 3 walls, 15% gyroid infill. No supports are needed. Settings are for PLA.")
 BED_CENTER = (128, 128)
 STUDIO = "01.10.01.50"  # Bambu Studio version the settings file was saved from
