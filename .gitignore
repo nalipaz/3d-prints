@@ -28,3 +28,4 @@ result.json
 # folder, never committed. Our own build scripts and READMEs stay tracked.
 /Sentinel Action Figure/cad/*.3mf
 /Sentinel Action Figure/out/
+/AMS Lite Skadis Mount/out/
