@@ -24,7 +24,7 @@ Making the pockets smaller would not fix that for long. Cells differ by a few te
 - The top rail has a shallow seat, 0.2 mm deep, with the same curve as the cell.
 - The bump pushes the cell up into the seat. To go in or out, the cell has to push the tongue down far enough to clear the edges of the seat. Cells go in and come out through either open side, as on the original.
 
-With the default settings the tongue is pushed down 0.15 mm by an 11.4 mm cell and 0.35 mm by an 11.6 mm cell, and 0.2 mm more while the cell passes the edge of the seat. For the 0.52 mm thick tongue that is a strain of about 1.8% at the root at most. PLA should take that. PETG will hold its spring longer.
+The defaults are set for cells measured with calipers at 11.43 mm across and 5.3 mm high. Such a cell pushes the tongue down 0.23 mm once seated, and 0.2 mm more while it passes the edge of the seat. For the 0.52 mm thick tongue that is a strain of about 1.4% at the root at most, and 0.75% at rest. PLA should take that. PETG will hold its spring longer. The grip range is 11.35 to 11.5 mm; a cell at the 11.6 mm limit still goes in, with a harder push.
 
 ## Sizes
 
@@ -38,11 +38,11 @@ In mm, at the default settings:
 | Flat on the bed, width | 3.0 | 4.7 |
 | Gap between dividers | 5.3 | 5.3 |
 | Dividers | 2.0 | 2.0 |
-| Opening between the rails | 11.7 | 11.8 |
-| Seat to spring bump, no cell in | none | 11.25 |
-| Cells gripped | | 11.4 to 11.6 across |
+| Opening between the rails | 11.7 | 11.7, with the spring bump in it |
+| Seat to spring bump, no cell in | none | 11.2 |
+| Cells gripped | | 11.35 to 11.5 across |
 
-The gap between dividers is the same as the original's, so a cell is as free along the length of the holder as before. The spring keeps it from moving there. If the cells are shorter than 5.3 mm and still shift, lower `pocket_height` to the measured height plus 0.1.
+The gap between dividers is the same 5.3 mm as the original's. The measured cells are also 5.3 mm high and were slightly loose in the printed original, so the gap is left alone: a smaller one may not let them in. The spring keeps a cell from moving along the length. If the cells still shift in a print, lower `pocket_height` by 0.05 at a time.
 
 ## Tuning
 

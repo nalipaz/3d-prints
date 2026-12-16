@@ -14,11 +14,11 @@
 /* [Cells] */
 // Number of cells the holder takes
 cells = 6; // [1:1:6]
-// Largest cell diameter the holder takes (mm). LR44 is 11.6 at most.
-cell_diameter_max = 11.6; // [10:0.05:13]
+// Largest cell diameter that is gripped (mm). The cells this was made for measure 11.43; an LR44 can be up to 11.6, and 0.1 larger than this still goes in.
+cell_diameter_max = 11.5; // [10:0.05:13]
 // Smallest cell diameter that is still gripped (mm)
-cell_diameter_min = 11.4; // [10:0.05:13]
-// Gap between dividers, the height of a cell plus a little (mm). LR44 is 5.4 at most; the original used 5.3.
+cell_diameter_min = 11.35; // [10:0.05:13]
+// Gap between dividers (mm). The cells this was made for measure 5.3 high and were slightly loose in the original's 5.3; an LR44 can be up to 5.4.
 pocket_height = 5.3; // [4:0.05:6.5]
 
 /* [Grip] */
