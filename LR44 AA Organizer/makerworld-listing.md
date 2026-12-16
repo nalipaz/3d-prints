@@ -91,9 +91,7 @@ lr44, ag13, a76, 357, button cell, coin cell, battery holder, battery organizer,
 
 ## Category
 
-Household > Organizers
-
-Not checked against MakerWorld's category list.
+Tools > Organizers
 
 ## License
 
