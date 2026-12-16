@@ -2,9 +2,8 @@
 """Build out/small-bag-scale-holder.3mf and out/small-bag-scale-holder.stl from bag_holder.scad.
 
 Renders the parts with OpenSCAD at the script's default settings and wraps the mesh in a
-Bambu Studio project: one plate with the base standing on its skirt, two rails on their backs,
-two blades on their wide faces, each with its clip beside it on a strap, as one object in
-the middle of the bed. Print settings come from project_settings.config next to this script, copied from the
+Bambu Studio project: one plate with the base standing on its skirt and the two rails and two
+blades lying on their sides, as one object in the middle of the bed. Print settings come from project_settings.config next to this script, copied from the
 LR44 AA Organizer project (A1, 0.16 mm High Quality, 3 walls, 15% gyroid infill, Generic PLA,
 textured PEI plate).
 Needs `openscad` on the PATH. Standard library only.
@@ -27,7 +26,7 @@ OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
 NAME = "small-bag-scale-holder"
 TITLE = "Small Zip Bag Holder for a Milligram Scale"
 PROFILE_TITLE = "0.16mm layer, 3 walls, 15% infill, no supports"
-PROFILE_DESCRIPTION = ("Base, two rails and two blades with their clips on one plate, as modeled. Do not turn them. "
+PROFILE_DESCRIPTION = ("Base, two rails and two blades on one plate, as modeled. Do not turn them. "
                        "0.16 mm High Quality settings for the A1 with a 0.4 mm nozzle on a textured PEI "
                        "plate, 3 walls, 15% gyroid infill, no brim. No supports are needed. Settings are for PLA.")
 BED_CENTER = (128, 128)

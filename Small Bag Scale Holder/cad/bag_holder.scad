@@ -2,26 +2,27 @@
 // upright with its mouth open, so the bag can be tared and filled with both hands free.
 // Made for an AWS Gemini Pro 100 g scale (35 mm pan) and 1.5 x 2, 2 x 2 and 2 x 3 inch bags.
 //
-// The way the bag is held follows "Adjustable Ziplock Bag Holder" by ProtoNovice on
-// MakerWorld (https://makerworld.com/en/models/1278672): an arm outside each wall of the
-// bag and a clip that pinches the wall to the arm. This model is drawn from scratch and
+// The idea of an arm outside each wall of the bag that grips the wall near its top edge
+// follows "Adjustable Ziplock Bag Holder" by ProtoNovice on MakerWorld
+// (https://makerworld.com/en/models/1278672). This model is drawn from scratch and
 // shares no geometry with it.
 //
 // Parts, laid out for printing with no supports:
 //   base    skirt on the bed, as it is used
-//   rails   two, lying on their backs with the groove up
-//   blades  two, lying on their wide face, each with its clip beside it on a thin strap
+//   rails   two, lying on their side
+//   blades  two, lying on their side
 //
 // How a bag is held: the bag stands between two posts, one outside the middle of each
-// wall. The strip of each wall above the zipper is laid against the top of its post and
-// a clip is pushed down over both. The zipper rib ends up just under the clip, so the
-// wall cannot be pulled down through it. Each clip is tied to its blade by a thin strap
-// printed flat on the bed, so it cannot be lost.
+// wall. The top of each post is a hook: it turns over the top edge of the bag wall and
+// comes back down inside the bag as a springy finger. A nib at the end of the finger
+// closes the gap to the post to less than the thickness of the zipper rib. The top edge
+// of the wall and its half of the zipper sit in the pocket above the nib, so the wall
+// hangs by its zipper and cannot be pulled down or in. There are no loose parts.
 //
 // How it adjusts: each post is a rail with a blade that slides up out of it and clicks
-// into place every few millimeters, so the top of the post can be set to the height of
-// the bag. Each rail plugs into one of a row of sockets in the base, so the two posts
-// can be set closer together or further apart, which is how far the mouth is opened.
+// into place every few millimeters, so the hook can be set to the height of the bag.
+// Each rail plugs into one of a row of sockets in the base, so the two posts can be set
+// closer together or further apart, which is how far the mouth is opened.
 
 /* [Scale] */
 // Diameter of the round weighing pan (mm)
@@ -34,18 +35,28 @@ skirt_depth = 2.5; // [0.5:0.1:8]
 floor_height = 5; // [3:0.5:40]
 
 /* [Bags] */
-// Height of the shortest bag (mm). A 2 inch bag is about 51. The posts end just below its top edge when pushed all the way down.
+// Height of the shortest bag (mm). A 2 inch bag is about 51. The hooks sit at its top edge when the posts are pushed all the way down.
 short_bag_height = 51; // [30:1:120]
 // How far the posts pull up (mm). 25 reaches a 3 inch bag.
 post_travel = 25; // [0:2.5:40]
 // Distance between the height clicks (mm)
 click_step = 2.5; // [2:0.5:5]
-// Smallest distance between the two posts (mm). This is how far the mouth is held open at its middle.
-smallest_opening = 8; // [4:0.5:20]
-// Number of sockets on each side. Each one out adds twice the socket spacing to the opening; moving one post only adds half of that.
-sockets_per_side = 3; // [1:1:3]
-// Height of the strip of bag above the zipper (mm). The clip grips this strip.
+// Smallest distance between the two walls of the bag at the hooks (mm). This is how far the mouth is held open at its middle.
+smallest_opening = 10; // [7:0.5:20]
+// Number of sockets on each side. Moving both posts out one socket adds twice the socket spacing to the opening; moving one adds the spacing.
+sockets_per_side = 2; // [1:1:2]
+
+/* [Hook] */
+// Height of the strip of bag above the zipper (mm)
 lip_height = 5; // [2:0.5:12]
+// Height of the zipper rib (mm)
+zipper_height = 3; // [1.5:0.5:6]
+// Gap between the nib and the post (mm). More than the bag film, less than one wall's half of the zipper.
+nib_gap = 0.3; // [0.2:0.05:0.8]
+// Depth of the pocket the top edge and the zipper sit in (mm)
+pocket = 1.5; // [1:0.1:3]
+// Thickness of the springy finger (mm)
+finger = 0.8; // [0.6:0.05:1.2]
 
 /* [Fits] */
 // Room around the blade in the rail (mm)
@@ -54,16 +65,6 @@ slide_fit = 0.2; // [0.1:0.05:0.4]
 socket_fit = 0.15; // [0:0.05:0.4]
 // How far the click bump stands into the blade's notches (mm)
 click_depth = 0.45; // [0.2:0.05:0.8]
-// How much narrower the clip is than the blade it pinches (mm). More grips harder.
-clip_grip = 0.2; // [0:0.05:0.5]
-// Thickness of the clip's two legs (mm)
-clip_leg = 1.0; // [0.8:0.05:1.6]
-// Length of the strap that ties each clip to its blade (mm)
-strap_length = 22; // [12:1:40]
-// Thickness of the strap (mm). Two layers.
-strap_thickness = 0.32; // [0.2:0.02:0.6]
-// Loose spare clips to print as well
-spare_clips = 0; // [0:1:4]
 
 /* [Build] */
 // Thickness of the tube (mm)
@@ -90,28 +91,30 @@ seat = 1.5;                            // width of the cone the pan edge sits ag
 // Posts. Heights are measured from the deck, the top of the socket bar, where the bag stands.
 socket_depth = 6;
 deck = top + socket_depth;
-blade_w = 10;                          // wide face of the blade
+blade_w = 10;
 blade_t = 1.6;
 rail_back = 1.2;                       // wall behind the blade, which carries the click tongue
-rail_t = rail_back + blade_t + slide_fit;
+rail_lip = 0.8;                        // lips in front of the blade's edges
+lip_cover = 1.2;                       // how far each lip covers the blade
+rail_t = rail_back + blade_t + slide_fit + rail_lip;
 rail_w = blade_w + 2 * slide_fit + 2.6;
 foot_w = blade_w;                      // the foot of the rail that goes in a socket
 groove_start = 2;                      // the blade stands on the end of the groove
-blade_len = short_bag_height - 1 - groove_start;
-min_overlap = 13;                      // blade left in the rail when pulled all the way up
-rail_h = groove_start + post_travel + min_overlap;
+hook_top = short_bag_height - 1;       // inside of the top of the hook, blades down
+hook_drop = lip_height + zipper_height + 1;   // from there down to the nib
+min_overlap = 11;                      // blade left in the rail when pulled all the way up
+rail_h = min(groove_start + post_travel + min_overlap, hook_top - hook_drop - 2.5);
 bump_h = rail_h - 4;                   // height of the click bump
 tongue_len = 12;
 tongue_w = 4;
 slit = 0.6;
+blade_front = rail_back + slide_fit / 2 + blade_t;   // in the rail's frame
 socket_pitch = rail_t + socket_fit + 1.2;
 bar_w = foot_w + socket_fit + 4;
-bar_half = smallest_opening / 2 + sockets_per_side * socket_pitch + 0.3;
+bar_half = socket_y(sockets_per_side - 1) + rail_t + socket_fit + 1.5;
 
-clip_len = 8;
-clip_back = 1.2;
-clip_gap = blade_t - clip_grip;
-strap_w = 2.5;
+// Inner face of socket i on +Y. The bag wall rests on the nib, nib_gap in front of the blade.
+function socket_y(i) = smallest_opening / 2 - (rail_t - blade_front) - nib_gap + i * socket_pitch;
 
 module base() {
     rotate_extrude() {
@@ -136,23 +139,19 @@ module base() {
     }
 }
 
-// Inner face of socket i on +Y
-function socket_y(i) = smallest_opening / 2 + i * socket_pitch;
-
 // Rail in its own frame: back face at y = 0, the face toward the bag at y = rail_t,
-// z = 0 at the deck. A dovetail groove holds the blade; a tongue cut in the back wall
-// carries a bump that clicks into the blade's notches.
+// z = 0 at the deck. A channel with two lips holds the blade; a tongue cut in the back
+// wall carries a bump that clicks into the blade's notches.
 module rail() {
     gw = blade_w + 2 * slide_fit;
-    gd = blade_t + slide_fit;
     difference() {
         union() {
             translate([-rail_w / 2, 0, 0]) cube([rail_w, rail_t, rail_h]);
             translate([-foot_w / 2, 0, -socket_depth + 0.2]) cube([foot_w, rail_t, socket_depth]);
         }
-        translate([0, 0, groove_start]) linear_extrude(rail_h)
-            polygon([[-gw / 2, rail_back], [gw / 2, rail_back],
-                     [gw / 2 - gd, rail_t + eps], [-gw / 2 + gd, rail_t + eps]]);
+        // channel for the blade, and the opening between the lips
+        translate([-gw / 2, rail_back, groove_start]) cube([gw, blade_t + slide_fit, rail_h]);
+        translate([-gw / 2 + lip_cover, rail_back, groove_start]) cube([gw - 2 * lip_cover, rail_t, rail_h]);
         // slits around the tongue, fixed at the bottom, free at the top
         for (s = [-1, 1])
             translate([s * (tongue_w + slit) / 2 - slit / 2, -eps, bump_h + 1.5 - tongue_len])
@@ -165,50 +164,37 @@ module rail() {
                  [rail_back + slide_fit / 2 + click_depth, bump_h]]);
 }
 
-// Blade in the rail's frame, pushed all the way down. A dovetail strip with a row of
-// notches on its wide face. With tether, the clip stands beside the top of the blade, joined
-// to it by a strap that lies in the plane of the wide face, which is the bed when printed.
-module blade(tether = false) {
-    y0 = rail_back + slide_fit / 2;
-    if (tether) {
-        zs = groove_start + blade_len - lip_height - 3.5;   // just under where the clip sits
-        xc = blade_w / 2 + strap_length + clip_gap / 2 + clip_leg;
-        translate([blade_w / 2 - 0.5, y0, zs]) cube([strap_length + 0.8, strap_thickness, strap_w]);
-        translate([xc, y0, zs + 5]) rotate([-90, 0, 0]) clip();
-    }
-    difference() {
-        translate([0, 0, groove_start]) linear_extrude(blade_len)
-            polygon([[-blade_w / 2, y0], [blade_w / 2, y0],
-                     [blade_w / 2 - blade_t, y0 + blade_t], [-blade_w / 2 + blade_t, y0 + blade_t]]);
+// Blade in the rail's frame, pushed all the way down: a flat strip with a row of notches
+// on its back face and the hook at its top. Drawn as one outline, seen from the side.
+module blade() {
+    yb = rail_back + slide_fit / 2;    // back face
+    yf = blade_front;                  // face toward the bag
+    T = hook_top;
+    N = T - hook_drop;                 // height of the nib's flat top face
+    translate([-blade_w / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(blade_w) difference() {
+        union() {
+            // strip
+            translate([yb, groove_start]) square([blade_t, T + 1 - groove_start]);
+            // over the top edge of the bag
+            translate([yb, T]) square([blade_t + pocket + finger, 1]);
+            // finger, with the nib at its end: flat on top to stop the zipper, sloped
+            // underneath so the zipper can be pushed up past it
+            polygon([[yf + pocket, T + eps], [yf + pocket + finger, T + eps],
+                     [yf + pocket + finger, N - 0.4], [yf + pocket + finger + 0.4, N - 0.4 - pocket],
+                     [yf + pocket, N - 0.4 - pocket + 0.2], [yf + nib_gap, N - 0.4], [yf + nib_gap, N],
+                     [yf + pocket, N]]);
+        }
+        // notches for the click bump
         for (k = [0 : floor(post_travel / click_step)])
-            translate([-blade_w / 2 - 1, 0, 0]) rotate([90, 0, 90]) linear_extrude(blade_w + 2)
-                polygon([[y0 - eps, bump_h - k * click_step - 0.9], [y0 - eps, bump_h - k * click_step + 0.9],
-                         [y0 + click_depth + 0.2, bump_h - k * click_step]]);
+            polygon([[yb - eps, bump_h - k * click_step - 0.9], [yb - eps, bump_h - k * click_step + 0.9],
+                     [yb + click_depth + 0.2, bump_h - k * click_step]]);
     }
 }
 
-// Clip profile: u across the blade, v down from the outside of the back. A fin on the back to hold it by.
-module clip_profile() {
-    hw = clip_gap / 2;
-    tip = clip_back + lip_height;
-    polygon([[-hw - clip_leg, 0], [hw + clip_leg, 0], [hw + clip_leg, tip], [hw + 0.5, tip],
-             [hw, tip - 1], [hw, clip_back], [-hw, clip_back], [-hw, tip - 1],
-             [-hw - 0.5, tip], [-hw - clip_leg, tip]]);
-    translate([-0.6, -4]) square([1.2, 4 + eps]);
-}
-
-module clip() {
-    linear_extrude(clip_len) clip_profile();
-}
-
-// A whole post in the rail's frame, with the blade pulled up by e and a clip on it
+// A whole post in the rail's frame, with the blade pulled up by e
 module post(e) {
     rail();
-    translate([0, 0, e]) {
-        blade();
-        translate([0, rail_back + slide_fit / 2 + blade_t / 2, groove_start + blade_len + clip_back])
-            multmatrix([[0, 0, -1, clip_len / 2], [1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 0, 1]]) clip();
-    }
+    translate([0, 0, e]) blade();
 }
 
 module assembled() {
@@ -217,20 +203,19 @@ module assembled() {
     rotate(180) translate([0, socket_y(socket_b) + rail_t + socket_fit / 2, deck]) mirror([0, 1, 0]) post(extend);
 }
 
+// Lays a part that stands along Z on its side, along X, centered on the origin
+module on_side(len, w) {
+    translate([len / 2, 0, w / 2]) rotate([0, -90, 0]) children();
+}
+
 module plate() {
     base();
-    // rails on their backs, blades on their wide faces
     for (i = [0, 1]) {
-        translate([r_out + 4 + rail_w / 2 + i * (rail_w + 4), rail_h / 2 - socket_depth / 2, 0])
-            rotate([90, 0, 0]) rail();
+        translate([socket_depth / 2, r_out + 5 + i * (rail_t + 5), 0])
+            on_side(rail_h, rail_w) rail();
+        translate([0, -r_out - 6 - rail_t - i * (rail_t + pocket + finger + 5), 0])
+            on_side(hook_top, blade_w) blade();
     }
-    // blades back to back, each with its clip and strap on the outer side
-    for (m = [0, 1])
-        translate([-r_out - 12 - strap_length - blade_w - 2, blade_len / 2 + groove_start, -rail_back - slide_fit / 2])
-            mirror([m, 0, 0]) translate([blade_w / 2 + 2, 0, 0]) rotate([90, 0, 0]) blade(tether = true);
-    if (spare_clips > 0)
-        for (i = [0 : spare_clips - 1])
-            translate([(i - (spare_clips - 1) / 2) * (clip_gap + 2 * clip_leg + 4), -r_out - 10, 0]) clip();
 }
 
 if (show == "assembled") assembled();
