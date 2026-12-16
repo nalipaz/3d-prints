@@ -26,8 +26,8 @@ pocket_height = 5.3; // [4:0.05:6.5]
 seat_depth = 0.2; // [0:0.02:0.4]
 // How far the smallest cell pushes the spring down once seated (mm)
 spring_preload = 0.15; // [0:0.05:0.5]
-// Thickness of the spring tongue (mm). 0.52 is three layers at 0.16 mm with a 0.2 mm first layer.
-tongue_thickness = 0.52; // [0.36:0.04:1]
+// Thickness of the spring tongue (mm). 0.68 is four layers at 0.16 mm with a 0.2 mm first layer. A first print at 0.52 held the cells too lightly.
+tongue_thickness = 0.68; // [0.36:0.04:1]
 // Width of the spring tongue (mm)
 tongue_width = 2.6; // [2:0.1:3.4]
 // Width of the slits around the tongue (mm)

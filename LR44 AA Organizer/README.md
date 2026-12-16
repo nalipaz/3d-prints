@@ -8,7 +8,7 @@ Button cells are dangerous to small children if swallowed. Keep the holder out o
 
 ## Status
 
-Not printed yet (2026-12-15). The spring sizes below are calculated, not tested. The default build slices in Bambu Studio without errors, and the tongues come out as separate pieces from the first layer.
+A first print with 0.52 mm tongues worked: the cells clicked in, but the hold was lighter than wanted (2026-12-15). The tongues are now 0.68 mm thick, which makes the springs about 2.2 times as stiff. That version is not printed yet. It slices in Bambu Studio without errors, and the tongues come out as separate pieces from the first layer.
 
 ## Why
 
@@ -24,7 +24,7 @@ Making the pockets smaller would not fix that for long. Cells differ by a few te
 - The top rail has a shallow seat, 0.2 mm deep, with the same curve as the cell.
 - The bump pushes the cell up into the seat. To go in or out, the cell has to push the tongue down far enough to clear the edges of the seat. Cells go in and come out through either open side, as on the original.
 
-The defaults are set for cells measured with calipers at 11.43 mm across and 5.3 mm high. Such a cell pushes the tongue down 0.23 mm once seated, and 0.2 mm more while it passes the edge of the seat. For the 0.52 mm thick tongue that is a strain of about 1.4% at the root at most, and 0.75% at rest. PLA should take that. PETG will hold its spring longer. The grip range is 11.35 to 11.5 mm; a cell at the 11.6 mm limit still goes in, with a harder push.
+The defaults are set for cells measured with calipers at 11.43 mm across and 5.3 mm high. Such a cell pushes the tongue down 0.23 mm once seated, and 0.2 mm more while it passes the edge of the seat. For the 0.68 mm thick tongue that is a strain of about 1.8% at the root at most, and 1.0% at rest, with a push of about 1.2 N on the seated cell. PLA should take that. PETG will hold its spring longer. The grip range is 11.35 to 11.5 mm; a cell at the 11.6 mm limit still goes in, with a harder push.
 
 ## Sizes
 
@@ -51,7 +51,7 @@ Settings in `cad/lr44_organizer.scad` that change the grip:
 - `cell_diameter_min`, `cell_diameter_max`: the range of cells to hold. Measure a few cells and set these if the grip is too light or too hard.
 - `spring_preload`: how far the smallest cell pushes the spring down once seated. Raise it for a firmer hold.
 - `seat_depth`: how deep the click is. 0.2 is about one layer at 0.16 mm.
-- `tongue_thickness`: 0.52 is three layers at 0.16 mm with a 0.2 mm first layer. Use 0.6 for 0.2 mm layers.
+- `tongue_thickness`: 0.68 is four layers at 0.16 mm with a 0.2 mm first layer. Each layer more or less changes the hold a lot: 0.52 gave less than half the push. Use 0.6 or 0.8 for 0.2 mm layers.
 - `pocket_height`: the gap between dividers.
 
 ## Printing
