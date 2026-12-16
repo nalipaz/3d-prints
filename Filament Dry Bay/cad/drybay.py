@@ -97,10 +97,10 @@ class P:
     hygro_body: float = 12.0     # how deep the hygrometer reaches behind its bezel
     hygro_collar: float = 6.0    # collar round the bore on the inside, for a longer push fit
     hygro_collar_t: float = 2.0
-    hygro_body_d: float = 41.5   # measured body of the round hygrometer; the bore leaves 0.45 mm of air all round it
-    hygro_bezel_d: float = 45.25 # measured front bezel
+    hygro_body_d: float = 41.35  # measured body of the round hygrometer; the bore leaves 0.5 mm of air all round it
+    hygro_bezel_d: float = 45.35 # measured front bezel
     hseal_flange_t: float = 0.6  # TPU seal ring: flat flange squeezed between the bezel and the door's face
-    hseal_wall: float = 0.45     # ... and a one-line sleeve that fills the air gap round the body
+    hseal_wall: float = 0.5      # ... and a one-line sleeve that fills the air gap round the body
     hseal_h: float = 2.5         # how far that sleeve reaches into the bore
     hseal_grip: float = 0.2      # the ring's hole is this much smaller than the body, so it stretches on
     spool_recess: float = 12.0   # a full spool's filament sits at least this far below the flange rims
