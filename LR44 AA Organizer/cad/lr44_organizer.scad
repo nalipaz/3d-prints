@@ -1,6 +1,6 @@
 // AA-sized organizer for LR44 / AG13 button cells that clips each cell in place.
-// The size of an AA battery, so it stores wherever AA batteries do. The idea of an
-// AA-sized LR44 holder is from "LR44 / AG13 Button Cell Battery Organizer-AA Sized"
+// The size of an AA battery, so it stores wherever AA batteries do. Made after the
+// cells sat loose in a print of "LR44 / AG13 Button Cell Battery Organizer-AA Sized"
 // by j3Dh on MakerWorld (https://makerworld.com/en/models/1095005). This model is
 // drawn from scratch and shares no geometry with it.
 //

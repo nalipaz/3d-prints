@@ -14,7 +14,7 @@ Printed on 2026-12-15 in red PLA on a Bambu Lab A1, at the default settings, and
 
 ## Where it came from
 
-The idea of an AA-sized holder for LR44 cells is from ["LR44 / AG13 Button Cell Battery Organizer-AA Sized"](https://makerworld.com/en/models/1095005-lr44-ag13-button-cell-battery-organizer-aa-sized) by j3Dh on MakerWorld. A print of that model held the cells loosely here: its pockets are 11.7 mm between two flat rails, and the cells measure 11.43 mm across, so nothing gripped them.
+Holders for button cells in the shape of a larger battery are a common idea, and there are several on MakerWorld. The one printed first here was ["LR44 / AG13 Button Cell Battery Organizer-AA Sized"](https://makerworld.com/en/models/1095005-lr44-ag13-button-cell-battery-organizer-aa-sized) by j3Dh. It held the cells loosely: its pockets are 11.7 mm between two flat rails, and the cells measure 11.43 mm across, so nothing gripped them.
 
 Two attempts to fix it kept that layout, open on both sides, and added a spring tongue under each cell. Neither held:
 
@@ -23,7 +23,7 @@ Two attempts to fix it kept that layout, open on both sides, and added a spring 
 
 A tongue that fits inside one pocket is about 5 mm long. To push with any force it bends close to the limit of the plastic, and the likely cause of the second result is that the thicker tongue bent for good the first time a cell went in. Those two versions are in the git history.
 
-This model is a different design, drawn from scratch in OpenSCAD. It shares the AA size and the idea with j3Dh's model, and none of its geometry.
+This model is a different design, drawn from scratch in OpenSCAD. It shares the AA size with j3Dh's model and none of its geometry.
 
 ## How a cell is held
 
