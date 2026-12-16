@@ -1,8 +1,8 @@
 # MakerWorld listing: LR44 AA Organizer
 
-Not published yet. When it is, add the link to the listing here and a `MakerWorld:` link to `README.md`.
+Published 2026-12-16: https://makerworld.com/en/models/3835401-lr44-ag13-button-cell-holder-aa-size-clip-in
 
-Post it as a new model, not a remix: it shares no geometry with any other model. The description names j3Dh's organizer as the one printed first, not as the source of the idea.
+Posted as a new model, not a remix: it shares no geometry with any other model. The description names j3Dh's organizer as the one printed first, not as the source of the idea.
 
 `cad/lr44_organizer.scad` is the customizer file (Parametric Model Maker) and `out/lr44-aa-organizer.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 

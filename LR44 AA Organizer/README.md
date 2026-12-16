@@ -6,7 +6,7 @@ An AA-sized holder for six LR44 / AG13 button cells that clips each cell in plac
 
 Button cells are dangerous to small children if swallowed. Keep the holder out of their reach.
 
-MakerWorld: not published yet. The listing text is in [makerworld-listing.md](makerworld-listing.md).
+MakerWorld: https://makerworld.com/en/models/3835401-lr44-ag13-button-cell-holder-aa-size-clip-in. The listing text is in [makerworld-listing.md](makerworld-listing.md).
 
 ## Status
 
