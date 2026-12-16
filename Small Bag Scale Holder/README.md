@@ -26,6 +26,7 @@ Two earlier versions were dropped before printing, and both are in the git histo
 - The bag stands on the bar across the base, between two posts, one outside the middle of each wall.
 - The strip of each wall above the zipper is laid against the top of its post, and a clip is pushed down over both. The clip is 0.2 mm narrower than the blade, so its legs spring open and pinch the wall.
 - The clip's legs are as long as the strip above the zipper, 5 mm. The zipper rib sits just under the clip, so the wall cannot be pulled down through it.
+- Each clip is tied to its blade by a strap 22 mm long, 2.5 mm wide and 0.32 mm thick, printed in one piece with both, so the clips stay with the holder.
 - The sides of the bag are free. The mouth is opened only as far as the posts are apart, so the corners are not forced.
 
 ## How it adjusts
@@ -70,14 +71,15 @@ Settings in `cad/bag_holder.scad`:
 - `click_depth`: how far the bump stands into the notches. Raise it if the blade does not stay up.
 - `socket_fit`: room around the foot of the rail in its socket. Lower it if the posts rock.
 - `lip_height`: the height of the strip of bag above the zipper. The clip's legs are this long. Measure it on the bags.
+- `strap_length`, `strap_thickness`: the strap between a clip and its blade. `spare_clips` adds loose clips to the plate.
 - `clip_grip`: how much narrower the clip is than the blade. Raise it if the bag slips, lower it if the clip is hard to push on.
 - `pan_diameter`, `pan_fit`, `skirt_depth`: the fit on the pan. The skirt must not touch the scale under the pan.
 
 ## Printing
 
-Print the parts as they lie in the `.3mf`: the base on its skirt, the two rails on their backs with the groove up, the two blades on their wide face, and three clips on their side. No supports and no brim. The floor of the base bridges across the inside of the skirt. Two clips are used; the third is a spare.
+Print the parts as they lie in the `.3mf`: the base on its skirt, the two rails on their backs with the groove up, and the two blades on their wide face, each with its clip standing beside it at the end of its strap. No supports and no brim. The floor of the base bridges across the inside of the skirt. The strap is two layers thick at 0.16 mm; PETG will take more bending than PLA before it breaks.
 
-The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. Bambu Studio 2.9.2 slices the plate at 46 minutes and 9.65 g.
+The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. Bambu Studio 2.9.2 slices the plate at 45 minutes and 9.52 g.
 
 Put a blade in each rail from the top, narrow face toward the open side of the groove and notches toward the back, and plug the rails into the base with the grooves facing each other.
 

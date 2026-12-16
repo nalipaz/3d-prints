@@ -10,13 +10,13 @@
 // Parts, laid out for printing with no supports:
 //   base    skirt on the bed, as it is used
 //   rails   two, lying on their backs with the groove up
-//   blades  two, lying on their wide face
-//   clips   lying on their side
+//   blades  two, lying on their wide face, each with its clip beside it on a thin strap
 //
 // How a bag is held: the bag stands between two posts, one outside the middle of each
 // wall. The strip of each wall above the zipper is laid against the top of its post and
 // a clip is pushed down over both. The zipper rib ends up just under the clip, so the
-// wall cannot be pulled down through it.
+// wall cannot be pulled down through it. Each clip is tied to its blade by a thin strap
+// printed flat on the bed, so it cannot be lost.
 //
 // How it adjusts: each post is a rail with a blade that slides up out of it and clicks
 // into place every few millimeters, so the top of the post can be set to the height of
@@ -58,8 +58,12 @@ click_depth = 0.45; // [0.2:0.05:0.8]
 clip_grip = 0.2; // [0:0.05:0.5]
 // Thickness of the clip's two legs (mm)
 clip_leg = 1.0; // [0.8:0.05:1.6]
-// Number of clips to print. Two are used.
-clip_count = 3; // [2:1:6]
+// Length of the strap that ties each clip to its blade (mm)
+strap_length = 22; // [12:1:40]
+// Thickness of the strap (mm). Two layers.
+strap_thickness = 0.32; // [0.2:0.02:0.6]
+// Loose spare clips to print as well
+spare_clips = 0; // [0:1:4]
 
 /* [Build] */
 // Thickness of the tube (mm)
@@ -107,6 +111,7 @@ bar_half = smallest_opening / 2 + sockets_per_side * socket_pitch + 0.3;
 clip_len = 8;
 clip_back = 1.2;
 clip_gap = blade_t - clip_grip;
+strap_w = 2.5;
 
 module base() {
     rotate_extrude() {
@@ -161,9 +166,16 @@ module rail() {
 }
 
 // Blade in the rail's frame, pushed all the way down. A dovetail strip with a row of
-// notches on its wide face.
-module blade() {
+// notches on its wide face. With tether, the clip stands beside the top of the blade, joined
+// to it by a strap that lies in the plane of the wide face, which is the bed when printed.
+module blade(tether = false) {
     y0 = rail_back + slide_fit / 2;
+    if (tether) {
+        zs = groove_start + blade_len - lip_height - 3.5;   // just under where the clip sits
+        xc = blade_w / 2 + strap_length + clip_gap / 2 + clip_leg;
+        translate([blade_w / 2 - 0.5, y0, zs]) cube([strap_length + 0.8, strap_thickness, strap_w]);
+        translate([xc, y0, zs + 5]) rotate([-90, 0, 0]) clip();
+    }
     difference() {
         translate([0, 0, groove_start]) linear_extrude(blade_len)
             polygon([[-blade_w / 2, y0], [blade_w / 2, y0],
@@ -211,11 +223,14 @@ module plate() {
     for (i = [0, 1]) {
         translate([r_out + 4 + rail_w / 2 + i * (rail_w + 4), rail_h / 2 - socket_depth / 2, 0])
             rotate([90, 0, 0]) rail();
-        translate([-r_out - 4 - blade_w / 2 - i * (blade_w + 4), blade_len / 2 + groove_start, -rail_back - slide_fit / 2])
-            rotate([90, 0, 0]) blade();
     }
-    for (i = [0 : clip_count - 1])
-        translate([(i - (clip_count - 1) / 2) * (clip_gap + 2 * clip_leg + 4), -r_out - 10, 0]) clip();
+    // blades back to back, each with its clip and strap on the outer side
+    for (m = [0, 1])
+        translate([-r_out - 12 - strap_length - blade_w - 2, blade_len / 2 + groove_start, -rail_back - slide_fit / 2])
+            mirror([m, 0, 0]) translate([blade_w / 2 + 2, 0, 0]) rotate([90, 0, 0]) blade(tether = true);
+    if (spare_clips > 0)
+        for (i = [0 : spare_clips - 1])
+            translate([(i - (spare_clips - 1) / 2) * (clip_gap + 2 * clip_leg + 4), -r_out - 10, 0]) clip();
 }
 
 if (show == "assembled") assembled();
