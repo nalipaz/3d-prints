@@ -267,10 +267,48 @@ def render(parts, path, elev, azim, title, px=1000):
     fig.savefig(path, bbox_inches="tight"); plt.close(fig)
 
 
+# ---- filament sample plate in its pocket (the plate comes from cad/filament-sample-plate.scad)
+sample_stl = Path(__file__).resolve().parent.parent / "out" / "bay" / "filament-sample-plate.stl"
+sample = None
+if sample_stl.exists():
+    from build_sample_plate import load
+    from drybay import _tf
+    yo_s = -(p.door_gap + p.door_t)
+    # the script centres the plate on the bed: undo that, then stand it in the door, lettering outward
+    flat = load(sample_stl).translate([0, p.sample_h / 2 - p.sample_t / 2, 0])
+    def seated(back=0.0, up=0.0):
+        return _tf(flat, [[1, 0, 0, 0], [0, 0, -1, yo_s + p.sample_t + back], [0, 1, 0, p.sample_z0 + up]])
+    sample = seated()
+    print("\nsample plate seated flush: overlap with the door %.4f mm3" % overlap(sample, d))
+    print("sample plate pushed to the pocket floor (%.1f mm back): overlap %.4f mm3" % (p.sample_sag, overlap(seated(p.sample_sag), d)))
+    for pull in (0.1, 0.2, 0.3, 0.5):
+        print("  pulled straight out %.1f mm: overlap %.3f mm3 (above 0 = the catches and toe are holding)" % (pull, overlap(seated(-pull), d)))
+    bb = sample.bounding_box()
+    print("sample plate spans Z %.2f to %.2f in a pocket %.2f to %.2f; ramp behind it is %.1f mm thick at the top"
+          % (bb[2], bb[5], p.sample_z0, p.sample_z0 + p.sample_h,
+             (open_surface_drop(p) + p.panel_drop) * (p.ramp_len - p.sample_z0 - p.sample_h) / (p.ramp_len - 0.6)))
+else:
+    print("\nno out/bay/filament-sample-plate.stl: run cad/build_sample_plate.py to check the sample plate")
+
 out = Path(__file__).resolve().parent.parent / "out" / "previews"
 grey, teal, coral, amber, violet = (0.62, 0.64, 0.66), (0.25, 0.65, 0.55), (0.85, 0.42, 0.25), (0.9, 0.68, 0.2), (0.6, 0.55, 0.85)
 render([(ring, grey), (d, teal)], out / "closed-front.png", 18, -60, "Closed, from the front")
 render([(ring, grey), (swing(d, p, end), teal)], out / "open.png", 25, -55, "Open against the stop")
+if sample is not None:
+    low = box(-200, 200, -50, 50, -20, 62)
+    render([(d ^ low, teal), (sample, amber)], out / "sample-plate.png", 12, -70, "Filament sample plate in the door, above the hinge")
+    # true cross-sections, drawn flat: through the fingernail scoop, and through one catch
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(9, 8), dpi=110)
+    for ax, x_cut, name in ((axes[0], 0.0, "through the fingernail scoop"), (axes[1], 17.0, "through a catch")):
+        for part, colour in ((d, teal), (sample, amber)):
+            turned = _tf(part, [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -x_cut]])     # X becomes the slicing axis
+            for poly in turned.slice(0.0).to_polygons():
+                ax.fill(poly[:, 0], poly[:, 1], color=colour, lw=0)
+        ax.set_xlim(-5.6, 1.0); ax.set_ylim(3.0, 44.0); ax.set_aspect("equal"); ax.axis("off")
+        ax.set_title(name, fontsize=10)
+    fig.suptitle("Sample plate in its pocket, cut front to back (door's outer face on the left)")
+    fig.savefig(out / "sample-section.png", bbox_inches="tight"); plt.close(fig)
 render([(d, teal), (g, coral)], out / "door-inside.png", 25, 50, "Door from the inside, gasket fitted")
 render([(d ^ box(-200, 200, -50, 50, -50, 95), teal)], out / "door-section.png", 35, 60,
        "Door cut across the middle: thin panel, edge band, ribs and rails")

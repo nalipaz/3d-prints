@@ -13,6 +13,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Kirkland Wrap Roll Holder](Kirkland%20Wrap%20Roll%20Holder/) | Parametric spring-arm end holders that mount a roll of wrap on a dispenser rod; the default fits a Kirkland cling wrap roll (35.28 mm core) on a 10 mm rod |
 | [VOILEIPAGI Clock Battery Cover](VOILEIPAGI%20Clock%20Battery%20Cover/) | Replacement battery cover for the VOILEIPAGI 363 digital alarm clock (3 AAA) |
 | [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
+| [LR44 AA Organizer](LR44%20AA%20Organizer/) | AA-sized holder for six LR44 / AG13 button cells that clips each cell in place |
 | [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
 | [Sentinel Action Figure](Sentinel%20Action%20Figure/) | Build script that eases the elbow sleeves on ELANTRA's Sentinel figure from MakerWorld (model files not included) |

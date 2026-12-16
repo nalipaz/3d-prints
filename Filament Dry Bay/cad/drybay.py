@@ -97,6 +97,21 @@ class P:
     hygro_body: float = 12.0     # how deep the hygrometer reaches behind its bezel
     hygro_collar: float = 6.0    # collar round the bore on the inside, for a longer push fit
     hygro_collar_t: float = 2.0
+    hygro_body_d: float = 41.35  # measured body of the round hygrometer; the bore leaves 0.5 mm of air all round it
+    hygro_bezel_d: float = 45.35 # measured front bezel
+    hseal_flange_t: float = 0.6  # TPU seal ring: flat flange squeezed between the bezel and the door's face
+    hseal_wall: float = 0.5      # ... and a one-line sleeve that fills the air gap round the body
+    hseal_h: float = 2.5         # how far that sleeve reaches into the bore
+    hseal_grip: float = 0.2      # the ring's hole is this much smaller than the body, so it stretches on
+    # filament sample plate: snaps into a pocket in the door's outer face, in front of the ramp where
+    # the door is thickest. The plate itself is cad/filament-sample-plate.scad; these numbers match it.
+    sample_w: float = 60.0       # pocket width
+    sample_h: float = 28.0       # pocket height
+    sample_z0: float = 8.0       # pocket's lower edge above the bay floor
+    sample_t: float = 1.6        # plate thickness
+    sample_sag: float = 0.2      # the pocket is this much deeper than the plate: its floor prints as a bridge and sags
+    sample_lip: float = 0.45     # lip along the pocket's upper edge that the plate's two spring fingers click behind
+    sample_nail: float = 12.0    # width of the fingernail scoop above the pocket
     spool_recess: float = 12.0   # a full spool's filament sits at least this far below the flange rims
     spool_flange_t: float = 3.5
 
@@ -618,6 +633,16 @@ def door(p: P):
     # hygrometer: pushed in from the front, sensing the bay through the open back of the bore
     d += cyl_y(p.hygro_bore + 2 * p.hygro_collar_t, yp - 0.01, yi + p.hygro_collar, 0, p.hygro_z)
     d -= cyl_y(p.hygro_bore, yo - 1, yi + 30, 0, p.hygro_z)
+    # Sample plate pocket. The lower edge is undercut at 45 degrees and takes the plate's bevelled toe;
+    # the upper edge has a small lip at the face that the plate's spring fingers click behind. With the
+    # door printed face down both are shapes that only step back as they rise, so neither needs support.
+    D = p.sample_t + p.sample_sag
+    zb, zt, lp = p.sample_z0, p.sample_z0 + p.sample_h, p.sample_lip
+    d -= prism_yz([(yo - 1, zb), (yo, zb), (yo + D, zb - D), (yo + D, zt), (yo + 0.4 + lp, zt),
+                   (yo + 0.4, zt - lp), (yo - 1, zt - lp)], -p.sample_w / 2, p.sample_w / 2)
+    # fingernail scoop above the middle of the pocket: as deep as the pocket, sloping out to the face
+    d -= prism_yz([(yo - 1, zt - lp - 0.01), (yo + D, zt - lp - 0.01), (yo + D, zt + 3.0), (yo, zt + 3.0 + D),
+                   (yo - 1, zt + 3.0 + D)], -p.sample_nail / 2, p.sample_nail / 2)
     # gasket groove
     d -= prism_xz(gasket_path(p, p.groove_w / 2), yi - p.groove_depth, yi + 1)
     # yoke arm pivots: a filament pin goes in through the rib, through the arm, into the pull box
@@ -665,6 +690,15 @@ def gasket(p: P):
     lip = [prism_xz(gasket_path(p, half, p.lip_root + (i + 0.5) * dy), y0 + i * dy - 0.01, y0 + (i + 1) * dy)
            for i in range(n)]
     return base + union(lip)
+
+
+def hygro_seal(p: P):
+    """TPU ring for the hygrometer, in print position: flange on the bed, sleeve standing up.
+    Stretch it over the body up to the bezel, then push the hygrometer into the door."""
+    ri = (p.hygro_body_d - p.hseal_grip) / 2
+    flange = Manifold.cylinder(p.hseal_flange_t, p.hygro_bezel_d / 2, circular_segments=180)
+    sleeve_ = Manifold.cylinder(p.hseal_flange_t + p.hseal_h, ri + p.hseal_wall, circular_segments=180)
+    return flange + sleeve_ - Manifold.cylinder(20, ri, circular_segments=180).translate([0, 0, -1])
 
 
 # ------------------------------------------------------------------ yoke
@@ -927,8 +961,19 @@ if __name__ == "__main__":
     # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
     cut = p.wedge_h - 7.0
     test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
+    test["hygrometer-seal-tpu"] = hygro_seal(p)
+    # sample pocket test: the patch of door round the pocket, 3 mm thick, to try a sample plate's fit
+    # and click without printing a door
+    yo = -(p.door_gap + p.door_t)
+    patch = door(p) ^ box(-p.sample_w / 2 - 5, p.sample_w / 2 + 5, yo, yo + 3.0, p.sample_z0 - 4.5, p.sample_z0 + p.sample_h + 9)
+    test["test-sample-pocket"] = to_print_flat(patch, yo)
     for name, mf in test.items():
         save_stl(mf, root / "test-fit" / f"{name}.stl")
+    plate([[("test-sample-pocket", test["test-sample-pocket"])]], root / "test-fit" / "test-sample-pocket-plate.3mf")
+    print("sample pocket test piece:", size(test["test-sample-pocket"]), "mm")
+    plate([[("hygrometer-seal-tpu", test["hygrometer-seal-tpu"])]], root / "test-fit" / "test-hygrometer-seal-tpu-plate.3mf")
+    print("hygrometer seal:", size(test["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
+          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
     plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)

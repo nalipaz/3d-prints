@@ -2,7 +2,11 @@
 
 Draft, not published. Written 2026-12-14 while the first full sleeve was printing. Items marked TO FILL IN wait on the finished bay: the humidity result, the photos, whether the stacking parts have been tried, and the category.
 
+TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps.
+
 TO FILL IN: the sleeve gained outside ribs on its side walls after the first full print bowed inward (about 20 cm3 more plastic, roughly 25 g). Every sleeve weight, time and total below is from the slice before the ribs and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
+
+TO FILL IN: the door gained a pocket for a snap-in filament sample plate on 2026-12-16 (about 3 cm3 less plastic). Neither the pocket nor the plate has been printed. `out/test-fit/test-sample-pocket-plate.3mf` is a 70 x 41.5 x 3 mm patch of the door to try the plate's fit and click on. `plate-2-door.3mf` is bare geometry again and needs its settings applied and a save from Bambu Studio, and so does the new `plate-6-filament-sample-plate.3mf`, which also needs slicing once to check it. The description below already describes the plate; take that out if it does not work.
 
 ## Title (44 characters, limit is 50)
 
@@ -23,6 +27,8 @@ The door is hinged along the bottom and folds down flat in front of the bay. Two
 The wedge is also the desiccant container. It holds about 110 cm³, which is about 75 g of silica gel, behind vent slots that face the spool. Its lid clicks on, and the arms lift off its pins, so the wedge comes out for a refill without tools.
 
 A round 42 mm hygrometer presses into the door, so the humidity reads from outside.
+
+A small plate printed in the filament that is in the bay clicks into a pocket low on the door, with the material, brand and temperatures engraved on it. It shows what is inside without opening the door. A fingernail in the notch above it pops it out when the spool changes.
 
 **The seal**
 
@@ -56,6 +62,7 @@ Everything prints without supports on a 256 mm bed.
 - The sleeve prints standing on its back wall with the mouth up. It is 216 mm tall and takes about 10 hours.
 - The door prints flat with its outer face on the plate.
 - The two arms are mirror images, marked left and right.
+- The sample plate prints flat with its lettering up, in whatever filament the bay holds. It is 1.6 mm thick and takes a few minutes.
 - The gasket prints flat in TPU. On the A1 that means feeding from the external spool, because the AMS lite does not take TPU.
 
 Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle. The grid of ribs on the outside of the side walls keeps those walls from pulling inward as the print cools.
@@ -70,6 +77,11 @@ Check that the slicer shows the thin walls of the sleeve as solid lines with no 
 6. Push a pin through each keeper wall on the wedge into the wedge body.
 7. Clip the arms onto the door pins and the wedge pins. The thinned end of each arm goes at the door, step facing the spool.
 8. Fill the wedge, click the lid on, and set it at the back of the bay.
+9. Tuck the lower edge of the sample plate into the bottom of the pocket on the door and press the top edge until it clicks. To take it out, hook a fingernail under its top edge at the notch.
+
+**Customizing the sample plate**
+
+Open the model in the customizer and pick `Filament Sample Plate.scad`. Type up to three lines, such as the material, the brand and color, and the temperatures. Letters can be engraved, raised or left off. If the plate is too tight or too loose in the door on your printer, the Fit settings change its size and how hard it catches.
 
 **Limits**
 
@@ -89,7 +101,7 @@ The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tr
 
 **Profile description**
 
-Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 50 min. A whole bay with the free-standing base is about 416 g and 16 h 40 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed.
+Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 50 min. A whole bay with the free-standing base is about 416 g and 16 h 40 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold.
 
 ## Print settings
 
@@ -135,6 +147,8 @@ All in `out/bay/`, one material per plate:
 - `plate-3-base-freestanding.3mf` and `plate-3-base-fixed.3mf` PETG. Print one or the other.
 - `plate-4-yoke-and-wedge.3mf` PLA: both arms, the wedge and its lid. I printed the arms in green and the wedge and lid in clear, which is two filaments on one plate; one color works as well.
 - `plate-5-gasket-tpu.3mf` TPU 95A
+- `plate-6-filament-sample-plate.3mf` any filament. The customizer script at its default settings (PETG, SUNLU Gray, 240 / 70).
+- `cad/filament-sample-plate.scad`, uploaded as `Filament Sample Plate.scad`: the customizer for the sample plate. `cad/build_sample_plate.py` builds plate 6 and `filament-sample-plate.stl` from it.
 - `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`
 
 The plate files carry geometry only, no printer or filament settings. Each needs its settings applied in Bambu Studio and saved before upload.
@@ -151,6 +165,7 @@ None yet; `pictures/` does not exist. Shots worth taking once the bay is assembl
 6. Close-up of an arm clipped onto its pin.
 7. The sleeve on the print bed, mouth up.
 8. Two bays stacked, if a second one is printed.
+9. Close-up of the sample plate in the door, and one of it half out with a fingernail in the notch.
 
 Remove GPS data before committing them: `python3 tools/strip_gps.py <photos>`.
 
