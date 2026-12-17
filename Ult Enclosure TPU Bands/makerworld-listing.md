@@ -1,29 +1,62 @@
-# MakerWorld text: Ult Enclosure TPU Bands
+# MakerWorld listing: Ult Enclosure TPU Bands
 
-This is not a listing of our own. It is a print profile uploaded under MattT's model,
-["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips),
-and a comment on that page. Status: drafted, not yet uploaded.
+Not yet published. Drafted 2026-12-17.
+
+This listing is a print profile uploaded under someone else's model, ["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips) by MattT. It is not a new model or a remix: the bands are his, with 0.7 mm trimmed off the bottom so they print flat on the plate. The title, summary, description, tags and category are the ones on his page and are not ours to set. What we write is the print profile and a comment on the model page.
+
+`out/lid-strap-flat.3mf` is the print profile, built by `cad/trim_flat.py`.
 
 ## Print profile
 
-File: `out/lid-strap-flat.3mf`, sliced and saved from Bambu Studio before upload.
+**Profile name**
 
-Name:
+Flat bottom, sticks to the plate - 0.2mm TPU 95A
 
-    Flat bottom, sticks to the plate - 0.2mm TPU 95A
+**Profile description**
 
-Description:
+Same bands, trimmed so they sit flat on the build plate.
 
-    Same bands, trimmed so they sit flat on the build plate.
+In the original profile the 2 mm cords start 0.5 mm above the plate and only a small strip under the thick end touches it. The cords begin printing in the air on layer 3 and drop onto the plate, so they don't stick well. Here 0.7 mm is cut off the bottom of each band. The cords now print from the first layer with a 1.2 mm wide flat underneath, and each band has about 417 mm² on the plate.
 
-    In the original profile the 2 mm cords start 0.5 mm above the plate and only a small strip under the thick end touches it. The cords begin printing in the air on layer 3 and drop onto the plate, so they don't stick well. Here 0.7 mm is cut off the bottom of each band. The cords now print from the first layer with a 1.2 mm wide flat underneath, and each band has about 417 mm² on the plate.
+What changed in size: the cords are 1.8 mm tall instead of 2.0 mm, and the thick end is 2.3 mm instead of 3.0 mm. Length and width are the same, and the bands fit the clips the same way.
 
-    What changed in size: the cords are 1.8 mm tall instead of 2.0 mm, and the thick end is 2.3 mm instead of 3.0 mm. Length and width are the same, and the bands fit the clips the same way.
+Settings: 0.2 mm layers, 2 walls, 15% infill, no supports, no brim. Four bands on the plate, 11 layers, about 5 g and 30 minutes.
 
-    Settings: 0.2 mm layers, 2 walls, 15% infill, no supports, no brim. Four bands on the plate, 11 layers, about 5 g and 30 minutes.
+Printed on an A1 with the textured PEI plate in Sunlu TPU 95A at 220 °C nozzle and 50 °C bed, fed from the external spool holder. If you use another TPU, switch to your own filament preset and keep the speed limit low (this one is 3.2 mm³/s).
 
-    Printed on an A1 with the textured PEI plate in Sunlu TPU 95A at 220 °C nozzle and 50 °C bed, fed from the external spool holder. If you use another TPU, switch to your own filament preset and keep the speed limit low (this one is 3.2 mm³/s).
+## Print settings
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Plate: Textured PEI, 50 °C
+- Filament: Sunlu TPU 95A, 5.22 g. The preset is the Generic TPU one for the A1 with the temperatures from the spool's packaging: 220 °C nozzle, 50 °C bed. Flow limit 3.2 mm³/s.
+- Print time: 30 min 22 s for four bands
+- Layer height: 0.20 mm, 11 layers
+- Walls: 2
+- Infill: 15% grid
+- Brim: none (set to auto, which adds none)
+- Supports: none
+- Orientation: lying flat, as in the original profile
+
+These are the settings of the designer's profile, the A1's 0.20 mm Standard, with the filament preset swapped. Time and weight are from slicing `out/lid-strap-flat.3mf` with Bambu Studio 2.9.2.
+
+On upload MakerWorld warns that the machine G-code was changed and that it will strip the change. That is expected. The project's start G-code has the vibration check at the start of the print commented out and is otherwise the stock A1 one, so the uploaded profile runs the stock start sequence.
 
 ## Comment on the model page
 
-    Thanks for these, they work well on my enclosure. On my first try they didn't stick to the plate, and it turned out the cords sit about 0.5 mm above the bed in the profile, so only the thick end touches. I uploaded a print profile with 0.7 mm trimmed off the bottom so the bands print flat from the first layer. It printed cleanly for me in TPU 95A on an A1, no supports or brim.
+Thanks for these, they work well on my enclosure. On my first try they didn't stick to the plate, and it turned out the cords sit about 0.5 mm above the bed in the profile, so only the thick end touches. I uploaded a print profile with 0.7 mm trimmed off the bottom so the bands print flat from the first layer. It printed cleanly for me in TPU 95A on an A1, no supports or brim.
+
+## Tags and category
+
+None of our own. A print profile uses the model's.
+
+## License
+
+Standard Digital File License – Community Use (SDFL-C), the model's license. It allows derivatives to be published only on MakerWorld and only under the same license.
+
+## Model files
+
+- `out/lid-strap-flat.3mf` the print profile. It is git-ignored and stays on the local disk, like the original in `cad/Lid_strap_1.3mf`.
+
+## Covers and pictures
+
+None yet. `pictures/` does not exist. When the printed bands are photographed, strip the GPS data, put the photos in `pictures/` and list here the ones uploaded with the profile, along with the 4:3 and 3:4 covers if the profile is given its own.
