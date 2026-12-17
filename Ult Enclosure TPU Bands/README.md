@@ -6,7 +6,9 @@ TPU bands that hold down the lid clips on a filament spool enclosure, in place o
 
 The model files are not in this repository. The original is under MakerWorld's Standard Digital File License – Community Use (SDFL-C), which allows derivatives to be published only on MakerWorld, so `cad/*.3mf` and everything in `out/` are git-ignored and stay on the local disk. Only this README and the build script are tracked.
 
-MakerWorld remix page: none. This has not been shared as a remix.
+MakerWorld: https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips#profileId-4442269
+
+The flat version is shared as a print profile under the original model, "Flat bottom, sticks to the plate - 0.2mm TPU 95A". It is not a remix and has no page of its own.
 
 ## What the script changes
 

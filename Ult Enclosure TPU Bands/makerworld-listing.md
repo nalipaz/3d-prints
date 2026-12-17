@@ -1,6 +1,6 @@
 # MakerWorld listing: Ult Enclosure TPU Bands
 
-Not yet published. Drafted 2026-12-17.
+Published 2026-12-17: https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips#profileId-4442269
 
 This listing is a print profile uploaded under someone else's model, ["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips) by MattT. It is not a new model or a remix: the bands are his, with 0.7 mm trimmed off the bottom so they print flat on the plate. The title, summary, description, tags and category are the ones on his page and are not ours to set. What we write is the print profile and a comment on the model page.
 
@@ -42,6 +42,8 @@ These are the settings of the designer's profile, the A1's 0.20 mm Standard, wit
 On upload MakerWorld warns that the machine G-code was changed and that it will strip the change. That is expected. The project's start G-code has the vibration check at the start of the print commented out and is otherwise the stock A1 one, so the uploaded profile runs the stock start sequence.
 
 ## Comment on the model page
+
+Not posted as of 2026-12-17; the model page shows no reviews or comments yet.
 
 Thanks for these, they work well on my enclosure. On my first try they didn't stick to the plate, and it turned out the cords sit about 0.5 mm above the bed in the profile, so only the thick end touches. I uploaded a print profile with 0.7 mm trimmed off the bottom so the bands print flat from the first layer. It printed cleanly for me in TPU 95A on an A1, no supports or brim.
 
