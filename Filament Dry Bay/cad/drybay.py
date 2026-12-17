@@ -100,9 +100,10 @@ class P:
     hygro_body_d: float = 41.35  # measured body of the round hygrometer; the bore leaves 0.5 mm of air all round it
     hygro_bezel_d: float = 45.35 # measured front bezel
     hseal_flange_t: float = 0.6  # TPU seal ring: flat flange squeezed between the bezel and the door's face
-    hseal_wall: float = 0.5      # ... and a one-line sleeve that fills the air gap round the body
-    hseal_h: float = 2.5         # how far that sleeve reaches into the bore
-    hseal_grip: float = 0.2      # the ring's hole is this much smaller than the body, so it stretches on
+    hseal_wall: float = 0.45     # ... and a one-line sleeve that fills the air gap round the body
+    hseal_h: float = 1.2         # how far that sleeve reaches into the bore. At 2.5 mm with a 0.5 wall it jammed and sat crooked
+    hseal_grip: float = 0.1      # the ring's hole is this much smaller than the body, so it stretches on
+    hygro_lead: float = 0.6      # 45 degree lead-in round the mouth of the bore, for the seal's sleeve to wedge into
     # filament sample plate: snaps into a pocket in the door's outer face, in front of the ramp where
     # the door is thickest. The plate itself is cad/filament-sample-plate.scad; these numbers match it.
     sample_w: float = 60.0       # pocket width
@@ -650,6 +651,8 @@ def door(p: P):
     # hygrometer: pushed in from the front, sensing the bay through the open back of the bore
     d += cyl_y(p.hygro_bore + 2 * p.hygro_collar_t, yp - 0.01, yi + p.hygro_collar, 0, p.hygro_z)
     d -= cyl_y(p.hygro_bore, yo - 1, yi + 30, 0, p.hygro_z)
+    d -= _tf(Manifold.cylinder(p.hygro_lead + 0.01, p.hygro_bore / 2 + p.hygro_lead + 0.01, p.hygro_bore / 2, circular_segments=180),
+             [[1, 0, 0, 0], [0, 0, 1, yo - 0.01], [0, -1, 0, p.hygro_z]])
     # Sample plate pocket. The lower edge is undercut at 45 degrees and takes the plate's bevelled toe;
     # the upper edge has a small lip at the face that the plate's spring fingers click behind. With the
     # door printed face down both are shapes that only step back as they rise, so neither needs support.

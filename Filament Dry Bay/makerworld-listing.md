@@ -2,7 +2,7 @@
 
 Draft, not published. Written 2026-12-14 while the first full sleeve was printing. Items marked TO FILL IN wait on the finished bay: the humidity result, the photos, whether the stacking parts have been tried, and the category.
 
-TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps.
+TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps. The first ring (2.5 mm sleeve, 0.5 mm wall) was tried on 2026-12-17: it jammed in the bore, sat crooked, and had a seam knob on one side. The second has a 1.2 mm sleeve and a 0.45 mm wall, and the door's bore gained a 0.6 mm lead-in for the next door print. Slice the ring with the seam set to Random.
 
 TO FILL IN: the sleeve gained outside ribs on its side walls after the first full print bowed inward (about 20 cm3 more plastic, roughly 25 g). Every sleeve weight, time and total below is from the slice before the ribs and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
 
