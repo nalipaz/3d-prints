@@ -157,7 +157,8 @@ class P:
     # It is open at the top and slides along two ledges in the sleeve's roof corners.
     bin_spool_clear: float = 3.0  # its sloped face stands this far off the largest spool resting on the door (1.5 off one against the wedge)
     bin_back_clear: float = 1.0
-    bin_rim_gap: float = 0.7      # rim to roof: lets the bin lift over the detent, too narrow for a bead
+    bin_rim_gap: float = 0.7      # lid to roof: lets the bin lift over the detent
+    bin_lid_t: float = 1.2        # its lid is a flat plate this thick on top of the rim
     bin_flange_t: float = 2.0     # the flanges along its top edges that ride on the ledges
     bin_side_clear: float = 0.4
     bin_ledge_w: float = 2.6      # ledges in the roof corners, where the roof holds the side walls straight
@@ -855,7 +856,7 @@ def bin_profile(p: P):
     R = p.spool_d_max / 2
     yc, zc = -p.door_gap + R, R
     k = yc + zc + math.sqrt(2) * (R + p.bin_spool_clear)
-    top, back = p.inner_h - p.bin_rim_gap, p.inner_d - p.bin_back_clear
+    top, back = p.inner_h - p.bin_rim_gap - p.bin_lid_t, p.inner_d - p.bin_back_clear
     yf = k - top + p.bin_front             # upright front wall
     zb = k - back + p.bin_bottom           # flat bottom
     return [(yf, top), (back, top), (back, zb), (k - zb, zb), (yf, k - yf)], k
@@ -871,7 +872,7 @@ def bin_ledges(p: P, y_end):
     mouth up they are plain upright strips on the side walls."""
     prof, k = bin_profile(p)
     W, lt = p.inner_w, p.bin_ledge_t
-    z1 = p.inner_h - p.bin_rim_gap - p.bin_flange_t
+    z1 = prof[0][1] - p.bin_flange_t
     y0 = prof[0][0] - 3.0
     yr = prof[0][0] + 6.0                  # detent ridge, ramped both ways
     d = p.bin_detent
@@ -884,9 +885,9 @@ def bin_ledges(p: P, y_end):
 
 
 def roof_bin(p: P):
-    """Second desiccant container, for the back corner under the roof. Open at the top, where the
-    roof closes it to within 0.7 mm. Fill it, then slide it back along the ledges until it drops
-    over the detents; hook a finger behind the tab under its front edge to pull it out."""
+    """Second desiccant container, for the back corner under the roof. Fill it, click its lid on,
+    then slide it back along the ledges until it drops over the detents; hook a finger behind the
+    tab under its front edge to pull it out."""
     prof, k = bin_profile(p)
     hx, w = bin_half(p), p.wedge_wall
     top, back = prof[0][1], prof[1][0]
@@ -927,12 +928,45 @@ def roof_bin(p: P):
         z1 = z0 + seg
         slab = [(k - z0 - 0.3, z0), (kin - z0 + 0.3, z0), (kin - z1 + 0.3, z1), (k - z1 - 0.3, z1)]
         cuts += [prism_yz(slab, x0 + i * pitch, x0 + i * pitch + s_) for i in range(n)]
-    return m - union(cuts)
+    m = m - union(cuts)
+    # lid catches: a ridge inside the front wall and one inside the back wall, 45 degrees on both
+    # faces so they print either way up, and a notch in the back wall to get a fingernail under the lid
+    sn, hw = p.lid_snap, p.lid_snap_w / 2
+    for yw, sg in ((yf + w, 1), (back - w, -1)):
+        m += prism_yz([(yw - sg * 0.01, top - 0.2), (yw + sg * sn, top - 0.2 - sn), (yw + sg * sn, top - 0.4 - sn),
+                       (yw - sg * 0.01, top - 0.4 - 2 * sn)], -hw, hw)
+    m -= box(hw + 5.0, hw + 17.0, back - w - 0.01, back + 0.01, top - 1.6, top + 1)
+    return m
+
+
+def bin_lid(p: P):
+    """Lid for the roof bin: a solid plate on the rim with a skirt inside it. A bump on the front of
+    the skirt hooks under the front ridge; one on the back clicks under the back ridge."""
+    prof, k = bin_profile(p)
+    hx, w = bin_half(p), p.wedge_wall
+    top, back, yf = prof[0][1], prof[1][0], prof[0][0]
+    c, g, b = 0.25, p.lid_snap_gap, p.lid_bump
+    sy0, sy1 = yf + w + g, back - w - g
+    m = box(-hx, hx, yf, back, top, top + p.bin_lid_t)
+    m += box(-hx + w + c, hx - w - c, sy0, sy1, top - 3.0, top + 0.01) \
+        - box(-hx + w + c + 1.2, hx - w - c - 1.2, sy0 + 1.2, sy1 - 1.2, top - 4.0, top + 0.02)
+    zb = top + g - 0.4 - 2 * p.lid_snap - 0.15     # 0.15 mm under the ridge's sloped underside when seated
+    hw = p.lid_snap_w / 2 - 2.0
+    for ys, sg in ((sy0, -1), (sy1, 1)):
+        m += prism_yz([(ys - sg * 0.01, zb), (ys + sg * b, zb - b), (ys + sg * b, zb - b - 0.25),
+                       (ys - sg * 0.01, zb - 2 * b - 0.25)], -hw, hw)
+    return m
+
+
+def to_print_bin_lid(p: P, m):
+    """Plate down, skirt up."""
+    top = bin_profile(p)[0][0][1] + p.bin_lid_t
+    return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, top]])
 
 
 def to_print_bin(p: P, m):
     """Upside down: the open rim and its flanges on the bed, the sloped face leaning inward."""
-    top = p.inner_h - p.bin_rim_gap
+    top = bin_profile(p)[0][0][1]
     return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, top]])
 
 
@@ -1092,6 +1126,7 @@ if __name__ == "__main__":
         "gasket-tpu": test["test-gasket-tpu"],
     }
     bay["roof-bin"] = to_print_bin(p, roof_bin(p))
+    bay["roof-bin-lid"] = to_print_bin_lid(p, bin_lid(p))
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
     for name, mf in bay.items():
@@ -1105,7 +1140,7 @@ if __name__ == "__main__":
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
         root / "bay" / "plate-4-yoke-and-wedge.3mf"))
     print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
-    print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"])]], root / "bay" / "plate-7-roof-bin.3mf"))
+    print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])]], root / "bay" / "plate-7-roof-bin.3mf"))
     prof, k = bin_profile(p)
     w = p.wedge_wall
     inner = prism_yz([(prof[0][0] + w, prof[0][1]), (prof[1][0] - w, prof[1][1]), (prof[2][0] - w, prof[2][1] + w),

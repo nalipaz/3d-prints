@@ -112,8 +112,11 @@ print("closed: 203 mm spool vs wedge %.3f, vs door %.3f" % (overlap(spool, wd + 
 
 
 # ---- roof bin: the second desiccant container on its ledges under the roof
-from drybay import roof_bin, bin_profile, _tf
-rbin = roof_bin(p)
+from drybay import roof_bin, bin_profile, bin_lid, _tf
+rbody, rlid = roof_bin(p), bin_lid(p)
+print("roof bin lid seated: overlap with the bin %.4f mm3; lifted straight up 0.4 mm it collides %.2f mm3 (> 0 means the catches hold)"
+      % (overlap(rbody, rlid), overlap(rbody, rlid.translate([0, 0, 0.4]))))
+rbin = rbody + rlid
 print("roof bin seated: overlap with the sleeve %.4f mm3, with the wedge and lid %.4f" % (overlap(rbin, full), overlap(rbin, wd + lid)))
 # spools of every size, as far back as the wedge lets them go, and the largest against the door
 worst_b, gap_min = 0.0, 1e9
@@ -134,7 +137,7 @@ print("roof bin sliding in from 80 mm out, lifted over the detents: worst overla
 print("roof bin pulled 1 mm forward without lifting: collides %.2f mm3 (> 0 means the detents hold it)"
       % overlap(rbin.translate([0, -1.0, 0]), full))
 bb_ = rbin.bounding_box()
-print("roof bin spans Y %.1f to %.1f, Z %.1f to %.1f; its rim is %.1f mm under the roof"
+print("roof bin with its lid spans Y %.1f to %.1f, Z %.1f to %.1f; the lid is %.1f mm under the roof"
       % (bb_[1], bb_[4], bb_[2], bb_[5], p.inner_h - bb_[5]))
 
 
@@ -356,7 +359,7 @@ for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed
     if sy > 5:
         scene.append((spool_now, violet))
     render(scene, out / f"{name}.png", 8, 20, title)
-render([(rbin, amber)], out / "roof-bin.png", 20, -60, "Roof bin: open top, flanges for the ledges, finger tab, vents facing the spool")
+render([(rbody, amber), (rlid.translate([0, 0, 25]), coral)], out / "roof-bin.png", 25, -60, "Roof bin and its lid: flanges for the ledges, finger tab, lid catches front and back")
 render([(rbin, amber)], out / "roof-bin-below.png", -30, -120, "Roof bin from below and behind the spool side")
 import matplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(10, 4.2), dpi=110)

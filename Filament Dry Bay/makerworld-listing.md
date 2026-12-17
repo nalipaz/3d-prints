@@ -28,7 +28,7 @@ The door is hinged along the bottom and folds down flat in front of the bay. Two
 
 The wedge is also the desiccant container. It holds about 110 cm³, which is about 75 g of silica gel, behind vent slots that face the spool. Its lid clicks on, and the arms lift off its pins, so the wedge comes out for a refill without tools.
 
-A second container hangs under the roof at the back, in the corner above the spool. It is an open-topped bin of about 145 cm³, roughly 100 g of silica gel, with vent slots facing the spool. It slides along two ledges in the roof corners and drops over a small ridge when it is home. A finger behind the tab under its front edge lifts it over the ridge and pulls it out. It is optional: the bay works with the wedge alone.
+A second container hangs under the roof at the back, in the corner above the spool. It is a bin of about 140 cm³, roughly 95 g of silica gel, with vent slots facing the spool and a solid lid that clicks on, so nothing spills if it is dropped. It slides along two ledges in the roof corners and drops over a small ridge when it is home. A finger behind the tab under its front edge lifts it over the ridge and pulls it out. It is optional: the bay works with the wedge alone.
 
 A round 42 mm hygrometer presses into the door, so the humidity reads from outside.
 
@@ -67,7 +67,7 @@ Everything prints without supports on a 256 mm bed.
 - The door prints flat with its outer face on the plate.
 - The two arms are mirror images, marked left and right.
 - The sample plate prints flat with its lettering up, in whatever filament the bay holds. It is 1.6 mm thick and takes a few minutes.
-- The roof bin prints upside down, open rim on the plate.
+- The roof bin prints upside down, open rim on the plate, and its lid prints flat beside it.
 - The gasket prints flat in TPU. On the A1 that means feeding from the external spool, because the AMS lite does not take TPU.
 
 Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle. The grid of ribs on the outside of the side walls keeps those walls from pulling inward as the print cools.
@@ -82,7 +82,7 @@ Check that the slicer shows the thin walls of the sleeve as solid lines with no 
 6. Push a pin through each keeper wall on the wedge into the wedge body.
 7. Clip the arms onto the door pins and the wedge pins. The thinned end of each arm goes at the door, step facing the spool.
 8. Fill the wedge, click the lid on, and set it at the back of the bay.
-9. Fill the roof bin and slide it back along the ledges under the roof until it drops into place. Do this with the spool out.
+9. Fill the roof bin and click its lid on, front edge first. Slide it back along the ledges under the roof until it drops into place. Do this with the spool out.
 10. Tuck the lower edge of the sample plate into the bottom of the pocket on the door and press the top edge until it clicks. To take it out, hook a fingernail under its top edge at the notch.
 
 **Customizing the sample plate**
@@ -155,8 +155,8 @@ All in `out/bay/`, one material per plate:
 - `plate-5-gasket-tpu.3mf` TPU 95A
 - `plate-6-filament-sample-plate.3mf` any filament. The customizer script at its default settings (PETG, SUNLU Gray, 240 / 70).
 - `cad/filament-sample-plate.scad`, uploaded as `Filament Sample Plate.scad`: the customizer for the sample plate. `cad/build_sample_plate.py` builds plate 6 and `filament-sample-plate.stl` from it.
-- `plate-7-roof-bin.3mf` PLA or PETG: the optional second desiccant container
-- `roof-bin.stl`
+- `plate-7-roof-bin.3mf` PLA or PETG: the optional second desiccant container and its lid
+- `roof-bin.stl`, `roof-bin-lid.stl`
 - `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`
 
 The plate files carry geometry only, no printer or filament settings. Each needs its settings applied in Bambu Studio and saved before upload.
