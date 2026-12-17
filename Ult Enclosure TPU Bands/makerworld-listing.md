@@ -57,15 +57,12 @@ Standard Digital File License – Community Use (SDFL-C), the model's license. I
 
 - `out/lid-strap-flat.3mf` the print profile. It is git-ignored and stays on the local disk, like the original in `cad/Lid_strap_1.3mf`.
 
-## Covers and pictures
+## Pictures
 
-Both covers are cut from `pictures/IMG_2411.jpeg` and are in `pictures/`:
-
-- `cover-4x3.jpeg` the 4:3 cover, 2000 x 1500, cropped to the bands
-- `cover-3x4.jpeg` the 3:4 cover, 1500 x 2000, the whole photo
+No covers. A print profile under someone else's model does not take its own.
 
 Photos in `pictures/`:
 
 1. `IMG_2411.jpeg` the four bands as printed, still on the textured PEI plate. They are green Sunlu TPU 95A.
 
-The photo is stored sideways with a rotation tag, the way the phone saved it. If MakerWorld shows it on its side, rotate it there. The covers have the rotation applied.
+The photo is stored sideways with a rotation tag, the way the phone saved it. If MakerWorld shows it on its side, rotate it there.

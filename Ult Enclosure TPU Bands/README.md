@@ -2,7 +2,7 @@
 
 TPU bands that hold down the lid clips on a filament spool enclosure, in place of rubber bands. The model is ["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips) by MattT on MakerWorld. Each band is a 165 x 12 mm loop of 2 mm round cord with a thicker bar at one end.
 
-![Four bands printed flat on the plate](pictures/cover-4x3.jpeg)
+![Four bands printed flat on the plate](pictures/IMG_2411.jpeg)
 
 The model files are not in this repository. The original is under MakerWorld's Standard Digital File License – Community Use (SDFL-C), which allows derivatives to be published only on MakerWorld, so `cad/*.3mf` and everything in `out/` are git-ignored and stay on the local disk. Only this README and the build script are tracked.
 
