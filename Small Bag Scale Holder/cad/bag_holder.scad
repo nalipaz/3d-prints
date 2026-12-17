@@ -21,7 +21,7 @@
 //
 // How it adjusts: each post is a rail with a blade that slides up out of it and clicks
 // into place every few millimeters, so the hook can be set to the height of the bag.
-// Each rail plugs into one of a row of sockets in the base, so the two posts can be set
+// Each rail plugs into one of a row of sockets in the base, which lean outward, so the two posts can be set
 // closer together or further apart, which is how far the mouth is opened.
 
 /* [Scale] */
@@ -41,8 +41,10 @@ short_bag_height = 51; // [30:1:120]
 post_travel = 25; // [0:2.5:40]
 // Distance between the height clicks (mm)
 click_step = 2.5; // [2:0.5:5]
-// Smallest distance between the two walls of the bag at the hooks (mm). This is how far the mouth is held open at its middle.
-smallest_opening = 10; // [7:0.5:20]
+// Smallest distance between the two walls of the bag at the hooks, with the posts pushed down (mm). This is how far the mouth is held open at its middle.
+smallest_opening = 14; // [7:0.5:24]
+// How far the posts lean outward from upright (degrees). The bag is closed at the bottom and open at the top, so the posts spread toward the top.
+post_lean = 6; // [0:1:12]
 // Number of sockets on each side. Moving both posts out one socket adds twice the socket spacing to the opening; moving one adds the spacing.
 sockets_per_side = 2; // [1:1:2]
 
@@ -63,8 +65,8 @@ finger = 0.8; // [0.6:0.05:1.2]
 slide_fit = 0.2; // [0.1:0.05:0.4]
 // Room around the foot of the rail in its socket, on each dimension (mm)
 socket_fit = 0.15; // [0:0.05:0.4]
-// How far the click bump stands into the blade's notches (mm)
-click_depth = 0.45; // [0.2:0.05:0.8]
+// How far the click bump stands into the blade's notches (mm). More holds the blade up harder.
+click_depth = 0.8; // [0.4:0.05:1.1]
 
 /* [Build] */
 // Thickness of the tube (mm)
@@ -94,7 +96,7 @@ seat = 1.5;                            // width of the cone the pan edge sits ag
 socket_depth = 6;
 deck = top + socket_depth;
 blade_w = 10;
-blade_t = 1.6;
+blade_t = 2;
 rail_back = 1.2;                       // wall behind the blade, which carries the click tongue
 rail_lip = 0.8;                        // how far the rail stands in front of the blade
 rail_t = rail_back + blade_t + slide_fit + rail_lip;
@@ -107,6 +109,10 @@ hook_drop = lip_height + zipper_height + 1;   // from there down to the nib
 min_overlap = 11;                      // blade left in the rail when pulled all the way up
 rail_h = min(groove_start + post_travel + min_overlap, hook_top - hook_drop - 2.5);
 bump_h = rail_h - 4;                   // height of the click bump
+bump_out = slide_fit / 2 + click_depth;   // how far the bump stands out of the back wall
+notch_depth = click_depth - 0.15;         // shallower than the bump, so the tongue always presses
+bump_up = 0.9;                            // length of the gentle slope, which the blade rides when pulled up
+bump_dn = 0.5;                            // length of the steep slope, which holds the blade up
 tongue_len = 12;
 tongue_w = 4;
 slit = 0.6;
@@ -115,8 +121,10 @@ socket_pitch = rail_t + socket_fit + 1.2;
 bar_w = foot_w + socket_fit + 4;
 bar_half = socket_y(sockets_per_side - 1) + rail_t + socket_fit + 1.5;
 
-// Inner face of socket i on +Y. The bag wall rests on the nib, nib_gap in front of the blade.
-function socket_y(i) = smallest_opening / 2 - (rail_t - blade_front) - nib_gap + i * socket_pitch;
+// Inner face of socket i on +Y, at the deck. The bag wall rests on the nib, nib_gap in front of the blade.
+// The sockets lean with the posts, so at the deck they are closer in than the hooks are.
+function socket_y(i) = smallest_opening / 2 - (rail_t - blade_front) - nib_gap
+    - (hook_top - hook_drop) * tan(post_lean) + i * socket_pitch;
 
 module base() {
     rotate_extrude() {
@@ -134,10 +142,14 @@ module base() {
             translate([-bar_w / 2, -bar_half, top - eps]) cube([bar_w, 2 * bar_half, socket_depth + eps]);
             cylinder(r = r_out, h = deck + 1);
         }
-        for (s = [-1, 1], i = [0 : sockets_per_side - 1])
-            translate([-(foot_w + socket_fit) / 2,
-                       s > 0 ? socket_y(i) : -socket_y(i) - rail_t - socket_fit, top])
-                cube([foot_w + socket_fit, rail_t + socket_fit, socket_depth + 1]);
+        // sockets, leaning outward about their inner edge at the deck
+        for (s = [0, 1], i = [0 : sockets_per_side - 1])
+            intersection() {
+                mirror([0, s, 0]) translate([0, socket_y(i), deck]) rotate([-post_lean, 0, 0])
+                    translate([-(foot_w + socket_fit) / 2, 0, -socket_depth - 2])
+                        cube([foot_w + socket_fit, rail_t + socket_fit, socket_depth + 4]);
+                translate([-50, -50, top]) cube([100, 100, 50]);
+            }
     }
 }
 
@@ -165,8 +177,8 @@ module rail() {
             cube([tongue_w + 2 * slit, rail_back + 2 * eps, slit]);
     }
     translate([-tongue_w / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(tongue_w)
-        polygon([[rail_back - eps, bump_h - 0.8], [rail_back - eps, bump_h + 0.8],
-                 [rail_back + slide_fit / 2 + click_depth, bump_h]]);
+        polygon([[rail_back - eps, bump_h - bump_up - 0.25], [rail_back + bump_out, bump_h - 0.25],
+                 [rail_back + bump_out, bump_h + 0.25], [rail_back - eps, bump_h + 0.25 + bump_dn]]);
 }
 
 // Blade in the rail's frame, pushed all the way down: a flat strip with a row of notches
@@ -191,8 +203,9 @@ module blade() {
         }
         // notches for the click bump
         for (k = [0 : floor(post_travel / click_step)])
-            polygon([[yb - eps, bump_h - k * click_step - 0.9], [yb - eps, bump_h - k * click_step + 0.9],
-                     [yb + click_depth + 0.2, bump_h - k * click_step]]);
+            translate([0, bump_h - k * click_step])
+                polygon([[yb - eps, -bump_up - 0.3], [yb + notch_depth, -0.35], [yb + notch_depth, 0.35],
+                         [yb - eps, 0.3 + bump_dn]]);
     }
 }
 
@@ -204,8 +217,9 @@ module post(e) {
 
 module assembled() {
     base();
-    translate([0, socket_y(socket_a) + rail_t + socket_fit / 2, deck]) mirror([0, 1, 0]) post(extend);
-    rotate(180) translate([0, socket_y(socket_b) + rail_t + socket_fit / 2, deck]) mirror([0, 1, 0]) post(extend);
+    for (m = [0, 1]) mirror([0, m, 0])
+        translate([0, socket_y(m == 0 ? socket_a : socket_b), deck]) rotate([-post_lean, 0, 0])
+            translate([0, rail_t + socket_fit / 2, 0]) mirror([0, 1, 0]) post(extend);
 }
 
 // Lays a part that stands along Z on its side, along X, centered on the origin
