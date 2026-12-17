@@ -28,7 +28,7 @@ The door is hinged along the bottom and folds down flat in front of the bay. Two
 
 The wedge is also the desiccant container. It holds about 110 cm³, which is about 75 g of silica gel, behind vent slots that face the spool. Its lid clicks on, and the arms lift off its pins, so the wedge comes out for a refill without tools.
 
-A second container hangs under the roof at the back, in the corner above the spool. It is a bin of about 140 cm³, roughly 95 g of silica gel, with vent slots facing the spool and a solid lid that clicks on, so nothing spills if it is dropped. It slides along two ledges in the roof corners and drops over a small ridge when it is home. A finger behind the tab under its front edge lifts it over the ridge and pulls it out. It is optional: the bay works with the wedge alone.
+A second container hangs under the roof at the back, in the corner above the spool. It is a bin of about 140 cm³, roughly 95 g of silica gel, with vent slots facing the spool and a solid lid that clicks on, so nothing spills if it is dropped. It slides along two ledges in the roof corners and drops over a small ridge when it is home. A finger behind the tab under its front edge lifts it over the ridge and pulls it out. It is optional. The ledges for it are part of every sleeve, so it can be added later. Print it for filaments that give off or take up a lot of moisture, such as TPU or nylon; PLA may do fine with the wedge alone.
 
 A round 42 mm hygrometer presses into the door, so the humidity reads from outside.
 
@@ -56,7 +56,7 @@ TO FILL IN: whether two bays have been stacked and locked in print. Until then t
 - 4 magnets, 6 x 2 mm discs
 - 1 round mini hygrometer, 42 mm body
 - 1.75 mm filament for the pins: one hinge pin about 97 mm long, two door pivot pins about 5 mm, two wedge pins about 14 mm
-- Silica gel beads, 2 mm or larger
+- Silica gel beads, 2 mm or larger: about 75 g for the wedge, and about 95 g more if you print the roof bin
 - A drop of superglue for the magnets
 
 **Printing**
