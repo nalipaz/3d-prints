@@ -75,6 +75,8 @@ floor_thickness = 1.2; // [0.8:0.1:3]
 /* [Hidden] */
 // "plate" lays the parts out for printing; "assembled" shows them as used, for pictures
 show = "plate";
+// For the build script: "all", or one part of the plate: "base", "rail1", "rail2", "blade1", "blade2"
+part = "all";
 // For the assembled view: how far the blades are pulled up, and which socket each rail is in
 extend = 0;
 socket_a = 0;
@@ -212,10 +214,12 @@ module on_side(len, w) {
 }
 
 module plate() {
-    base();
+    if (part == "all" || part == "base") base();
     for (i = [0, 1]) {
+        if (part == "all" || part == str("rail", i + 1))
         translate([socket_depth / 2 - rail_h / 2, r_out + 4 + rail_w / 2 + i * (rail_w + 4), 0])
             rotate([90, 0, 90]) rail();
+        if (part == "all" || part == str("blade", i + 1))
         translate([0, -r_out - 6 - rail_t - i * (rail_t + pocket + finger + 5), 0])
             on_side(hook_top, blade_w) blade();
     }

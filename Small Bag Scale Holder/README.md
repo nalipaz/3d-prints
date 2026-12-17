@@ -46,7 +46,7 @@ At 10 mm there is about 5 mm between the two fingers. They are 10 mm wide, and t
 
 A skirt drops over the pan, and a 45 degree cone inside it rests on the edge of the pan and centers the holder. The skirt reaches 2.5 mm below the edge of the pan. The holder is 37.8 mm across, but a 2 inch bag is wider than that, so the scale's clear cover has to come off.
 
-All five parts go on the scale and weigh about 9.9 g together. The scale takes 100 g.
+All five parts go on the scale and weigh about 9.6 g together. The scale takes 100 g.
 
 ## Sizes
 
@@ -85,7 +85,7 @@ Print the parts as they lie in the `.3mf`: the base on its skirt, the two rails 
 
 The first test print, in PETG, had the rails on their sides. One wall of the channel and the click tongue then hung in the air and came out as loose strands. The base and the blades printed cleanly.
 
-The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. Bambu Studio 2.9.2 slices the plate at 51 minutes and 9.92 g.
+The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, SUNLU PETG. The five parts are separate objects, so any of them can be printed alone. Bambu Studio 2.9.2 slices the plate at 52 minutes and 9.63 g.
 
 Put a blade in each rail from the top, hook toward the open side of the rail, and plug the rails into the base with the hooks facing each other.
 

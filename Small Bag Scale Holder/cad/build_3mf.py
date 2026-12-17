@@ -3,9 +3,10 @@
 
 Renders the parts with OpenSCAD at the script's default settings and wraps the mesh in a
 Bambu Studio project: one plate with the base standing on its skirt and the two rails and two
-blades lying on their sides, as one object in the middle of the bed. Print settings come from project_settings.config next to this script, copied from the
-LR44 AA Organizer project (A1, 0.16 mm High Quality, 3 walls, 15% gyroid infill, Generic PLA,
-textured PEI plate).
+blades lying down, as five separate objects in the middle of the bed, so any of them can be
+printed alone. Print settings come from project_settings.config next to this script, saved from
+Bambu Studio (A1, 0.16 mm High Quality, 3 walls, 15% gyroid infill, SUNLU PETG, textured PEI
+plate).
 Needs `openscad` on the PATH. Standard library only.
 
     python3 build_3mf.py
@@ -26,10 +27,11 @@ OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
 NAME = "small-bag-scale-holder"
 TITLE = "Small Zip Bag Holder for a Milligram Scale"
 PROFILE_TITLE = "0.16mm layer, 3 walls, 15% infill, no supports"
-PROFILE_DESCRIPTION = ("Base, two rails and two blades on one plate, as modeled. Do not turn them. "
+PROFILE_DESCRIPTION = ("Base, two rails and two blades on one plate as five objects, as modeled. Do not turn them. "
                        "0.16 mm High Quality settings for the A1 with a 0.4 mm nozzle on a textured PEI "
-                       "plate, 3 walls, 15% gyroid infill, no brim. No supports are needed. Settings are for PLA.")
+                       "plate, 3 walls, 15% gyroid infill, no brim. No supports are needed. Settings are for PETG.")
 BED_CENTER = (128, 128)
+PARTS = [("base", "Base"), ("rail1", "Rail 1"), ("rail2", "Rail 2"), ("blade1", "Blade 1"), ("blade2", "Blade 2")]
 STUDIO = "02.09.02.65"  # Bambu Studio version the settings file was saved from
 
 NS = ('xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
@@ -89,54 +91,68 @@ def main():
     tmp = tempfile.mkdtemp()
     try:
         openscad(os.path.join(OUT_DIR, NAME + ".stl"), "--export-format=binstl")
-        raw = os.path.join(tmp, "raw.3mf")
-        openscad(raw)
-        verts, tris = read_mesh(raw)
-        lo = [min(c) for c in zip(*verts)]
-        hi = [max(c) for c in zip(*verts)]
-        centre = [(a + b) / 2 for a, b in zip(lo, hi)]
-        size = [b - a for a, b in zip(lo, hi)]
+        meshes = []
+        for key, label in PARTS:
+            raw = os.path.join(tmp, key + ".3mf")
+            openscad(raw, "-D", 'part="%s"' % key)
+            verts, tris = read_mesh(raw)
+            lo = [min(c) for c in zip(*verts)]
+            hi = [max(c) for c in zip(*verts)]
+            meshes.append((label, verts, tris, lo, hi))
+        plo = [min(m[3][k] for m in meshes) for k in range(3)]
+        phi = [max(m[4][k] for m in meshes) for k in range(3)]
+        pc = [(a + b) / 2 for a, b in zip(plo, phi)]
+        size = [b - a for a, b in zip(plo, phi)]
+        n_tris = sum(len(m[2]) for m in meshes)
 
-        vs = "".join('     <vertex x="%.6f" y="%.6f" z="%.6f"/>\n' % tuple(p - c for p, c in zip(v, centre)) for v in verts)
-        ts = "".join('     <triangle v1="%d" v2="%d" v3="%d"/>\n' % t for t in tris)
+        objs, resources, items, settings_objs, instances, assemble = [], [], [], [], [], []
+        for n, (label, verts, tris, lo, hi) in enumerate(meshes, 1):
+            centre = [(a + b) / 2 for a, b in zip(lo, hi)]
+            oid = len(meshes) + n  # id of the object in the main model; n is its mesh in object_1.model
+            # each mesh is centred on itself and placed where it lies on the plate
+            pos = (BED_CENTER[0] + centre[0] - pc[0], BED_CENTER[1] + centre[1] - pc[1], (hi[2] - lo[2]) / 2)
+            vs = "".join('     <vertex x="%.6f" y="%.6f" z="%.6f"/>\n' % tuple(p - c for p, c in zip(v, centre)) for v in verts)
+            ts = "".join('     <triangle v1="%d" v2="%d" v3="%d"/>\n' % t for t in tris)
+            objs.append('  <object id="%d" p:UUID="%s" type="model">\n   <mesh>\n    <vertices>\n%s    </vertices>\n'
+                        '    <triangles>\n%s    </triangles>\n   </mesh>\n  </object>\n' % (n, uuid.uuid4(), vs, ts))
+            resources.append('  <object id="%d" p:UUID="%s" type="model">\n   <components>\n'
+                             '    <component p:path="/3D/Objects/object_1.model" objectid="%d" p:UUID="%s" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n'
+                             '   </components>\n  </object>\n' % (oid, uuid.uuid4(), n, uuid.uuid4()))
+            items.append('  <item objectid="%d" p:UUID="%s" transform="1 0 0 0 1 0 0 0 1 %.6f %.6f %.6f" printable="1"/>\n'
+                         % (oid, uuid.uuid4(), *pos))
+            settings_objs.append(
+                '  <object id="%d">\n    <metadata key="name" value="%s"/>\n    <metadata key="extruder" value="1"/>\n'
+                '    <metadata face_count="%d"/>\n'
+                '    <part id="%d" subtype="normal_part">\n      <metadata key="name" value="%s"/>\n'
+                '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
+                '      <metadata key="source_file" value="%s.stl"/>\n'
+                '      <metadata key="source_object_id" value="0"/>\n      <metadata key="source_volume_id" value="0"/>\n'
+                '      <metadata key="source_offset_x" value="%.6f"/>\n      <metadata key="source_offset_y" value="%.6f"/>\n'
+                '      <metadata key="source_offset_z" value="%.6f"/>\n      <metadata key="extruder" value="1"/>\n'
+                '      <mesh_stat face_count="%d" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n'
+                '    </part>\n  </object>\n'
+                % (oid, label, len(tris), n, label, NAME, centre[0], centre[1], centre[2], len(tris)))
+            instances.append('    <model_instance>\n      <metadata key="object_id" value="%d"/>\n      <metadata key="instance_id" value="0"/>\n'
+                             '      <metadata key="identify_id" value="%d"/>\n    </model_instance>\n' % (oid, 1000 + oid))
+            assemble.append('   <assemble_item object_id="%d" instance_id="0" transform="1 0 0 0 1 0 0 0 1 %.6f %.6f %.6f" offset="0 0 0" />\n'
+                            % (oid, *pos))
+
         obj = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" %s>\n'
-               ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n'
-               '  <object id="1" p:UUID="%s" type="model">\n   <mesh>\n    <vertices>\n%s    </vertices>\n'
-               '    <triangles>\n%s    </triangles>\n   </mesh>\n  </object>\n </resources>\n <build/>\n</model>\n'
-               % (NS, uuid.uuid4(), vs, ts))
-
-        z = size[2] / 2  # the mesh is centred, so this sits it on the bed
+               ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n%s </resources>\n <build/>\n</model>\n'
+               % (NS, "".join(objs)))
         meta = [("Application", "BambuStudio-" + STUDIO), ("BambuStudio:3mfVersion", "1"),
                 ("ProfileDescription", PROFILE_DESCRIPTION), ("ProfileTitle", PROFILE_TITLE),
                 ("Thumbnail_Middle", "/Metadata/plate_1.png"), ("Thumbnail_Small", "/Metadata/plate_1_small.png"),
                 ("Title", TITLE)]
         model = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" %s>\n' % NS
                  + "".join(' <metadata name="%s">%s</metadata>\n' % m for m in meta)
-                 + ' <resources>\n  <object id="2" p:UUID="%s" type="model">\n   <components>\n'
-                   '    <component p:path="/3D/Objects/object_1.model" objectid="1" p:UUID="%s" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n'
-                   '   </components>\n  </object>\n </resources>\n' % (uuid.uuid4(), uuid.uuid4())
-                 + ' <build p:UUID="%s">\n  <item objectid="2" p:UUID="%s" transform="1 0 0 0 1 0 0 0 1 %g %g %.6f" printable="1"/>\n'
-                   ' </build>\n</model>\n' % (uuid.uuid4(), uuid.uuid4(), BED_CENTER[0], BED_CENTER[1], z))
-
-        settings = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>\n  <object id="2">\n'
-                    '    <metadata key="name" value="Small bag scale holder"/>\n    <metadata key="extruder" value="1"/>\n'
-                    '    <metadata face_count="%d"/>\n'
-                    '    <part id="1" subtype="normal_part">\n      <metadata key="name" value="holder"/>\n'
-                    '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
-                    '      <metadata key="source_file" value="%s.stl"/>\n'
-                    '      <metadata key="source_object_id" value="0"/>\n      <metadata key="source_volume_id" value="0"/>\n'
-                    '      <metadata key="source_offset_x" value="%.6f"/>\n      <metadata key="source_offset_y" value="%.6f"/>\n'
-                    '      <metadata key="source_offset_z" value="%.6f"/>\n      <metadata key="extruder" value="1"/>\n'
-                    '      <mesh_stat face_count="%d" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n'
-                    '    </part>\n  </object>\n'
-                    '  <plate>\n    <metadata key="plater_id" value="1"/>\n    <metadata key="plater_name" value="Holder"/>\n'
-                    '    <metadata key="locked" value="false"/>\n'
-                    '    <metadata key="thumbnail_file" value="Metadata/plate_1.png"/>\n'
-                    '    <model_instance>\n      <metadata key="object_id" value="2"/>\n      <metadata key="instance_id" value="0"/>\n'
-                    '      <metadata key="identify_id" value="1002"/>\n    </model_instance>\n  </plate>\n'
-                    '  <assemble>\n   <assemble_item object_id="2" instance_id="0" transform="1 0 0 0 1 0 0 0 1 0 0 %.6f" offset="0 0 0" />\n'
-                    '  </assemble>\n</config>\n'
-                    % (len(tris), NAME, centre[0], centre[1], centre[2], len(tris), z))
+                 + ' <resources>\n' + "".join(resources) + ' </resources>\n'
+                 + ' <build p:UUID="%s">\n' % uuid.uuid4() + "".join(items) + ' </build>\n</model>\n')
+        settings = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>\n' + "".join(settings_objs)
+                    + '  <plate>\n    <metadata key="plater_id" value="1"/>\n    <metadata key="plater_name" value="Holder"/>\n'
+                      '    <metadata key="locked" value="false"/>\n'
+                      '    <metadata key="thumbnail_file" value="Metadata/plate_1.png"/>\n'
+                    + "".join(instances) + '  </plate>\n  <assemble>\n' + "".join(assemble) + '  </assemble>\n</config>\n')
 
         thumb = os.path.join(tmp, "plate_1.png")
         small = os.path.join(tmp, "plate_1_small.png")
@@ -157,7 +173,7 @@ def main():
             zf.write(PRINT_SETTINGS, "Metadata/project_settings.config")
             zf.writestr("Metadata/slice_info.config", SLICE_INFO)
             zf.writestr("_rels/.rels", RELS)
-        print("%d faces, %.1f x %.1f x %.1f mm" % (len(tris), *size))
+        print("%d objects, %d faces, %.1f x %.1f x %.1f mm" % (len(meshes), n_tris, *size))
         print("wrote", out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
