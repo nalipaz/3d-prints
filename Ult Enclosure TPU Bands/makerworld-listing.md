@@ -59,4 +59,13 @@ Standard Digital File License – Community Use (SDFL-C), the model's license. I
 
 ## Covers and pictures
 
-None yet. `pictures/` does not exist. When the printed bands are photographed, strip the GPS data, put the photos in `pictures/` and list here the ones uploaded with the profile, along with the 4:3 and 3:4 covers if the profile is given its own.
+Both covers are cut from `pictures/IMG_2411.jpeg` and are in `pictures/`:
+
+- `cover-4x3.jpeg` the 4:3 cover, 2000 x 1500, cropped to the bands
+- `cover-3x4.jpeg` the 3:4 cover, 1500 x 2000, the whole photo
+
+Photos in `pictures/`:
+
+1. `IMG_2411.jpeg` the four bands as printed, still on the textured PEI plate. They are green Sunlu TPU 95A.
+
+The photo is stored sideways with a rotation tag, the way the phone saved it. If MakerWorld shows it on its side, rotate it there. The covers have the rotation applied.
