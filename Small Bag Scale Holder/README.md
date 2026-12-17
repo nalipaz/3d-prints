@@ -8,7 +8,7 @@ Made for an AWS Gemini Pro 100 g scale, which has a round 35 mm pan, and for 1.5
 
 ## Status
 
-Not printed yet. The hook, the sliding fit of the blades, the click and the socket fit are first guesses to be checked on a print.
+Printed once in PETG: the base and blades came out well, the rails failed and have been redrawn to print lying on their backs. The redrawn rails are not printed yet. The hook, the sliding fit of the blades, the click and the socket fit are still first guesses to be checked.
 
 ## Where it came from
 
@@ -46,7 +46,7 @@ At 10 mm there is about 5 mm between the two fingers. They are 10 mm wide, and t
 
 A skirt drops over the pan, and a 45 degree cone inside it rests on the edge of the pan and centers the holder. The skirt reaches 2.5 mm below the edge of the pan. The holder is 37.8 mm across, but a 2 inch bag is wider than that, so the scale's clear cover has to come off.
 
-All five parts go on the scale and weigh about 9.4 g together. The scale takes 100 g.
+All five parts go on the scale and weigh about 9.9 g together. The scale takes 100 g.
 
 ## Sizes
 
@@ -61,7 +61,7 @@ In mm, at the default settings:
 | Top of the bar above the pan | 11 |
 | Inside of the hooks above the bar | 50 to 75, in steps of 2.5 |
 | Between the bag walls at the hooks | 10, 15.15 or 20.3 |
-| Rail | 13 wide, 3.8 thick, 38 above the bar, foot 10 x 3.8 x 5.8 |
+| Rail | 15.6 wide, 3.8 thick, 38 above the bar, foot 10 x 3.8 x 5.8 |
 | Blade | 10 wide, 1.6 thick, 49 long |
 | Hook | pocket 1.5 deep and 9 high, nib gap 0.3, finger 0.8 thick |
 
@@ -81,9 +81,11 @@ Settings in `cad/bag_holder.scad`:
 
 ## Printing
 
-Print the parts as they lie in the `.3mf`: the base on its skirt, and the two rails and two blades on their sides. No supports and no brim. The floor of the base bridges across the inside of the skirt. On their sides, the hook and the click tongue print as outlines on the bed, which is what makes them springy and keeps the nib gap open.
+Print the parts as they lie in the `.3mf`: the base on its skirt, the two rails on their backs with the channel up, and the two blades on their sides. No supports and no brim. The floor of the base bridges across the inside of the skirt. The channel in each rail is a dovetail, with sides that lean in at 45 degrees over the front corners of the blade, so nothing in it prints in the air. On its side, the hook of the blade prints as an outline on the bed, which is what makes it springy and keeps the nib gap open.
 
-The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. Bambu Studio 2.9.2 slices the plate at 51 minutes and 9.36 g.
+The first test print, in PETG, had the rails on their sides. One wall of the channel and the click tongue then hung in the air and came out as loose strands. The base and the blades printed cleanly.
+
+The settings in the `.3mf` are A1, 0.4 mm nozzle, textured PEI plate, 0.16 mm layers, 3 walls, 15% gyroid infill, PLA. Bambu Studio 2.9.2 slices the plate at 51 minutes and 9.92 g.
 
 Put a blade in each rail from the top, hook toward the open side of the rail, and plug the rails into the base with the hooks facing each other.
 

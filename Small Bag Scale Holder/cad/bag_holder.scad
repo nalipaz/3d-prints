@@ -9,7 +9,7 @@
 //
 // Parts, laid out for printing with no supports:
 //   base    skirt on the bed, as it is used
-//   rails   two, lying on their side
+//   rails   two, lying on their backs, channel up
 //   blades  two, lying on their side
 //
 // How a bag is held: the bag stands between two posts, one outside the middle of each
@@ -94,10 +94,10 @@ deck = top + socket_depth;
 blade_w = 10;
 blade_t = 1.6;
 rail_back = 1.2;                       // wall behind the blade, which carries the click tongue
-rail_lip = 0.8;                        // lips in front of the blade's edges
-lip_cover = 1.2;                       // how far each lip covers the blade
+rail_lip = 0.8;                        // how far the rail stands in front of the blade
 rail_t = rail_back + blade_t + slide_fit + rail_lip;
-rail_w = blade_w + 2 * slide_fit + 2.6;
+chan_half = blade_w / 2 + blade_t + slide_fit;   // half width of the channel at its floor
+rail_w = 2 * chan_half + 2;
 foot_w = blade_w;                      // the foot of the rail that goes in a socket
 groove_start = 2;                      // the blade stands on the end of the groove
 hook_top = short_bag_height - 1;       // inside of the top of the hook, blades down
@@ -140,18 +140,21 @@ module base() {
 }
 
 // Rail in its own frame: back face at y = 0, the face toward the bag at y = rail_t,
-// z = 0 at the deck. A channel with two lips holds the blade; a tongue cut in the back
-// wall carries a bump that clicks into the blade's notches.
+// z = 0 at the deck. The channel is a dovetail: its sides lean in at 45 degrees over the
+// front corners of the blade, which holds the blade in and lets the rail print on its
+// back with nothing hanging in the air. A tongue cut in the back wall carries a bump
+// that clicks into the blade's notches.
 module rail() {
-    gw = blade_w + 2 * slide_fit;
+    ch = rail_t - rail_back;
     difference() {
         union() {
             translate([-rail_w / 2, 0, 0]) cube([rail_w, rail_t, rail_h]);
             translate([-foot_w / 2, 0, -socket_depth + 0.2]) cube([foot_w, rail_t, socket_depth]);
         }
-        // channel for the blade, and the opening between the lips
-        translate([-gw / 2, rail_back, groove_start]) cube([gw, blade_t + slide_fit, rail_h]);
-        translate([-gw / 2 + lip_cover, rail_back, groove_start]) cube([gw - 2 * lip_cover, rail_t, rail_h]);
+        // dovetail channel for the blade
+        translate([0, 0, groove_start]) linear_extrude(rail_h)
+            polygon([[-chan_half, rail_back], [chan_half, rail_back],
+                     [chan_half - ch - eps, rail_t + eps], [-chan_half + ch + eps, rail_t + eps]]);
         // slits around the tongue, fixed at the bottom, free at the top
         for (s = [-1, 1])
             translate([s * (tongue_w + slit) / 2 - slit / 2, -eps, bump_h + 1.5 - tongue_len])
@@ -211,8 +214,8 @@ module on_side(len, w) {
 module plate() {
     base();
     for (i = [0, 1]) {
-        translate([socket_depth / 2, r_out + 5 + i * (rail_t + 5), 0])
-            on_side(rail_h, rail_w) rail();
+        translate([socket_depth / 2 - rail_h / 2, r_out + 4 + rail_w / 2 + i * (rail_w + 4), 0])
+            rotate([90, 0, 90]) rail();
         translate([0, -r_out - 6 - rail_t - i * (rail_t + pocket + finger + 5), 0])
             on_side(hook_top, blade_w) blade();
     }
