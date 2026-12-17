@@ -19,6 +19,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | Raspberry Pi 4 case variants (remix, CC BY-SA) |
 | [Sentinel Action Figure](Sentinel%20Action%20Figure/) | Build script that eases the elbow sleeves on ELANTRA's Sentinel figure from MakerWorld (model files not included) |
 | [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails with a 22 mm opening that a flat kitchen scale slides into under a cabinet shelf |
+| [Ult Enclosure TPU Bands](Ult%20Enclosure%20TPU%20Bands/) | Build script that trims MattT's TPU lid-clip bands from MakerWorld so they print flat on the plate (model files not included) |
 
 ## Layout
 
