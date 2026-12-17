@@ -153,6 +153,20 @@ class P:
     vent_tie: float = 1.6        # solid tie across the face between one row of slots and the next
     vent_band: tuple = (24.0, 35.0)   # the face stays solid here, where the spool's rims press on it
 
+    # ---- roof bin: a second desiccant container hanging under the roof at the back, above the spool.
+    # It is open at the top and slides along two ledges in the sleeve's roof corners.
+    bin_spool_clear: float = 3.0  # its sloped face stands this far off the largest spool resting on the door (1.5 off one against the wedge)
+    bin_back_clear: float = 1.0
+    bin_rim_gap: float = 0.7      # rim to roof: lets the bin lift over the detent, too narrow for a bead
+    bin_flange_t: float = 2.0     # the flanges along its top edges that ride on the ledges
+    bin_side_clear: float = 0.4
+    bin_ledge_w: float = 2.6      # ledges in the roof corners, where the roof holds the side walls straight
+    bin_ledge_t: float = 1.6
+    bin_front: float = 4.0        # height of the upright front wall left by cutting off the knife edge
+    bin_bottom: float = 6.0       # width of the flat bottom left the same way
+    bin_tab: float = 6.0          # finger tab hanging below the front wall
+    bin_detent: float = 0.5       # ridge on each ledge that the bin drops over when it is home
+
     # ---- stacking
     col_gap: float = 0.3         # air gap between neighbouring flanges
     foot_x: tuple = (29.0, 33.0)
@@ -383,6 +397,8 @@ def sleeve(p: P, depth=None):
     for c in cuts:
         s -= c
     s -= prism_xz(cavity_cs, -30, p.inner_d)
+    if depth is None:
+        s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
     for sx in (-1, 1):
         s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
@@ -833,6 +849,93 @@ def wedge(p: P):
     return m
 
 
+def bin_profile(p: P):
+    """(Y, Z) outline of the roof bin and k, where its sloped face is the plane Z = k - Y: the
+    mirror image of the wedge's face, just above the largest spool resting against the door."""
+    R = p.spool_d_max / 2
+    yc, zc = -p.door_gap + R, R
+    k = yc + zc + math.sqrt(2) * (R + p.bin_spool_clear)
+    top, back = p.inner_h - p.bin_rim_gap, p.inner_d - p.bin_back_clear
+    yf = k - top + p.bin_front             # upright front wall
+    zb = k - back + p.bin_bottom           # flat bottom
+    return [(yf, top), (back, top), (back, zb), (k - zb, zb), (yf, k - yf)], k
+
+
+def bin_half(p: P):
+    """Half width of the roof bin's body; the flanges stand out from it over the ledges."""
+    return p.inner_w / 2 - p.bin_ledge_w - 0.5
+
+
+def bin_ledges(p: P, y_end):
+    """Two ledges in the sleeve's roof corners. They run front to back, so with the sleeve printed
+    mouth up they are plain upright strips on the side walls."""
+    prof, k = bin_profile(p)
+    W, lt = p.inner_w, p.bin_ledge_t
+    z1 = p.inner_h - p.bin_rim_gap - p.bin_flange_t
+    y0 = prof[0][0] - 3.0
+    yr = prof[0][0] + 6.0                  # detent ridge, ramped both ways
+    d = p.bin_detent
+    parts = []
+    for sx in (-1, 1):
+        a, b = sorted((sx * (W / 2 - p.bin_ledge_w), sx * (W / 2 + 0.01)))
+        parts.append(box(a, b, y0, y_end, z1 - lt, z1))
+        parts.append(prism_yz([(yr - 0.5 - d, z1 - 0.01), (yr - 0.5, z1 + d), (yr + 0.5, z1 + d), (yr + 0.5 + d, z1 - 0.01)], a, b))
+    return parts
+
+
+def roof_bin(p: P):
+    """Second desiccant container, for the back corner under the roof. Open at the top, where the
+    roof closes it to within 0.7 mm. Fill it, then slide it back along the ledges until it drops
+    over the detents; hook a finger behind the tab under its front edge to pull it out."""
+    prof, k = bin_profile(p)
+    hx, w = bin_half(p), p.wedge_wall
+    top, back = prof[0][1], prof[1][0]
+    yf, zb = prof[0][0], prof[2][1]
+    kin = k + w * math.sqrt(2)             # inner side of the sloped wall
+    m = prism_yz(prof, -hx, hx)
+    m -= prism_yz([(yf + w, top + 1), (back - w, top + 1), (back - w, zb + w), (kin - zb - w, zb + w), (yf + w, kin - yf - w)],
+                  -hx + w, hx - w)
+    xo, ft = p.inner_w / 2 - p.bin_side_clear, p.bin_flange_t
+    zf = top - ft
+    yr = yf + 6.0
+    c = 0.15
+    for sx in (-1, 1):
+        # flange, its top outer corner cut back to clear the sleeve's rounded roof corner
+        pts = [(hx - 0.01, top), (xo - 1.4, top), (xo, top - 1.4), (xo, zf), (hx - 0.01, zf)]
+        pts = [(sx * x, z) for x, z in pts]
+        if sx > 0:
+            pts = pts[::-1]
+        fl = prism_xz(CrossSection([pts]), yf, back)
+        a, b = sorted((sx * (hx - 0.02), sx * (xo + 0.1)))
+        d = p.bin_detent + c
+        fl -= prism_yz([(yr - 0.5 - c - d, zf - 0.01), (yr - 0.5 - c, zf + d), (yr + 0.5 + c, zf + d), (yr + 0.5 + c + d, zf - 0.01)], a, b)
+        # the rear end is bevelled underneath so it rides up over the detent on the way in
+        fl -= prism_yz([(back - 1.0, zf - 0.01), (back + 0.01, zf - 0.01), (back + 0.01, zf + 1.0)], a, b)
+        m += fl
+    # finger tab under the front wall
+    m += box(-15.0, 15.0, yf, yf + 1.2, top - p.bin_front - p.bin_tab, top - p.bin_front + 0.01)
+    # vents: slots running up the sloped face, as on the wedge
+    s_, pitch = p.vent_slot, p.vent_slot + p.vent_bar
+    n = int((2 * (hx - 4.0) + p.vent_bar) // pitch)
+    x0 = -(n * pitch - p.vent_bar) / 2
+    za, z_end = zb + 3.0, top - p.bin_front - 3.0
+    nr = max(1, round((z_end - za + p.vent_tie) / (p.vent_seg + p.vent_tie)))
+    seg = (z_end - za - (nr - 1) * p.vent_tie) / nr
+    cuts = []
+    for j in range(nr):
+        z0 = za + j * (seg + p.vent_tie)
+        z1 = z0 + seg
+        slab = [(k - z0 - 0.3, z0), (kin - z0 + 0.3, z0), (kin - z1 + 0.3, z1), (k - z1 - 0.3, z1)]
+        cuts += [prism_yz(slab, x0 + i * pitch, x0 + i * pitch + s_) for i in range(n)]
+    return m - union(cuts)
+
+
+def to_print_bin(p: P, m):
+    """Upside down: the open rim and its flanges on the bed, the sloped face leaning inward."""
+    top = p.inner_h - p.bin_rim_gap
+    return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, top]])
+
+
 def wedge_lid(p: P):
     """Vented lid: a plate that rests on the wedge's flat top with a skirt that drops inside."""
     prof, k = wedge_profile(p)
@@ -988,6 +1091,7 @@ if __name__ == "__main__":
         "wedge-lid": to_print_lid(p, wedge_lid(p)),
         "gasket-tpu": test["test-gasket-tpu"],
     }
+    bay["roof-bin"] = to_print_bin(p, roof_bin(p))
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
     for name, mf in bay.items():
@@ -1001,6 +1105,13 @@ if __name__ == "__main__":
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
         root / "bay" / "plate-4-yoke-and-wedge.3mf"))
     print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
+    print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"])]], root / "bay" / "plate-7-roof-bin.3mf"))
+    prof, k = bin_profile(p)
+    w = p.wedge_wall
+    inner = prism_yz([(prof[0][0] + w, prof[0][1]), (prof[1][0] - w, prof[1][1]), (prof[2][0] - w, prof[2][1] + w),
+                      (k + w * math.sqrt(2) - prof[2][1] - w, prof[2][1] + w),
+                      (prof[0][0] + w, k + w * math.sqrt(2) - prof[0][0] - w)], -bin_half(p) + w, bin_half(p) - w)
+    print("roof bin holds %.0f cm3 to the brim" % (inner.volume() / 1000))
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
