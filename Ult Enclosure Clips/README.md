@@ -4,7 +4,7 @@ Clips that pull the two halves of a filament spool enclosure together between it
 
 The designer uses rubber bands. Here the clips are used with the TPU bands in [Ult Enclosure TPU Bands](../Ult%20Enclosure%20TPU%20Bands/), which were made for these clips.
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so `cad/*.3mf` and everything in `out/` are git-ignored and stay on the local disk. Nothing in the model is changed, and only this README is tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so everything in `out/` is git-ignored and stays on the local disk. Nothing in the model is changed, and only this README is tracked.
 
 ## The two plates
 
@@ -30,7 +30,7 @@ Every clip is assigned to filament 3, which the file has as eSUN PLA+ at 220 °C
 
 ## Local files
 
-- `cad/Ultimate+Enclosure+Clip+V3.3mf` the designer's print profile with both plates, as downloaded on 2026-12-17.
+- `out/Ultimate+Enclosure+Clip+V3.3mf` the designer's print profile with both plates, as downloaded on 2026-12-17.
 
 To get it again, download the print profile's 3MF from the model page ("Download 3MF").
 
