@@ -1,6 +1,6 @@
 # Ult Enclosure TPU Bands
 
-TPU bands that hold down the lid clips on a filament spool enclosure, in place of rubber bands. The model is ["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips) by MattT on MakerWorld. Each band is a 165 x 12 mm loop of 2 mm round cord with a thicker bar at one end.
+TPU bands that hold down the lid clips on a filament spool enclosure, in place of rubber bands. The clips are in [Ult Enclosure Clips](../Ult%20Enclosure%20Clips/). The model is ["TPU bands for GreenHaro's Ult enclosure clips"](https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips) by MattT on MakerWorld. Each band is a 165 x 12 mm loop of 2 mm round cord with a thicker bar at one end.
 
 ![Two bands crossed over the lid of a spool enclosure](pictures/IMG_2417.jpeg)
 
