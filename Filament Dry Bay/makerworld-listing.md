@@ -2,11 +2,13 @@
 
 Draft, not published. Written 2026-12-14 while the first full sleeve was printing. Items marked TO FILL IN wait on the finished bay: the humidity result, the photos, whether the stacking parts have been tried, and the category.
 
-TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps.
+TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps. The first ring (2.5 mm sleeve, 0.5 mm wall) was tried on 2026-12-17: it jammed in the bore, sat crooked, and had a seam knob on one side. The second has a 1.2 mm sleeve and a 0.45 mm wall, and the door's bore gained a 0.6 mm lead-in for the next door print. Slice the ring with the seam set to Random.
 
 TO FILL IN: the sleeve gained outside ribs on its side walls after the first full print bowed inward (about 20 cm3 more plastic, roughly 25 g). Every sleeve weight, time and total below is from the slice before the ribs and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
 
 TO FILL IN: the door gained a pocket for a snap-in filament sample plate on 2026-12-16 (about 3 cm3 less plastic). Neither the pocket nor the plate has been printed. `out/test-fit/test-sample-pocket-plate.3mf` is a 70 x 41.5 x 3 mm patch of the door to try the plate's fit and click on. `plate-2-door.3mf` is bare geometry again and needs its settings applied and a save from Bambu Studio, and so does the new `plate-6-filament-sample-plate.3mf`, which also needs slicing once to check it. The description below already describes the plate; take that out if it does not work.
+
+TO FILL IN: a second desiccant container, the roof bin, was added on 2026-12-17, with two ledges inside the sleeve's roof corners for it to slide on. Neither has been printed, so whether it lowers the humidity is not known yet. The description below already includes it; take it out if it does not earn its place. `plate-7-roof-bin.3mf` is bare geometry and needs its settings applied, a slice to check it, and a save from Bambu Studio. The totals for a whole bay do not include it.
 
 ## Title (44 characters, limit is 50)
 
@@ -25,6 +27,8 @@ I wanted filament storage that stays dry without bins, bags or screw lids, and t
 The door is hinged along the bottom and folds down flat in front of the bay. Two arms link it to a wedge sitting behind the spool. As the door opens, the wedge slides forward and rolls the spool out onto the door, where a stop on the handle catches it. Closing the door slides the wedge back.
 
 The wedge is also the desiccant container. It holds about 110 cm³, which is about 75 g of silica gel, behind vent slots that face the spool. Its lid clicks on, and the arms lift off its pins, so the wedge comes out for a refill without tools.
+
+A second container hangs under the roof at the back, in the corner above the spool. It is a bin of about 140 cm³, roughly 95 g of silica gel, with vent slots facing the spool and a solid lid that clicks on, so nothing spills if it is dropped. It slides along two ledges in the roof corners and drops over a small ridge when it is home. A finger behind the tab under its front edge lifts it over the ridge and pulls it out. It is optional. The ledges for it are part of every sleeve, so it can be added later. Print it for filaments that give off or take up a lot of moisture, such as TPU or nylon; PLA may do fine with the wedge alone.
 
 A round 42 mm hygrometer presses into the door, so the humidity reads from outside.
 
@@ -52,7 +56,7 @@ TO FILL IN: whether two bays have been stacked and locked in print. Until then t
 - 4 magnets, 6 x 2 mm discs
 - 1 round mini hygrometer, 42 mm body
 - 1.75 mm filament for the pins: one hinge pin about 97 mm long, two door pivot pins about 5 mm, two wedge pins about 14 mm
-- Silica gel beads, 2 mm or larger
+- Silica gel beads, 2 mm or larger: about 75 g for the wedge, and about 95 g more if you print the roof bin
 - A drop of superglue for the magnets
 
 **Printing**
@@ -63,6 +67,7 @@ Everything prints without supports on a 256 mm bed.
 - The door prints flat with its outer face on the plate.
 - The two arms are mirror images, marked left and right.
 - The sample plate prints flat with its lettering up, in whatever filament the bay holds. It is 1.6 mm thick and takes a few minutes.
+- The roof bin prints upside down, open rim on the plate, and its lid prints flat beside it.
 - The gasket prints flat in TPU. On the A1 that means feeding from the external spool, because the AMS lite does not take TPU.
 
 Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle. The grid of ribs on the outside of the side walls keeps those walls from pulling inward as the print cools.
@@ -77,7 +82,8 @@ Check that the slicer shows the thin walls of the sleeve as solid lines with no 
 6. Push a pin through each keeper wall on the wedge into the wedge body.
 7. Clip the arms onto the door pins and the wedge pins. The thinned end of each arm goes at the door, step facing the spool.
 8. Fill the wedge, click the lid on, and set it at the back of the bay.
-9. Tuck the lower edge of the sample plate into the bottom of the pocket on the door and press the top edge until it clicks. To take it out, hook a fingernail under its top edge at the notch.
+9. Fill the roof bin and click its lid on, front edge first. Slide it back along the ledges under the roof until it drops into place. Do this with the spool out.
+10. Tuck the lower edge of the sample plate into the bottom of the pocket on the door and press the top edge until it clicks. To take it out, hook a fingernail under its top edge at the notch.
 
 **Customizing the sample plate**
 
@@ -101,7 +107,7 @@ The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tr
 
 **Profile description**
 
-Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 50 min. A whole bay with the free-standing base is about 416 g and 16 h 40 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold.
+Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 258 g and 9 h 50 min. A whole bay with the free-standing base is about 416 g and 16 h 40 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold. Plate 7 is the optional roof bin in PLA.
 
 ## Print settings
 
@@ -149,6 +155,8 @@ All in `out/bay/`, one material per plate:
 - `plate-5-gasket-tpu.3mf` TPU 95A
 - `plate-6-filament-sample-plate.3mf` any filament. The customizer script at its default settings (PETG, SUNLU Gray, 240 / 70).
 - `cad/filament-sample-plate.scad`, uploaded as `Filament Sample Plate.scad`: the customizer for the sample plate. `cad/build_sample_plate.py` builds plate 6 and `filament-sample-plate.stl` from it.
+- `plate-7-roof-bin.3mf` PLA or PETG: the optional second desiccant container and its lid
+- `roof-bin.stl`, `roof-bin-lid.stl`
 - `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`
 
 The plate files carry geometry only, no printer or filament settings. Each needs its settings applied in Bambu Studio and saved before upload.
@@ -160,7 +168,7 @@ None yet; `pictures/` does not exist. Shots worth taking once the bay is assembl
 1. Closed bay from the front, hygrometer reading visible. Cover image.
 2. Door open with a spool rolled out against the stop.
 3. Half open from the side, showing the arms and wedge.
-4. The wedge out of the bay, filled, lid on.
+4. The wedge out of the bay, filled, lid on, and the roof bin beside it.
 5. Close-up of the gasket lip in the door.
 6. Close-up of an arm clipped onto its pin.
 7. The sleeve on the print bed, mouth up.

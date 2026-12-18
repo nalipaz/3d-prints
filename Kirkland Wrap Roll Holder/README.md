@@ -2,13 +2,15 @@
 
 End holders that mount a roll of wrap on a dispenser's rod. The model is parametric: give it the core and rod diameters and the hub, arms and flange size themselves. The defaults fit a Kirkland (Costco) cling wrap roll, which has a wider core than most rolls at 35.28 mm inside, on a 10 mm rod. These were made for a Jonakee bamboo wrap dispenser, whose listing gives 28 mm as the largest core it takes and whose own holders are too small to grip the Kirkland core. They grip the 10 mm rod with a split sleeve so they stay put, and hold the core with three curved spring arms. The dispenser is the Jonakee 15 inch model (Amazon ASIN B0F1KCL5MY): a bamboo box 17 x 3.5 x 3.5 inches with a stainless steel rod along its length and a plastic holder at each end of the roll. It was listed as unavailable on Amazon on 2026-12-15; the holders should work in any dispenser that carries the roll on a 10 mm rod, but the Jonakee is the only one tried. Prints flange down with no supports.
 
+MakerWorld: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder-for-any-core-and-rod
+
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
 - `out/previews/` renders, and `how-it-works.png`, a drawing of the roll and holders in the box
 - `pictures/` photos of the printed holders in the dispenser, and the two MakerWorld covers cut from one of them
 - `cad/how-it-works.svg` the source of that drawing. To make the picture, open it in Chrome at 1664 x 1248 and take a screenshot.
-- `makerworld-listing.md` the text for the MakerWorld listing
+- `makerworld-listing.md` the text of the MakerWorld listing
 - `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
 
