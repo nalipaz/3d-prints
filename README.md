@@ -7,7 +7,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [A1 Hygrometer Mount](A1%20Hygrometer%20Mount/) | Press-on frame for the Bambu A1 touchscreen with a tab that holds a round mini hygrometer |
 | Barber Pole | Private project, kept in its own repo and linked here as a git submodule (files not included) |
 | [AMS Lite Skadis Mount](AMS%20Lite%20Skadis%20Mount/) | Bracket that hangs an AMS Lite on an IKEA Skadis pegboard, by Westeros Designs on MakerWorld (model files not included) |
-| [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement battery door for a Vinca DCLA-0605 digital caliper (by IanB and WulffN on Printables, CC BY) |
+| [Caliper Battery Cover](Caliper%20Battery%20Cover/) | Replacement battery door for a Vinca DCLA-0605 digital caliper (by IanB on Printables, CC BY) |
 | [Capsule Filler](Capsule%20Filler/) | Funnel, pusher and round holder for filling size 00 capsules (remix, CC BY-NC-SA) |
 | [Filament Dry Bay](Filament%20Dry%20Bay/) | Sealed, stackable dry storage bay for filament |
 | [Parametric Funnel](Parametric%20Funnel/) | Vented funnel that seats in a round opening of any size, 6 to 60 mm |
