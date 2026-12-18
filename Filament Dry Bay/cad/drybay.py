@@ -97,6 +97,22 @@ class P:
     hygro_body: float = 12.0     # how deep the hygrometer reaches behind its bezel
     hygro_collar: float = 6.0    # collar round the bore on the inside, for a longer push fit
     hygro_collar_t: float = 2.0
+    hygro_body_d: float = 41.35  # measured body of the round hygrometer; the bore leaves 0.5 mm of air all round it
+    hygro_bezel_d: float = 45.35 # measured front bezel
+    hseal_flange_t: float = 0.6  # TPU seal ring: flat flange squeezed between the bezel and the door's face
+    hseal_wall: float = 0.45     # ... and a one-line sleeve that fills the air gap round the body
+    hseal_h: float = 1.2         # how far that sleeve reaches into the bore. At 2.5 mm with a 0.5 wall it jammed and sat crooked
+    hseal_grip: float = 0.1      # the ring's hole is this much smaller than the body, so it stretches on
+    hygro_lead: float = 0.6      # 45 degree lead-in round the mouth of the bore, for the seal's sleeve to wedge into
+    # filament sample plate: snaps into a pocket in the door's outer face, in front of the ramp where
+    # the door is thickest. The plate itself is cad/filament-sample-plate.scad; these numbers match it.
+    sample_w: float = 60.0       # pocket width
+    sample_h: float = 28.0       # pocket height
+    sample_z0: float = 8.0       # pocket's lower edge above the bay floor
+    sample_t: float = 1.6        # plate thickness
+    sample_sag: float = 0.2      # the pocket is this much deeper than the plate: its floor prints as a bridge and sags
+    sample_lip: float = 0.45     # lip along the pocket's upper edge that the plate's two spring fingers click behind
+    sample_nail: float = 12.0    # width of the fingernail scoop above the pocket
     spool_recess: float = 12.0   # a full spool's filament sits at least this far below the flange rims
     spool_flange_t: float = 3.5
 
@@ -137,6 +153,21 @@ class P:
     vent_seg: float = 10.0       # longest slot on the sloped face; this puts one tie halfway up the lower slots
     vent_tie: float = 1.6        # solid tie across the face between one row of slots and the next
     vent_band: tuple = (24.0, 35.0)   # the face stays solid here, where the spool's rims press on it
+
+    # ---- roof bin: a second desiccant container hanging under the roof at the back, above the spool.
+    # It is open at the top and slides along two ledges in the sleeve's roof corners.
+    bin_spool_clear: float = 3.0  # its sloped face stands this far off the largest spool resting on the door (1.5 off one against the wedge)
+    bin_back_clear: float = 1.0
+    bin_rim_gap: float = 0.7      # lid to roof: lets the bin lift over the detent
+    bin_lid_t: float = 1.2        # its lid is a flat plate this thick on top of the rim
+    bin_flange_t: float = 2.0     # the flanges along its top edges that ride on the ledges
+    bin_side_clear: float = 0.4
+    bin_ledge_w: float = 2.6      # ledges in the roof corners, where the roof holds the side walls straight
+    bin_ledge_t: float = 1.6
+    bin_front: float = 4.0        # height of the upright front wall left by cutting off the knife edge
+    bin_bottom: float = 6.0       # width of the flat bottom left the same way
+    bin_tab: float = 6.0          # finger tab hanging below the front wall
+    bin_detent: float = 0.5       # ridge on each ledge that the bin drops over when it is home
 
     # ---- stacking
     col_gap: float = 0.3         # air gap between neighbouring flanges
@@ -368,6 +399,8 @@ def sleeve(p: P, depth=None):
     for c in cuts:
         s -= c
     s -= prism_xz(cavity_cs, -30, p.inner_d)
+    if depth is None:
+        s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
     for sx in (-1, 1):
         s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
@@ -618,6 +651,18 @@ def door(p: P):
     # hygrometer: pushed in from the front, sensing the bay through the open back of the bore
     d += cyl_y(p.hygro_bore + 2 * p.hygro_collar_t, yp - 0.01, yi + p.hygro_collar, 0, p.hygro_z)
     d -= cyl_y(p.hygro_bore, yo - 1, yi + 30, 0, p.hygro_z)
+    d -= _tf(Manifold.cylinder(p.hygro_lead + 0.01, p.hygro_bore / 2 + p.hygro_lead + 0.01, p.hygro_bore / 2, circular_segments=180),
+             [[1, 0, 0, 0], [0, 0, 1, yo - 0.01], [0, -1, 0, p.hygro_z]])
+    # Sample plate pocket. The lower edge is undercut at 45 degrees and takes the plate's bevelled toe;
+    # the upper edge has a small lip at the face that the plate's spring fingers click behind. With the
+    # door printed face down both are shapes that only step back as they rise, so neither needs support.
+    D = p.sample_t + p.sample_sag
+    zb, zt, lp = p.sample_z0, p.sample_z0 + p.sample_h, p.sample_lip
+    d -= prism_yz([(yo - 1, zb), (yo, zb), (yo + D, zb - D), (yo + D, zt), (yo + 0.4 + lp, zt),
+                   (yo + 0.4, zt - lp), (yo - 1, zt - lp)], -p.sample_w / 2, p.sample_w / 2)
+    # fingernail scoop above the middle of the pocket: as deep as the pocket, sloping out to the face
+    d -= prism_yz([(yo - 1, zt - lp - 0.01), (yo + D, zt - lp - 0.01), (yo + D, zt + 3.0), (yo, zt + 3.0 + D),
+                   (yo - 1, zt + 3.0 + D)], -p.sample_nail / 2, p.sample_nail / 2)
     # gasket groove
     d -= prism_xz(gasket_path(p, p.groove_w / 2), yi - p.groove_depth, yi + 1)
     # yoke arm pivots: a filament pin goes in through the rib, through the arm, into the pull box
@@ -665,6 +710,15 @@ def gasket(p: P):
     lip = [prism_xz(gasket_path(p, half, p.lip_root + (i + 0.5) * dy), y0 + i * dy - 0.01, y0 + (i + 1) * dy)
            for i in range(n)]
     return base + union(lip)
+
+
+def hygro_seal(p: P):
+    """TPU ring for the hygrometer, in print position: flange on the bed, sleeve standing up.
+    Stretch it over the body up to the bezel, then push the hygrometer into the door."""
+    ri = (p.hygro_body_d - p.hseal_grip) / 2
+    flange = Manifold.cylinder(p.hseal_flange_t, p.hygro_bezel_d / 2, circular_segments=180)
+    sleeve_ = Manifold.cylinder(p.hseal_flange_t + p.hseal_h, ri + p.hseal_wall, circular_segments=180)
+    return flange + sleeve_ - Manifold.cylinder(20, ri, circular_segments=180).translate([0, 0, -1])
 
 
 # ------------------------------------------------------------------ yoke
@@ -799,6 +853,126 @@ def wedge(p: P):
     return m
 
 
+def bin_profile(p: P):
+    """(Y, Z) outline of the roof bin and k, where its sloped face is the plane Z = k - Y: the
+    mirror image of the wedge's face, just above the largest spool resting against the door."""
+    R = p.spool_d_max / 2
+    yc, zc = -p.door_gap + R, R
+    k = yc + zc + math.sqrt(2) * (R + p.bin_spool_clear)
+    top, back = p.inner_h - p.bin_rim_gap - p.bin_lid_t, p.inner_d - p.bin_back_clear
+    yf = k - top + p.bin_front             # upright front wall
+    zb = k - back + p.bin_bottom           # flat bottom
+    return [(yf, top), (back, top), (back, zb), (k - zb, zb), (yf, k - yf)], k
+
+
+def bin_half(p: P):
+    """Half width of the roof bin's body; the flanges stand out from it over the ledges."""
+    return p.inner_w / 2 - p.bin_ledge_w - 0.5
+
+
+def bin_ledges(p: P, y_end):
+    """Two ledges in the sleeve's roof corners. They run front to back, so with the sleeve printed
+    mouth up they are plain upright strips on the side walls."""
+    prof, k = bin_profile(p)
+    W, lt = p.inner_w, p.bin_ledge_t
+    z1 = prof[0][1] - p.bin_flange_t
+    y0 = prof[0][0] - 3.0
+    yr = prof[0][0] + 6.0                  # detent ridge, ramped both ways
+    d = p.bin_detent
+    parts = []
+    for sx in (-1, 1):
+        a, b = sorted((sx * (W / 2 - p.bin_ledge_w), sx * (W / 2 + 0.01)))
+        parts.append(box(a, b, y0, y_end, z1 - lt, z1))
+        parts.append(prism_yz([(yr - 0.5 - d, z1 - 0.01), (yr - 0.5, z1 + d), (yr + 0.5, z1 + d), (yr + 0.5 + d, z1 - 0.01)], a, b))
+    return parts
+
+
+def roof_bin(p: P):
+    """Second desiccant container, for the back corner under the roof. Fill it, click its lid on,
+    then slide it back along the ledges until it drops over the detents; hook a finger behind the
+    tab under its front edge to pull it out."""
+    prof, k = bin_profile(p)
+    hx, w = bin_half(p), p.wedge_wall
+    top, back = prof[0][1], prof[1][0]
+    yf, zb = prof[0][0], prof[2][1]
+    kin = k + w * math.sqrt(2)             # inner side of the sloped wall
+    m = prism_yz(prof, -hx, hx)
+    m -= prism_yz([(yf + w, top + 1), (back - w, top + 1), (back - w, zb + w), (kin - zb - w, zb + w), (yf + w, kin - yf - w)],
+                  -hx + w, hx - w)
+    xo, ft = p.inner_w / 2 - p.bin_side_clear, p.bin_flange_t
+    zf = top - ft
+    yr = yf + 6.0
+    c = 0.15
+    for sx in (-1, 1):
+        # flange, its top outer corner cut back to clear the sleeve's rounded roof corner
+        pts = [(hx - 0.01, top), (xo - 1.4, top), (xo, top - 1.4), (xo, zf), (hx - 0.01, zf)]
+        pts = [(sx * x, z) for x, z in pts]
+        if sx > 0:
+            pts = pts[::-1]
+        fl = prism_xz(CrossSection([pts]), yf, back)
+        a, b = sorted((sx * (hx - 0.02), sx * (xo + 0.1)))
+        d = p.bin_detent + c
+        fl -= prism_yz([(yr - 0.5 - c - d, zf - 0.01), (yr - 0.5 - c, zf + d), (yr + 0.5 + c, zf + d), (yr + 0.5 + c + d, zf - 0.01)], a, b)
+        # the rear end is bevelled underneath so it rides up over the detent on the way in
+        fl -= prism_yz([(back - 1.0, zf - 0.01), (back + 0.01, zf - 0.01), (back + 0.01, zf + 1.0)], a, b)
+        m += fl
+    # finger tab under the front wall
+    m += box(-15.0, 15.0, yf, yf + 1.2, top - p.bin_front - p.bin_tab, top - p.bin_front + 0.01)
+    # vents: slots running up the sloped face, as on the wedge
+    s_, pitch = p.vent_slot, p.vent_slot + p.vent_bar
+    n = int((2 * (hx - 4.0) + p.vent_bar) // pitch)
+    x0 = -(n * pitch - p.vent_bar) / 2
+    za, z_end = zb + 3.0, top - p.bin_front - 3.0
+    nr = max(1, round((z_end - za + p.vent_tie) / (p.vent_seg + p.vent_tie)))
+    seg = (z_end - za - (nr - 1) * p.vent_tie) / nr
+    cuts = []
+    for j in range(nr):
+        z0 = za + j * (seg + p.vent_tie)
+        z1 = z0 + seg
+        slab = [(k - z0 - 0.3, z0), (kin - z0 + 0.3, z0), (kin - z1 + 0.3, z1), (k - z1 - 0.3, z1)]
+        cuts += [prism_yz(slab, x0 + i * pitch, x0 + i * pitch + s_) for i in range(n)]
+    m = m - union(cuts)
+    # lid catches: a ridge inside the front wall and one inside the back wall, 45 degrees on both
+    # faces so they print either way up, and a notch in the back wall to get a fingernail under the lid
+    sn, hw = p.lid_snap, p.lid_snap_w / 2
+    for yw, sg in ((yf + w, 1), (back - w, -1)):
+        m += prism_yz([(yw - sg * 0.01, top - 0.2), (yw + sg * sn, top - 0.2 - sn), (yw + sg * sn, top - 0.4 - sn),
+                       (yw - sg * 0.01, top - 0.4 - 2 * sn)], -hw, hw)
+    m -= box(hw + 5.0, hw + 17.0, back - w - 0.01, back + 0.01, top - 1.6, top + 1)
+    return m
+
+
+def bin_lid(p: P):
+    """Lid for the roof bin: a solid plate on the rim with a skirt inside it. A bump on the front of
+    the skirt hooks under the front ridge; one on the back clicks under the back ridge."""
+    prof, k = bin_profile(p)
+    hx, w = bin_half(p), p.wedge_wall
+    top, back, yf = prof[0][1], prof[1][0], prof[0][0]
+    c, g, b = 0.25, p.lid_snap_gap, p.lid_bump
+    sy0, sy1 = yf + w + g, back - w - g
+    m = box(-hx, hx, yf, back, top, top + p.bin_lid_t)
+    m += box(-hx + w + c, hx - w - c, sy0, sy1, top - 3.0, top + 0.01) \
+        - box(-hx + w + c + 1.2, hx - w - c - 1.2, sy0 + 1.2, sy1 - 1.2, top - 4.0, top + 0.02)
+    zb = top + g - 0.4 - 2 * p.lid_snap - 0.15     # 0.15 mm under the ridge's sloped underside when seated
+    hw = p.lid_snap_w / 2 - 2.0
+    for ys, sg in ((sy0, -1), (sy1, 1)):
+        m += prism_yz([(ys - sg * 0.01, zb), (ys + sg * b, zb - b), (ys + sg * b, zb - b - 0.25),
+                       (ys - sg * 0.01, zb - 2 * b - 0.25)], -hw, hw)
+    return m
+
+
+def to_print_bin_lid(p: P, m):
+    """Plate down, skirt up."""
+    top = bin_profile(p)[0][0][1] + p.bin_lid_t
+    return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, top]])
+
+
+def to_print_bin(p: P, m):
+    """Upside down: the open rim and its flanges on the bed, the sloped face leaning inward."""
+    top = bin_profile(p)[0][0][1]
+    return _tf(m, [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, top]])
+
+
 def wedge_lid(p: P):
     """Vented lid: a plate that rests on the wedge's flat top with a skirt that drops inside."""
     prof, k = wedge_profile(p)
@@ -927,8 +1101,19 @@ if __name__ == "__main__":
     # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
     cut = p.wedge_h - 7.0
     test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
+    test["hygrometer-seal-tpu"] = hygro_seal(p)
+    # sample pocket test: the patch of door round the pocket, 3 mm thick, to try a sample plate's fit
+    # and click without printing a door
+    yo = -(p.door_gap + p.door_t)
+    patch = door(p) ^ box(-p.sample_w / 2 - 5, p.sample_w / 2 + 5, yo, yo + 3.0, p.sample_z0 - 4.5, p.sample_z0 + p.sample_h + 9)
+    test["test-sample-pocket"] = to_print_flat(patch, yo)
     for name, mf in test.items():
         save_stl(mf, root / "test-fit" / f"{name}.stl")
+    plate([[("test-sample-pocket", test["test-sample-pocket"])]], root / "test-fit" / "test-sample-pocket-plate.3mf")
+    print("sample pocket test piece:", size(test["test-sample-pocket"]), "mm")
+    plate([[("hygrometer-seal-tpu", test["hygrometer-seal-tpu"])]], root / "test-fit" / "test-hygrometer-seal-tpu-plate.3mf")
+    print("hygrometer seal:", size(test["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
+          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
     plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
@@ -943,6 +1128,8 @@ if __name__ == "__main__":
         "wedge-lid": to_print_lid(p, wedge_lid(p)),
         "gasket-tpu": test["test-gasket-tpu"],
     }
+    bay["roof-bin"] = to_print_bin(p, roof_bin(p))
+    bay["roof-bin-lid"] = to_print_bin_lid(p, bin_lid(p))
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
     for name, mf in bay.items():
@@ -956,6 +1143,13 @@ if __name__ == "__main__":
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
         root / "bay" / "plate-4-yoke-and-wedge.3mf"))
     print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
+    print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])]], root / "bay" / "plate-7-roof-bin.3mf"))
+    prof, k = bin_profile(p)
+    w = p.wedge_wall
+    inner = prism_yz([(prof[0][0] + w, prof[0][1]), (prof[1][0] - w, prof[1][1]), (prof[2][0] - w, prof[2][1] + w),
+                      (k + w * math.sqrt(2) - prof[2][1] - w, prof[2][1] + w),
+                      (prof[0][0] + w, k + w * math.sqrt(2) - prof[0][0] - w)], -bin_half(p) + w, bin_half(p) - w)
+    print("roof bin holds %.0f cm3 to the brim" % (inner.volume() / 1000))
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")

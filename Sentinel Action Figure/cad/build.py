@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the eased Sentinel 3MF from ELANTRA's original.
 
-Reads cad/MAKA.3mf (the print profile as downloaded from MakerWorld, not kept
-in git) and writes out/sentinel-eased-sleeves.3mf. Only the two elbow sleeves
+Reads cad/original/MAKA.3mf (the print profile as downloaded from MakerWorld,
+kept in the private submodule) and writes out/sentinel-eased-sleeves.3mf. Only the two elbow sleeves
 change: the slot the upper-arm bar slides through is opened up, because the
 original has no clearance on its long side. Everything else in the project,
 plates and print settings included, is copied through untouched.
@@ -25,7 +25,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / "MAKA.3mf"
+SRC = HERE / "original" / "MAKA.3mf"
 OUT = HERE.parent / "out" / "sentinel-eased-sleeves.3mf"
 TEST_OUT = HERE.parent / "out" / "sentinel-arm-test.3mf"
 

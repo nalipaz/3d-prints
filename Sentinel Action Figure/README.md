@@ -2,7 +2,7 @@
 
 A fit fix for ["SENTINEL Action Figure - Easy Assembly No Support"](https://makerworld.com/en/models/3385759-sentinel-action-figure-easy-assembly-no-support) by ELANTRA on MakerWorld, printed as a gift.
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow sharing it elsewhere, so `cad/MAKA.3mf` and everything in `out/` are git-ignored and stay on the local disk. Only the build script and this README are tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow sharing it elsewhere, so they are kept in a private repo, linked here as the git submodule `private/`. `cad/original` and `out` in this folder are links into it, and lead nowhere for anyone without access to that repo. Only the build script and this README are in this repository.
 
 MakerWorld remix page: not shared yet. Add the link here once it is.
 
@@ -26,7 +26,7 @@ Not printed yet, so the new fit is untested.
 
 ## Build
 
-Download the print profile's 3MF from the model page ("Download 3MF"), save it as `cad/MAKA.3mf`, then:
+Download the print profile's 3MF from the model page ("Download 3MF"), save it as `cad/original/MAKA.3mf`, then:
 
 ```bash
 python3 -m venv .venv
@@ -38,6 +38,8 @@ This writes two files:
 
 - `out/sentinel-eased-sleeves.3mf`: the whole figure.
 - `out/sentinel-arm-test.3mf`: one arm only, to check the fit before printing the figure. Plate 1 has the skeleton parts (PETG): one upper-arm bar, forearm bone, elbow clip and hand. Plate 2 has the armor (PLA): both elbow sleeves, both shoulder armors (the two copies are mirror images) and one wrist armor.
+
+The copies of both files kept in the private repo were saved again from Bambu Studio 2.9.2 on 2026-12-14 and 2026-12-15, so they are not the script's raw output. Running `build.py` writes over them.
 
 The assembly guide PDF is inside the downloaded 3MF, under `Auxiliaries/Assembly Guide/`.
 
