@@ -43,7 +43,7 @@ On upload MakerWorld warns that the machine G-code was changed and that it will 
 
 ## Comment on the model page
 
-Not posted as of 2026-12-17; the model page shows no reviews or comments yet.
+Posted 2026-12-18 as a comment, not a rating, so the original profile's score is left alone. The text is as below, with three photos attached in this order: `IMG_2417.jpeg`, `IMG_2411.jpeg`, `IMG_2418.jpeg`.
 
 Thanks for these, they work well on my enclosure. On my first try they didn't stick to the plate, and it turned out the cords sit about 0.5 mm above the bed in the profile, so only the thick end touches. I uploaded a print profile with 0.7 mm trimmed off the bottom so the bands print flat from the first layer. It printed cleanly for me in TPU 95A on an A1, no supports or brim.
 
