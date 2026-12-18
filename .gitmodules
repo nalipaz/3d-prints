@@ -1,0 +1,6 @@
+[submodule "Barber Pole"]
+	path = Barber Pole
+	url = git@github.com:nalipaz/barber-pole.git
+[submodule "private"]
+	path = private
+	url = git@github.com:nalipaz/3d-prints-private.git

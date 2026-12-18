@@ -1,0 +1,125 @@
+# MakerWorld listing: Kirkland Wrap Roll Holder
+
+Live listing: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder-for-any-core-and-rod
+
+Published 2026-12-16. Checked against the live page the same day: the title, description, profile name, profile description, license and model files match this file, and the tags, category and photo order below are copied from the page. The page has both covers and the customizer. The drawing `out/previews/how-it-works.png` is not on the page.
+
+`cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
+
+## Title (48 characters, limit is 50)
+
+Parametric Wrap Roll Holder for Any Core and Rod
+
+## Summary
+
+End holders that mount a roll of wrap on a dispenser's rod. Enter the inside diameter of your roll's core and the diameter of your rod, and the customizer sizes the holder to match. The default fits a Kirkland (Costco) cling wrap roll, which has a wider core than most at 35.28 mm, on a 10 mm rod.
+
+## Description
+
+Kirkland cling wrap from Costco comes on a wider tube than most rolls: the core measures 35.28 mm inside. Wrap dispensers that carry the roll on a rod are usually made for smaller cores. Mine is a Jonakee bamboo dispenser for 15 inch rolls: a box 17 x 3.5 x 3.5 inches with a stainless steel rod, 10 mm across, running its length. The roll sits on the rod between two plastic end holders. Its listing gives 28 mm as the largest core it takes. Its holders sit loose in the Kirkland core, so the roll wobbles and does not turn with the rod.
+
+These holders replace them, and they need no other parts. Spring arms press against the inside of the core, and a split sleeve grips the rod. The model is parametric, so it is not limited to this roll and this rod: measure yours and enter the two numbers.
+
+**How it holds the roll**
+
+Three curved arms spring outward from the hub. Relaxed, their tips sit 2.6 mm wider than the core, so pushing the roll on squeezes each arm in by 1.3 mm and the arms push back. The top of each arm is tapered so the core slides on.
+
+The arms are printed lying in the layer plane. Every layer runs the whole length of an arm, so the arm bends without splitting.
+
+**How it holds the rod**
+
+Inside the hub is a sleeve split into four fingers. The hole is 0.3 mm larger than the rod at the flange and narrows to 0.6 mm smaller than the rod at the fingers, so they spring open around the rod and keep the holder from sliding. For a 10 mm rod that is 10.3 mm narrowing to 9.4 mm. Push the rod in from the flange side.
+
+**What you can change**
+
+The two numbers you have to enter:
+
+- Core diameter, 25 to 60 mm. Measure the inside of your roll's cardboard core.
+- Rod diameter, 6 to 16 mm.
+
+The hub, arm thickness and flange size themselves from those two. A bigger roll gets a wider hub and thicker arms, so large and small holders grip about as hard. Anything set to 0 is automatic, and you can override it:
+
+- Squeeze. Raise it if the roll slips, lower it if the roll is hard to push on.
+- Rod grip. Raise it if the holder slides on the rod.
+- Number of arms, arm thickness and arm height.
+- Hub diameter, flange diameter, overall length and how many holders are on the plate.
+
+A thick rod leaves no room for the arms in a small core. If that happens the customizer shows a message with the smallest core that works, in place of the part. A 16 mm rod needs a core of at least 30.5 mm.
+
+The Jonakee holder has two key slots beside the rod hole. They are left out here because a round rod does not use them. Set the key slot width to 5.2 to bring them back.
+
+**Printing**
+
+Print flange down with no supports. Use PETG. The arms stay squeezed for as long as a roll is on, and PLA slowly relaxes under a steady load.
+
+I printed a pair at the default size with a squeeze of 1 mm, for the Kirkland roll on a 10 mm rod. They held the rod well and held the roll, but I wanted the roll a little tighter, so the default is now 1.3 mm. I have not printed that setting yet. If your roll is too tight or too loose, change the squeeze by 0.2 or 0.3 mm and print again.
+
+The other sizes are scaled from that one and I have not printed them, so if you make one, a comment saying how it fit would help.
+
+**Source**
+
+The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/Kirkland%20Wrap%20Roll%20Holder
+
+## Print profile
+
+**Profile name**
+
+0.2mm layer, 2 walls, PETG, no supports, pair
+
+**Profile description**
+
+Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.
+
+## Print settings
+
+- Printer: Bambu Lab A1, 0.4 mm nozzle
+- Plate: Textured PEI
+- Filament: Sunlu PETG, 14.78 g for the pair
+- Print time: 56 min 35 s
+- Layer height: 0.2 mm
+- Walls: 2
+- Infill: 15%
+- Supports: none
+- Orientation: flange down
+
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed from this profile on the A1 in gray Sunlu PETG, with the squeeze at 1 mm.
+
+## Tags
+
+kirkland, costco, cling wrap, plastic wrap, stretch wrap, wrap dispenser, roll holder, 10mm rod, jonakee, kitchen, replacement part, parametric, customizable, openscad, no supports
+
+## Category
+
+Household > Other House Models
+
+## License
+
+CC BY-NC-SA 4.0
+
+## Model files
+
+- `out/roll-holder-35mm.3mf` the print profile
+- `cad/roll_holder.scad` for the Parametric Model Maker
+- `out/roll-holder-35mm.stl`
+
+## Covers and pictures
+
+Both covers are cut from `pictures/IMG_2397.jpeg` and are in `pictures/`:
+
+- `cover-4x3.jpeg` the 4:3 cover, 2000 x 1500
+- `cover-3x4.jpeg` the 3:4 cover, 1500 x 2000
+
+Photos in `pictures/`, in the order they are on the page, after the cover. The printed holders are gray PETG, printed with the squeeze at 1 mm.
+
+1. `IMG_2397.jpeg` a holder on the rod, pushed into the end of the Kirkland roll, in the open box
+2. `IMG_2396.jpeg` the printed holder next to the dispenser's own holder
+3. `IMG_2394.jpeg` a holder on the rod before the roll is pushed over it
+4. `IMG_2395.jpeg` the roll on the rod with a holder seated in its end, seen from the flange side
+5. `IMG_2392.jpeg` the closed dispenser from the front
+6. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
+
+`out/previews/how-it-works.png` has not been uploaded. It would go after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
+
+Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
+
+The photos are stored sideways with a rotation tag, the way the phone saved them. If MakerWorld shows one on its side, rotate it there. The covers have the rotation applied.

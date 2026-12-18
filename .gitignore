@@ -20,9 +20,21 @@ result.json
 /*
 !/*/
 !/.gitignore
+!/.gitmodules
 !/README.md
 !/LICENSE.md
 !/CLAUDE.md
 
-# Third-party models whose license does not allow redistribution; kept locally only
-/AMS Lite Skadis Mount/out/*.3mf
+# Files we may not redistribute live in the private submodule at private/, and
+# the project folders hold links into it (see CLAUDE.md). The links are tracked.
+# These lines match real folders only, not links: if a link is ever replaced by
+# a real folder, its contents are still kept out of this public repo.
+/Sentinel Action Figure/cad/original/
+/Sentinel Action Figure/out/
+/AMS Lite Skadis Mount/cad/original/
+/AMS Lite Skadis Mount/out/
+/Interchangeable Scraper/out/
+/Ult Enclosure Clips/out/
+/Ult Enclosure TPU Bands/cad/original/
+/Ult Enclosure TPU Bands/out/
+/Ult Enclosure TPU Gaskets/out/

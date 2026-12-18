@@ -1,28 +1,19 @@
 # AMS Lite Skadis Mount
 
-Two-piece bracket that hangs a Bambu Lab AMS lite on an IKEA Skådis pegboard. Someone else's model, not changed here:
-["AMS Lite wall mount for IKEA Skadis pegboard"](https://makerworld.com/en/models/722370-ams-lite-wall-mount-for-ikea-skadis-pegboard) by Westeros Designs on MakerWorld.
+A bracket that hangs a Bambu Lab AMS Lite on an IKEA Skadis pegboard. The model is ["AMS Lite wall mount for IKEA Skadis pegboard"](https://makerworld.com/en/models/722370-ams-lite-wall-mount-for-ikea-skadis-pegboard) by Westeros Designs on MakerWorld. It prints in two pieces that line up on pins.
 
-## The model file is not in this repository
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow sharing it elsewhere, so they are kept in a private repo, linked here as the git submodule `private/`. `cad/original` and `out` in this folder are links into it, and lead nowhere for anyone without access to that repo. Only this README is in this repository.
 
-The model is under MakerWorld's Standard Digital File License, which does not allow sharing or
-re-hosting the file. Download it from the link above and save it as
-`out/ams-lite-skadis-mount.3mf`; that path is git-ignored.
+MakerWorld remix page: none. This has not been shared as a remix.
 
-## Printing
+## Private files
 
-The designer's profile ("0.2mm layer, 3 walls, 15% infill") is a Bambu Studio project for the A1
-with a 0.4 mm nozzle and Generic PETG:
+- `cad/original/ams-lite-skadis-mount.3mf` the designer's print profile as downloaded, unchanged (last saved by the designer in Bambu Studio 1.10.1).
+- `out/ams-lite-skadis-mount.3mf` the designer's print profile ("0.2mm layer, 3 walls, 15% infill"), saved again from Bambu Studio 2.9.2 on 2026-12-12. Compared with the download, both pieces are turned to a different side on the plate and the printer and filament settings are the ones Bambu Studio wrote on saving. The shapes are the designer's, unchanged.
+- `out/Body1.stl`, `out/Body1(1).stl` two meshes saved the same day. Where they came from is not recorded.
 
-- Both halves lie flat on one plate, each about 177 x 140 mm and about 20 mm tall
-- 0.2 mm layers, 3 walls, 4 top and 4 bottom layers, 15% infill, with a modifier that raises a strip of each half to 50%
-- Tree supports on, auto brim
-- About 173 g of filament and 5.5 to 7 hours
+To get the files again, download the print profile's 3MF from the model page ("Download 3MF").
 
-The halves line up on guide pins and can be glued, though the designer says that is optional.
-The AMS lite fastens to the bracket with the four screws that came with it. No other hardware.
+## Credit and license
 
-The AMS lite's cable may not reach the printer from the wall. The designer suggests mounting the
-unit upside down, or adding a 4-pin Molex Micro-Fit extension cable (about 30 cm).
-
-Not printed here yet.
+Design by Westeros Designs, under MakerWorld's Standard Digital File License.

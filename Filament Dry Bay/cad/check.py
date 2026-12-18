@@ -111,6 +111,36 @@ print("\nfull sleeve: door/sleeve overlap closed %.3f" % overlap(d, full))
 print("closed: 203 mm spool vs wedge %.3f, vs door %.3f" % (overlap(spool, wd + lid), overlap(real_spool(R + 0.5, R), d)))
 
 
+# ---- roof bin: the second desiccant container on its ledges under the roof
+from drybay import roof_bin, bin_profile, bin_lid, _tf
+rbody, rlid = roof_bin(p), bin_lid(p)
+print("roof bin lid seated: overlap with the bin %.4f mm3; lifted straight up 0.4 mm it collides %.2f mm3 (> 0 means the catches hold)"
+      % (overlap(rbody, rlid), overlap(rbody, rlid.translate([0, 0, 0.4]))))
+rbin = rbody + rlid
+print("roof bin seated: overlap with the sleeve %.4f mm3, with the wedge and lid %.4f" % (overlap(rbin, full), overlap(rbin, wd + lid)))
+# spools of every size, as far back as the wedge lets them go, and the largest against the door
+worst_b, gap_min = 0.0, 1e9
+(_, _), kb = bin_profile(p)[0][:2], bin_profile(p)[1]
+from drybay import wedge_profile
+kw = wedge_profile(p)[1]
+for dia in (160, 180, 195, 200, 203):
+    r = dia / 2
+    for yc_ in (-p.door_gap + r, kw + r - _m.sqrt(2) * r):       # against the door, against the wedge's face
+        worst_b = max(worst_b, overlap(cyl_x(dia, -34, 34, yc_, r), rbin))
+        gap_min = min(gap_min, (kb - yc_ - r) / _m.sqrt(2) - r)
+print("roof bin vs spools of 160 to 203 mm, against the door and against the wedge: worst overlap %.3f mm3, "
+      "smallest gap to its sloped face %.1f mm" % (worst_b, gap_min))
+# sliding it in along the ledges: it rides 0.5 mm high over the detents until it drops in at home
+worst_in = max(overlap(rbin.translate([0, -dy, p.bin_detent + 0.05 if dy > 0.6 else 0.0]), full) for dy in
+               [0.0] + [0.7 + i * 2.0 for i in range(40)])
+print("roof bin sliding in from 80 mm out, lifted over the detents: worst overlap %.4f mm3" % worst_in)
+print("roof bin pulled 1 mm forward without lifting: collides %.2f mm3 (> 0 means the detents hold it)"
+      % overlap(rbin.translate([0, -1.0, 0]), full))
+bb_ = rbin.bounding_box()
+print("roof bin with its lid spans Y %.1f to %.1f, Z %.1f to %.1f; the lid is %.1f mm under the roof"
+      % (bb_[1], bb_[4], bb_[2], bb_[5], p.inner_h - bb_[5]))
+
+
 def yoke(deg):
     a, b, shift = yoke_at(p, deg)
     arms = arm(p, a, b, 1) + arm(p, a, b, -1)
@@ -126,7 +156,8 @@ for ang in steps:
     arms, w_now, shift = yoke(ang)
     for name, v in (("arm/sleeve", overlap(arms, full)), ("arm/door", overlap(arms, dr)),
                     ("arm/wedge", overlap(arms, w_now)), ("wedge/sleeve", overlap(w_now, full)),
-                    ("wedge/door", overlap(w_now, dr)), ("door/sleeve", overlap(dr, full))):
+                    ("wedge/door", overlap(w_now, dr)), ("door/sleeve", overlap(dr, full)),
+                    ("bin/arm", overlap(rbin, arms)), ("bin/wedge", overlap(rbin, w_now)), ("bin/door", overlap(rbin, dr))):
         worst[name] = max(worst.get(name, 0), v)
 print("yoke swing 0 to %.1f degrees, worst overlaps (mm3):" % end, {k: round(v, 3) for k, v in worst.items()})
 # the spool between wedge and door: the wedge must never push it into the door. While its centre is
@@ -172,7 +203,7 @@ print("stacked: worst door-swing overlap with neighbours %.3f" % w2)
 # fitting a bay: set it down lock_slide behind its place, beside its left neighbour and onto the
 # bay below, then push it forward until the bump snaps into the foot
 S = p.lock_slide
-w3 = max(overlap(unit.translate([0, S, h]), below + left) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0))
+w3 = max(overlap(unit.translate([0, S, h]), below + left) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0, 15.0))
 print("setting down %.0f mm back: worst overlap on the way down %.3f" % (S, w3))
 slide = [(sy, overlap(unit.translate([0, sy, 0]), below + left)) for sy in np.arange(S, 5.99, -1.0)]
 print("sliding forward from %.0f to 6 mm: worst overlap %.3f" % (S, max(v for _, v in slide)))
@@ -267,14 +298,53 @@ def render(parts, path, elev, azim, title, px=1000):
     fig.savefig(path, bbox_inches="tight"); plt.close(fig)
 
 
+# ---- filament sample plate in its pocket (the plate comes from cad/filament-sample-plate.scad)
+sample_stl = Path(__file__).resolve().parent.parent / "out" / "bay" / "filament-sample-plate.stl"
+sample = None
+if sample_stl.exists():
+    from build_sample_plate import load
+    from drybay import _tf
+    yo_s = -(p.door_gap + p.door_t)
+    # the script centres the plate on the bed: undo that, then stand it in the door, lettering outward
+    flat = load(sample_stl).translate([0, p.sample_h / 2 - p.sample_t / 2, 0])
+    def seated(back=0.0, up=0.0):
+        return _tf(flat, [[1, 0, 0, 0], [0, 0, -1, yo_s + p.sample_t + back], [0, 1, 0, p.sample_z0 + up]])
+    sample = seated()
+    print("\nsample plate seated flush: overlap with the door %.4f mm3" % overlap(sample, d))
+    print("sample plate pushed to the pocket floor (%.1f mm back): overlap %.4f mm3" % (p.sample_sag, overlap(seated(p.sample_sag), d)))
+    for pull in (0.1, 0.2, 0.3, 0.5):
+        print("  pulled straight out %.1f mm: overlap %.3f mm3 (above 0 = the catches and toe are holding)" % (pull, overlap(seated(-pull), d)))
+    bb = sample.bounding_box()
+    print("sample plate spans Z %.2f to %.2f in a pocket %.2f to %.2f; ramp behind it is %.1f mm thick at the top"
+          % (bb[2], bb[5], p.sample_z0, p.sample_z0 + p.sample_h,
+             (open_surface_drop(p) + p.panel_drop) * (p.ramp_len - p.sample_z0 - p.sample_h) / (p.ramp_len - 0.6)))
+else:
+    print("\nno out/bay/filament-sample-plate.stl: run cad/build_sample_plate.py to check the sample plate")
+
 out = Path(__file__).resolve().parent.parent / "out" / "previews"
 grey, teal, coral, amber, violet = (0.62, 0.64, 0.66), (0.25, 0.65, 0.55), (0.85, 0.42, 0.25), (0.9, 0.68, 0.2), (0.6, 0.55, 0.85)
 render([(ring, grey), (d, teal)], out / "closed-front.png", 18, -60, "Closed, from the front")
 render([(ring, grey), (swing(d, p, end), teal)], out / "open.png", 25, -55, "Open against the stop")
+if sample is not None:
+    low = box(-200, 200, -50, 50, -20, 62)
+    render([(d ^ low, teal), (sample, amber)], out / "sample-plate.png", 12, -70, "Filament sample plate in the door, above the hinge")
+    # true cross-sections, drawn flat: through the fingernail scoop, and through one catch
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(9, 8), dpi=110)
+    for ax, x_cut, name in ((axes[0], 0.0, "through the fingernail scoop"), (axes[1], 17.0, "through a catch")):
+        for part, colour in ((d, teal), (sample, amber)):
+            turned = _tf(part, [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -x_cut]])     # X becomes the slicing axis
+            for poly in turned.slice(0.0).to_polygons():
+                ax.fill(poly[:, 0], poly[:, 1], color=colour, lw=0)
+        ax.set_xlim(-5.6, 1.0); ax.set_ylim(3.0, 44.0); ax.set_aspect("equal"); ax.axis("off")
+        ax.set_title(name, fontsize=10)
+    fig.suptitle("Sample plate in its pocket, cut front to back (door's outer face on the left)")
+    fig.savefig(out / "sample-section.png", bbox_inches="tight"); plt.close(fig)
 render([(d, teal), (g, coral)], out / "door-inside.png", 25, 50, "Door from the inside, gasket fitted")
 render([(d ^ box(-200, 200, -50, 50, -50, 95), teal)], out / "door-section.png", 35, 60,
        "Door cut across the middle: thin panel, edge band, ribs and rails")
-render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails")
+render([(full, grey)], out / "sleeve-full.png", 22, -125, "Full sleeve: feet, roof channels, side hook rails, side wall ribs")
+render([(full, grey)], out / "sleeve-right.png", 22, -55, "Full sleeve from the right: rails with upturned lips, side wall ribs")
 
 # cut-away side views of the mechanism: remove the +X half of the sleeve
 cut = box(-200, 6, -300, 400, -200, 500)
@@ -285,10 +355,22 @@ for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed
     R = 100.0
     sy = min(-p.door_gap + R, -p.door_gap + R + shift + 2 * p.wedge_spool_clear)
     spool_now = cyl_x(2 * R, -33.5, 33.5, sy, R) - cyl_x(2 * R - 8, -30.5, 30.5, sy, R) + cyl_x(60, -33.5, 33.5, sy, R)
-    scene = [(full ^ cut, grey), (swing(d, p, ang), teal), (arms, coral), (w_now, amber)]
+    scene = [(full ^ cut, grey), (swing(d, p, ang), teal), (arms, coral), (w_now, amber), (rbin, amber)]
     if sy > 5:
         scene.append((spool_now, violet))
     render(scene, out / f"{name}.png", 8, 20, title)
+render([(rbody, amber), (rlid.translate([0, 0, 25]), coral)], out / "roof-bin.png", 25, -60, "Roof bin and its lid: flanges for the ledges, finger tab, lid catches front and back")
+render([(rbin, amber)], out / "roof-bin-below.png", -30, -120, "Roof bin from below and behind the spool side")
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(10, 4.2), dpi=110)
+for part, colour in ((full, grey), (rbin, amber)):
+    turned = _tf(part, [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 180.0]])     # cut across the bay 180 mm back
+    for poly in sorted(turned.slice(0.0).to_polygons(), key=lambda q: -abs(np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]))):
+        hole = np.sum(poly[:, 0] * np.roll(poly[:, 1], -1) - np.roll(poly[:, 0], -1) * poly[:, 1]) < 0
+        ax.fill(poly[:, 0], poly[:, 1], color="white" if hole else colour, lw=0)
+ax.set_xlim(-52, 52); ax.set_ylim(170, 214); ax.set_aspect("equal"); ax.axis("off")
+ax.set_title("Cut across the back of the bay, looking in from the door: the roof bin's flanges on the two roof-corner ledges")
+fig.savefig(out / "roof-ledges.png", bbox_inches="tight"); plt.close(fig)
 render([(base(p, p.base_reach), amber), (full, grey), (swing(d, p, end), teal)], out / "base-freestanding.png", 18, -55,
        "Bottom bay locked on the free-standing base, door open")
 render([(base(p, p.base_reach), amber)], out / "base-top.png", 40, -60, "Free-standing base")
