@@ -14,3 +14,4 @@
 - Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
 - Files saved from Bambu Studio can overwrite generated `.3mf` files in `out/`. Where a project has a build script, rebuild from `cad/` instead of editing the `.3mf` by hand.
 - `.venv/` folders are ignored. Keep `requirements.txt` current when a project's Python dependencies change.
+- A project that is not public lives in its own private GitHub repo and is linked here as a git submodule at its project folder (`Barber Pole/` is `nalipaz/barber-pole`). Commit its files in that repo, never in this one, and keep its description out of this repo's README beyond the folder name. Clone with `git submodule update --init` to fetch it.

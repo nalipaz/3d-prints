@@ -20,6 +20,7 @@ result.json
 /*
 !/*/
 !/.gitignore
+!/.gitmodules
 !/README.md
 !/LICENSE.md
 !/CLAUDE.md
