@@ -66,5 +66,7 @@ No covers. A print profile under someone else's model does not take its own.
 Photos in `pictures/`:
 
 1. `IMG_2411.jpeg` the four bands as printed, still on the textured PEI plate. They are green Sunlu TPU 95A.
+2. `IMG_2417.jpeg` two bands crossed over the lid of a spool enclosure, hooked into the green lid clips. Two hygrometers and a pegboard are in the frame.
+3. `IMG_2418.jpeg` the same lid from closer and lower, showing a band looped through a clip's ear.
 
-The photo is stored sideways with a rotation tag, the way the phone saved it. If MakerWorld shows it on its side, rotate it there.
+The photos are stored sideways with a rotation tag, the way the phone saved them. If MakerWorld shows one on its side, rotate it there.
