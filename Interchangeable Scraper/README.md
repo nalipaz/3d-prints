@@ -2,7 +2,7 @@
 
 A plastic bed scraper for Bambu Lab printers with a blade that slides out and can be replaced. The model is ["Interchangeable Scraper - Bambu Lab v3"](https://makerworld.com/en/models/2178066-interchangeable-scraper-bambu-lab-v3) by MXDesign on MakerWorld. A side lock with a printed spring holds the blade, and the handle has an 8 mm hole at the back for hanging it or for an 8 x 3 mm round magnet.
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so everything in `out/` is git-ignored and stays on the local disk. Nothing in the model is changed, and only this README is tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so they are kept in a private repo, linked here as the git submodule `private/`. `out` in this folder is a link into it, and leads nowhere for anyone without access to that repo. Nothing in the model is changed, and only this README is in this repository.
 
 ## The two files
 
@@ -25,7 +25,7 @@ The blades file prints all three blades in filament 1, Bambu PLA Basic. The othe
 
 The blade tip is 0.25 mm thick on purpose, so that it wears slowly. The designer also has a "Sharp Blades" profile on the model page, which is not saved here.
 
-## Local files
+## Private files
 
 - `out/SCRAPER_V3_LOGO+BLADE_COLOR+(A1).3mf` the scraper and one blade, as downloaded on 2026-12-17.
 - `out/SCRAPER_V3_3X_BLADES-2.3mf` three spare blades, as downloaded on 2026-12-17.

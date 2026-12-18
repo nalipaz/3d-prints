@@ -33,6 +33,11 @@ Each project folder uses the same structure:
 - `out/` files ready to print or slice (`.3mf`, `.stl`) and rendered previews
 - `pictures/` photos of the printed part
 
+`private/` and `Barber Pole/` are git submodules that point to private repositories. Models that may not
+be redistributed are kept there, and the `out` and `cad/original` links in those projects lead into
+`private/`. Without access to those repositories the links lead nowhere; each project's README says
+where to download the model.
+
 Python projects list their dependencies in `requirements.txt`; create a virtual environment in
 the project folder (`python3 -m venv .venv`) and install from it.
 

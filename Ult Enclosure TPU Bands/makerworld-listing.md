@@ -57,7 +57,7 @@ Standard Digital File License – Community Use (SDFL-C), the model's license. I
 
 ## Model files
 
-- `out/lid-strap-flat.3mf` the print profile. It is git-ignored and stays on the local disk, like the original in `cad/Lid_strap_1.3mf`.
+- `out/lid-strap-flat.3mf` the print profile. It is kept in the private submodule, like the original in `cad/original/Lid_strap_1.3mf`.
 
 ## Pictures
 

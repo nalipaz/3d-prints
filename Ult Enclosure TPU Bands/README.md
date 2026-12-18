@@ -6,7 +6,7 @@ TPU bands that hold down the lid clips on a filament spool enclosure, in place o
 
 ![Four bands printed flat on the plate](pictures/IMG_2411.jpeg)
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License – Community Use (SDFL-C), which allows derivatives to be published only on MakerWorld, so `cad/*.3mf` and everything in `out/` are git-ignored and stay on the local disk. Only this README and the build script are tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License – Community Use (SDFL-C), which allows derivatives to be published only on MakerWorld, so they are kept in a private repo, linked here as the git submodule `private/`. `cad/original` and `out` in this folder are links into it, and lead nowhere for anyone without access to that repo. Only this README, the build script, the listing text and the photos are in this repository.
 
 MakerWorld: https://makerworld.com/en/models/3367659-tpu-bands-for-greenharo-s-ult-enclosure-clips#profileId-4442269
 
@@ -25,9 +25,9 @@ As downloaded, the bands do not sit on the plate. The cords run from 0.49 mm to 
 
 Print settings are not changed. The file was sliced with Bambu Studio 2.9.2 (11 layers, about 30 minutes for four bands) and printed in Sunlu TPU 95A on an A1 with the textured PEI plate.
 
-## Local files
+## Private files
 
-- `cad/Lid_strap_1.3mf` the designer's print profile ("0.2mm layer, 2 walls, 15% infill") with four bands on the plate, saved from Bambu Studio 2.9.2 on 2026-12-17 with a Sunlu TPU filament preset.
+- `cad/original/Lid_strap_1.3mf` the designer's print profile ("0.2mm layer, 2 walls, 15% infill") with four bands on the plate, saved from Bambu Studio 2.9.2 on 2026-12-17 with a Sunlu TPU filament preset.
 - `out/lid-strap-flat.3mf` the same project after `trim_flat.py`.
 
 To get the original again, download the print profile's 3MF from the model page ("Download 3MF").

@@ -4,7 +4,7 @@ Clips that pull the two halves of a filament spool enclosure together between it
 
 The designer uses rubber bands. Here the clips are used with the TPU bands in [Ult Enclosure TPU Bands](../Ult%20Enclosure%20TPU%20Bands/), which were made for these clips.
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so everything in `out/` is git-ignored and stays on the local disk. Nothing in the model is changed, and only this README is tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so they are kept in a private repo, linked here as the git submodule `private/`. `out` in this folder is a link into it, and leads nowhere for anyone without access to that repo. Nothing in the model is changed, and only this README is in this repository.
 
 ## The two plates
 
@@ -28,7 +28,7 @@ The designer's profile is "0.2mm layer, 4 walls, 20% infill" for an A1 with a 0.
 
 Every clip is assigned to filament 3, which the file has as eSUN PLA+ at 220 °C. To print in Bambu PLA Basic, assign the clips to filament 1, which is already Bambu PLA Basic, and set its color. The other four filaments in the file are not used and can be deleted.
 
-## Local files
+## Private files
 
 - `out/Ultimate+Enclosure+Clip+V3.3mf` the designer's print profile with both plates, as downloaded on 2026-12-17.
 

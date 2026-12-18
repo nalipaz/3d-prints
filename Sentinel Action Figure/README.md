@@ -2,7 +2,7 @@
 
 A fit fix for ["SENTINEL Action Figure - Easy Assembly No Support"](https://makerworld.com/en/models/3385759-sentinel-action-figure-easy-assembly-no-support) by ELANTRA on MakerWorld, printed as a gift.
 
-The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow sharing it elsewhere, so `cad/MAKA.3mf` and everything in `out/` are git-ignored and stay on the local disk. Only the build script and this README are tracked.
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow sharing it elsewhere, so they are kept in a private repo, linked here as the git submodule `private/`. `cad/original` and `out` in this folder are links into it, and lead nowhere for anyone without access to that repo. Only the build script and this README are in this repository.
 
 MakerWorld remix page: not shared yet. Add the link here once it is.
 
@@ -26,7 +26,7 @@ Not printed yet, so the new fit is untested.
 
 ## Build
 
-Download the print profile's 3MF from the model page ("Download 3MF"), save it as `cad/MAKA.3mf`, then:
+Download the print profile's 3MF from the model page ("Download 3MF"), save it as `cad/original/MAKA.3mf`, then:
 
 ```bash
 python3 -m venv .venv

@@ -8,7 +8,7 @@ removes the per-object support override. Print settings are left untouched.
 
     python3 cad/trim_flat.py [input.3mf] [output.3mf]
 
-Defaults: cad/Lid_strap_1.3mf -> out/lid-strap-flat.3mf
+Defaults: cad/original/Lid_strap_1.3mf -> out/lid-strap-flat.3mf
 """
 import re
 import sys
@@ -21,7 +21,7 @@ import numpy as np
 CUT = 0.7  # mm removed from the bottom; leaves the cords a 1.2 mm wide flat
 
 ROOT = Path(__file__).resolve().parent.parent
-src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cad" / "Lid_strap_1.3mf"
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "cad" / "original" / "Lid_strap_1.3mf"
 dst = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "out" / "lid-strap-flat.3mf"
 
 VERTEX = re.compile(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"/>')
