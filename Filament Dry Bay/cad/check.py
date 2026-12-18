@@ -148,6 +148,7 @@ def yoke(deg):
 
 
 worst = {}
+worst_biased = 0.0
 end = stop - 0.1
 steps = [end * i / 60 for i in range(61)]
 min_sill = 1e9
@@ -159,6 +160,10 @@ for ang in steps:
                     ("wedge/door", overlap(w_now, dr)), ("door/sleeve", overlap(dr, full)),
                     ("bin/arm", overlap(rbin, arms)), ("bin/wedge", overlap(rbin, w_now)), ("bin/door", overlap(rbin, dr))):
         worst[name] = max(worst.get(name, 0), v)
+    if ang >= 2.0:   # with a snug pin the door sits hinge_bias deeper at the hinge
+        worst_biased = max(worst_biased, overlap(dr.translate([0, p.hinge_bias, 0]), full))
+print("door swinging on the sleeve's pin axis (%.1f mm deeper), 2 degrees to open: worst door/sleeve overlap %.3f mm3"
+      % (p.hinge_bias, worst_biased))
 print("yoke swing 0 to %.1f degrees, worst overlaps (mm3):" % end, {k: round(v, 3) for k, v in worst.items()})
 # the spool between wedge and door: the wedge must never push it into the door. While its centre is
 # still behind the sill it stands on the floor; test it there, pressed against the wedge.

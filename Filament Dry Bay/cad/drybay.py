@@ -58,6 +58,9 @@ class P:
     heel: float = 8.0            # door extends this far below the pin; it is the open stop
     heel_pad: float = 1.3        # raises the heel's stop face; sets the open angle
     hinge_x_clear: float = 0.4
+    hinge_bias: float = 0.4      # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.45 mm
+                                 # of play in its holes and the gasket lip pushes the door out through all of it,
+                                 # so without this the bottom lip is barely pressed.
     tab_w: float = 14.2          # width of each of the three door knuckles
     lug_end_w: float = 11.7      # width of the sleeve lugs at the two outer ends
 
@@ -372,7 +375,8 @@ def sleeve(p: P, depth=None):
     back_y = p.flange_d + (-t - lb)       # where the 45 degree back face meets the wall
     # the part in front of the sealing face is a round knuckle so the door edge can swing past it
     r = p.knuckle / 2
-    arc = [(p.hinge_y + r * math.cos(a), p.hinge_z + r * math.sin(a))
+    hy = p.hinge_y + p.hinge_bias
+    arc = [(hy + r * math.cos(a), p.hinge_z + r * math.sin(a))
            for a in np.linspace(math.pi / 2, 3 * math.pi / 2, 25)]
     lug_poly = [(p.flange_d, lb), (back_y, -t), (0, -t), (0, lt)] + arc
     for x0, x1 in p.sleeve_lugs:
@@ -401,7 +405,7 @@ def sleeve(p: P, depth=None):
     s -= prism_xz(cavity_cs, -30, p.inner_d)
     if depth is None:
         s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
-    s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y + p.hinge_bias, p.hinge_z)
     for sx in (-1, 1):
         s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
     if depth is not None:
