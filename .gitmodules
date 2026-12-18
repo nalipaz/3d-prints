@@ -1,0 +1,3 @@
+[submodule "Barber Pole"]
+	path = Barber Pole
+	url = git@github.com:nalipaz/barber-pole.git
