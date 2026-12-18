@@ -13,6 +13,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Head Trip Oval Stencil](Head%20Trip%20Oval%20Stencil/) | Nail guide for string art of the Head Trip stage design (330 x 65 mm oval) |
 | [Kirkland Wrap Roll Holder](Kirkland%20Wrap%20Roll%20Holder/) | Parametric spring-arm end holders that mount a roll of wrap on a dispenser rod; the default fits a Kirkland cling wrap roll (35.28 mm core) on a 10 mm rod |
 | [VOILEIPAGI Clock Battery Cover](VOILEIPAGI%20Clock%20Battery%20Cover/) | Replacement battery cover for the VOILEIPAGI 363 digital alarm clock (3 AAA) |
+| [Interchangeable Scraper](Interchangeable%20Scraper/) | Bed scraper with a replaceable printed blade, by MXDesign on MakerWorld (model files not included) |
 | [LG Drain Tray](LG%20Drain%20Tray/) | Catch tray with a chute for cleaning the drain pump filter on an LG front-load washer |
 | [LR44 AA Organizer](LR44%20AA%20Organizer/) | AA-sized holder for six LR44 / AG13 button cells that clips each cell in place |
 | [Mistletoe Belt Buckle](Mistletoe%20Belt%20Buckle/) | Working belt buckle with a mistletoe holder and swappable phrase plates |
