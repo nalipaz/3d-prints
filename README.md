@@ -22,6 +22,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Scale Mount 22mm](Scale%20Mount%2022mm/) | Rails with a 22 mm opening that a flat kitchen scale slides into under a cabinet shelf |
 | [Ult Enclosure Clips](Ult%20Enclosure%20Clips/) | Clips that close the gaps between the clamps of a filament spool enclosure, by GreenHaro on MakerWorld (model files not included) |
 | [Ult Enclosure TPU Bands](Ult%20Enclosure%20TPU%20Bands/) | Build script that trims MattT's TPU lid-clip bands from MakerWorld so they print flat on the plate (model files not included) |
+| [Ult Enclosure TPU Gaskets](Ult%20Enclosure%20TPU%20Gaskets/) | TPU gaskets that seal the joint between the halves of a filament spool enclosure, by Gaske3d on MakerWorld (model files not included) |
 
 ## Layout
 
