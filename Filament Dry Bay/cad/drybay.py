@@ -80,7 +80,7 @@ class P:
     mag_t: float = 2.0           # magnet thickness
     mag_hair: float = 0.05       # the closed door lands on the tabs this much before the nominal door_gap
     mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the tab, into the door's pocket
-    mag_x: float = 7.5           # close to the centre line, so that narrow spools' flanges pass outside the tabs
+    mag_x: float = 14.0          # as far apart as lets the flanges of a 60 mm wide spool pass outside the tabs
     mag_tab_w: float = 9.0
     mag_tab_h: float = 9.5       # how far the tabs hang below the roof
     mag_tab_t: float = 4.0       # tab thickness before its sloped back face
