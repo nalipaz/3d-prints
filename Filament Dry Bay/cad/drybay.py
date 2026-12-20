@@ -1170,10 +1170,12 @@ def size(mf):
     return tuple(round(b[i + 3] - b[i], 1) for i in range(3))
 
 
-def plate(columns, path, gap=8.0, bed=256.0):
+def plate(columns, path, gap=8.0, bed=256.0, inside=()):
     """Lay parts out on one plate and save as 3MF. `columns` is a list of columns, left to right;
     each column is a list of (name, part) stacked front to back. The layout is centred on a
-    square bed of side `bed` whose origin is its front left corner, as Bambu Studio expects."""
+    square bed of side `bed` whose origin is its front left corner, as Bambu Studio expects.
+    `inside` is a list of (name, part, column): small flat parts placed at the centre of that column,
+    for a column that is an open ring with room in its middle."""
     import trimesh
     scene = trimesh.Scene()
     widths = [max(m.bounding_box()[3] - m.bounding_box()[0] for _, m in col) for col in columns]
@@ -1191,6 +1193,13 @@ def plate(columns, path, gap=8.0, bed=256.0):
             scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
                                                np.asarray(mesh.tri_verts), process=False), geom_name=name)
             y += (b[4] - b[1]) + gap
+        for name, mf, ci in inside:
+            if columns[ci] is col:
+                b = mf.bounding_box()
+                placed = mf.translate([x + w / 2 - (b[0] + b[3]) / 2, bed / 2 - (b[1] + b[4]) / 2, -b[2]])
+                mesh = placed.to_mesh()
+                scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
+                                                   np.asarray(mesh.tri_verts), process=False), geom_name=name)
         x += w + gap
     path.parent.mkdir(parents=True, exist_ok=True)
     scene.export(path)
@@ -1234,7 +1243,16 @@ if __name__ == "__main__":
     print("sample pocket test piece:", size(test["test-sample-pocket"]), "mm")
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
-    plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
+    # the test plate also carries a filament sample plate, lying in the middle of the open ring.
+    # It is the customizer script's default plate, built by cad/build_sample_plate.py.
+    import trimesh
+    from manifold3d import Mesh
+    tm = trimesh.load(root / "bay" / "filament-sample-plate.stl", process=True)
+    label = Manifold(Mesh(vert_properties=np.asarray(tm.vertices, dtype=np.float32),
+                          tri_verts=np.asarray(tm.faces, dtype=np.uint32)))
+    assert label.status().name == "NoError" and label.volume() > 0
+    plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0,
+          inside=[("filament-sample-plate", label, 0)])
 
     # --- full bay
     bay = {
