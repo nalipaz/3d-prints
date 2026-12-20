@@ -1281,4 +1281,21 @@ if __name__ == "__main__":
     print("Skadis base plate footprint", plate(
         [[("base-skadis", bay["base-skadis"])], [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)]],
         root / "bay" / "plate-3-base-skadis.3mf"))
+    # combined plates, for fewer print starts: the door beside each base (PETG), and the roof bin
+    # beside the arms and wedge (PLA). The single plates above stay, for printing one part again.
+    clips = [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)]
+    for kind, extra in (("freestanding", []), ("fixed", []), ("skadis", [clips])):
+        # the clips go on the left: their short column stays clear of the A1's front left corner,
+        # which the printer keeps for its purge wipe (about 18 x 28 mm)
+        fp = plate(extra + [[("door", bay["door"])], [(f"base-{kind}", bay[f"base-{kind}"])]],
+                   root / "bay" / f"combo-door-and-base-{kind}.3mf")
+        assert fp[0] <= 240 and fp[1] <= 250, (kind, fp)
+        print(f"combined door and {kind} base footprint", fp)
+    # the long arms go on the right, away from the purge corner
+    fp = plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])],
+                [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])],
+                [("yoke-arm-left", bay["yoke-arm-left"])], [("yoke-arm-right", bay["yoke-arm-right"])]],
+               root / "bay" / "combo-yoke-wedge-and-roof-bin.3mf")
+    assert fp[0] <= 240 and fp[1] <= 250, fp
+    print("combined arms, wedge and roof bin footprint", fp)
     print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")
