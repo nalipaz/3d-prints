@@ -244,7 +244,9 @@ class P:
     sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
     sk_web_t: float = 4.0
     sk_row: float = 260.0           # rows of bays on the board are this far apart
-    # the same base screws straight to a wall: two countersunk holes on the centre line, one stud wide
+    # the same base screws straight to a wall: four countersunk holes, two each side. One side's pair
+    # can go into a stud; the other side then takes wall anchors.
+    sk_screw_x: float = 30.0        # either side of centre: between the sockets at 20 and 40, clear of the webs
     sk_screw_d: float = 4.6         # clearance for a #8 (4.2 mm) or M4 wood screw
     sk_screw_head: float = 9.0      # countersink, for a flat head up to 8.5 mm
     sk_screw_sink: float = 0.4      # the head sits this far below the face, clear of the bay's back wall
@@ -611,13 +613,14 @@ def base_skadis(p: P):
     for x in p.sk_x:
         m -= box(x - hw, x + hw, yf - 1.0, yb1 + 1.0, zt - hh, zt)
     for z in sk_screw_z(p):
-        m -= sk_screw_cut(p, z)
+        for sx in (-1, 1):
+            m -= sk_screw_cut(p, z, sx * p.sk_screw_x)
     return m
 
 
 def sk_screw_z(p: P):
-    """Heights of the two wall-screw holes. The upper one sits just under the middle socket, clear
-    of the head of a hook clip in it."""
+    """Heights of the two rows of wall-screw holes. The upper row sits just under the sockets, below
+    the heads of the hook clips."""
     top, yb0, yb1, zt = sk_geom(p)
     hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
     return p.sk_screw_z0, zt - hh - p.sk_head - p.sk_screw_head / 2 - 2.5
