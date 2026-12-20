@@ -46,7 +46,10 @@ for tenth in range(0, 1200):
     if v > 0.05:
         stop = ang
         break
-print("door swings freely to %.1f degrees, then meets the stop" % (stop if stop is not None else float("nan")))
+print("door swings freely to %.1f degrees, then meets the heel stop under the hinge" % (stop if stop is not None else float("nan")))
+heel_stop = stop
+stop = min(stop, p.open_stop_deg)      # the wedge meets its stop bumps first; the heel stop is the backup
+print("the wedge meets its stop bumps at %.1f degrees: that is where the open door rests" % stop)
 
 if stop:
     opened = swing(d, p, stop)
@@ -164,6 +167,10 @@ for ang in steps:
         worst_biased = max(worst_biased, overlap(dr.translate([0, p.hinge_bias, 0]), full))
 print("door swinging on the sleeve's pin axis (%.1f mm deeper), 2 degrees to open: worst door/sleeve overlap %.3f mm3"
       % (p.hinge_bias, worst_biased))
+for extra in (0.3, 1.0):
+    _, w_past, _ = yoke(p.open_stop_deg + extra)
+    print("door pushed %.1f degrees past the wedge stop: wedge collides with the bumps %.2f mm3 (> 0 means it is stopped)"
+          % (extra, overlap(w_past, full)))
 print("yoke swing 0 to %.1f degrees, worst overlaps (mm3):" % end, {k: round(v, 3) for k, v in worst.items()})
 # the spool between wedge and door: the wedge must never push it into the door. While its centre is
 # still behind the sill it stands on the floor; test it there, pressed against the wedge.

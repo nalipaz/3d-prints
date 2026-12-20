@@ -137,6 +137,14 @@ class P:
     door_pin_press: float = 1.7  # tight hole in the door's rib and tab: only 2.9 mm of grip in all, so it is undersize
     arm_pin_depth: float = 8.0
     wedge_pin_y: float = 193.0   # wedge pivot with the door closed
+    # The open door is held by the yoke, not by the hinge. Two bumps inside the sleeve stop the wedge
+    # at the end of its travel, and the arms then hang the door from the wedge: their line of pull
+    # passes 26 mm from the hinge pin. The heel stop under the hinge works on about 5 mm, so a 1 kg
+    # spool put some 300 N through it and the first printed door sagged 17 degrees under the spool.
+    open_stop_deg: float = 88.5  # door angle at which the wedge meets the bumps (the heel stop comes 3 degrees later)
+    stop_z: tuple = (8.0, 23.0)  # height of the bumps' sloped face on the side walls
+    stop_w: float = 2.4          # how far the bumps stand in from the wall: outboard of the arms
+    skid_nose_z: float = 21.0    # top of the skid's nose, the part of the wedge that meets the bumps
     wedge_pin_z: float = 36.0
     wedge_h: float = 45.0
     wedge_wall: float = 0.84
@@ -406,6 +414,7 @@ def sleeve(p: P, depth=None):
     s -= prism_xz(cavity_cs, -30, p.inner_d)
     if depth is None:
         s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
+        s += union(wedge_stops(p))
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y + p.hinge_bias, p.hinge_z)
     for sx in (-1, 1):
         s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
@@ -769,6 +778,18 @@ def arm(p: P, a, b, side=1):
     return m
 
 
+def wedge_stops(p: P):
+    """Bumps on the side walls that stop the wedge when the door is open. Their rear face is the
+    45 degree plane Z = Y - k - 1, parallel to the wedge's own face and 1 mm under it, so it prints
+    mouth-up without supports and presses the wedge down onto the floor as well as back."""
+    _, k = wedge_profile(p)
+    kf = k + yoke_at(p, p.open_stop_deg)[2] + 1.0
+    z0, z1 = p.stop_z
+    tri = [(kf + z0, z0), (kf + z1, z1), (kf + z0, z1)]
+    xw = p.inner_w / 2
+    return [prism_yz(tri, *sorted((sx * (xw - p.stop_w), sx * (xw + 0.01)))) for sx in (-1, 1)]
+
+
 def wedge_profile(p: P):
     """(Y, Z) outline of the wedge with the door closed. Its sloped face is a 45 degree plane
     that sits just behind the largest spool."""
@@ -811,6 +832,15 @@ def wedge(p: P):
         if sx < 0:
             pts = pts[::-1]
         m += prism_xz(CrossSection([pts]), k + 17.0 + 1.0, back)
+        # nose: the front of the skid runs forward and up to a face on the plane Z = Y - k - 1, which
+        # is what lands on the sleeve's stop bumps when the door is open
+        nose = [(bx - 0.01, zf), (xo, zf + xo - bx), (xo, p.skid_nose_z), (bx - 0.01, p.skid_nose_z)]
+        nose = [(sx * x, z) for x, z in nose]
+        if sx < 0:
+            nose = nose[::-1]
+        a, b = sorted((sx * (bx - 0.02), sx * (xo + 0.01)))
+        under = prism_yz([(k + 1.0, 0.0), (k + 1.0 + p.skid_nose_z + 1.0, p.skid_nose_z + 1.0), (k + 40.0, p.skid_nose_z + 1.0), (k + 40.0, 0.0)], a, b)
+        m += prism_xz(CrossSection([nose]), k + 1.0, k + 30.0) ^ under
         # keeper: a wall standing on the skid outboard of the arm, so the arm's hook sits in a slot
         # and cannot slide off the end of the pin. The pin goes in from outside, through the keeper,
         # across the slot and into the boss, so it is held at both ends. The slot is open at the top:
