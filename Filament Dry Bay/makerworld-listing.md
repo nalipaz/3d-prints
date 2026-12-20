@@ -170,7 +170,7 @@ All in `out/bay/`, one material per plate:
 - `plate-6-filament-sample-plate.3mf` any filament. The customizer script at its default settings (PETG, SUNLU Gray, 240 / 70).
 - `cad/filament-sample-plate.scad`, uploaded as `Filament Sample Plate.scad`: the customizer for the sample plate. `cad/build_sample_plate.py` builds plate 6 and `filament-sample-plate.stl` from it.
 - `plate-7-roof-bin.3mf` PLA or PETG: the optional second desiccant container and its lid
-- Combined plates, for fewer print starts: `combo-door-and-base-freestanding.3mf`, `combo-door-and-base-fixed.3mf` and `combo-door-and-base-skadis.3mf` (PETG, the door beside one base; replaces plates 2 and 3) and `combo-yoke-wedge-and-roof-bin.3mf` (PLA; replaces plates 4 and 7). TO FILL IN: built on 2026-12-20, not yet sliced or saved with settings. In the customizer version these become the base and roof bin choices.
+- Combined plates, for fewer print starts: `combo-door-and-base-freestanding.3mf`, `combo-door-and-base-fixed.3mf` and `combo-door-and-base-skadis.3mf` (PETG, the door beside one base; replaces plates 2 and 3) and `combo-yoke-wedge-and-roof-bin.3mf` (PLA; replaces plates 4 and 7). Saved with settings on 2026-12-20 (0.20 mm Standard, 2 walls, 15% infill; the PLA plate has the arms on their own slot). TO FILL IN: their sliced weights and times. In the customizer version these become the base and roof bin choices.
 - `roof-bin.stl`, `roof-bin-lid.stl`
 - `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `hygrometer-seal-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`, `base-skadis.stl`, `skadis-clip.stl`
 
