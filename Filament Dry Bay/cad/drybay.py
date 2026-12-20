@@ -266,6 +266,14 @@ class P:
     sw_lid_skirt: float = 6.0       # how far the skirt comes down outside the walls
     sw_lid_catch: float = 0.8       # ridge inside each long side of the skirt, snapping into a groove in the wall
     sw_lid_catch_len: float = 40.0
+    # swatch housing: a short open-fronted box the tray slides into like a drawer. It locks onto a base
+    # or a roof as a bay does and has a bay's roof on top, so bays stack on it.
+    swh_wall: float = 2.4           # floor, roof and back
+    swh_lift: float = 5.0           # underside of the box above what it stands on: over the ribs and the flange
+    swh_side: float = 0.8           # tray's lugs to the side walls, each side
+    swh_head: float = 0.8           # tray's lid to the ceiling
+    swh_front: float = 1.0          # the lid's front edge sits this far inside the mouth
+    swh_notch: tuple = (30.0, 14.0) # finger notch in the front edge of roof and floor: width, depth
     swb_sock_z: float = 3.5         # swatch base: bottom of the sockets above the shelf, a clip's head clear of it
     swb_cheek: float = 3.0          # thickness of the two cheeks beside the tray
     swb_cheek_len: float = 70.0     # how far forward they run from the back plate
@@ -784,11 +792,75 @@ def swatch_lid(p: P):
     return m + union(sw_catch(p))
 
 
+def swh_geom(p: P):
+    """Shared positions for the swatch housing standing on a roof at the tray's roof level: half
+    width, underside of the box, level of its inside floor, level of its roof (where a bay's feet
+    stand), and how far forward the tray sits inside it compared with a tray locked on that roof."""
+    R, y0, yb, hw = sw_geom(p)
+    half = p.foot_x[1] + p.lock_gap + p.channel_t + 3.4
+    zb = R + p.swh_lift
+    zi = zb + p.swh_wall
+    lid_top = p.sw_floor + p.sw_plate_h + 1.0 + p.sw_lid_t
+    zt = zi + lid_top + p.swh_head + p.swh_wall
+    shift = p.swh_front - (y0 - p.sw_lid_gap - p.sw_lid_t)
+    return half, zb, zi, zt, shift
+
+
+def swatch_housing(p: P):
+    """Open-fronted housing for the swatch tray, modelled locked onto a roof. The tray, with or
+    without its lid, slides in from the front on its flat underside and snaps over a bump in the
+    floor. Underneath are a bay's lugs on two short runners; on top is a bay's roof: the ribs and
+    lips its feet lock into, and a stop that stands in for a sleeve's flange. Prints standing on its
+    back, mouth up, like a sleeve, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    half, zb, zi, zt, shift = swh_geom(p)
+    fi, fo = p.foot_x
+    w, f = p.swh_wall, p.flange
+    cw = fo + p.lock_w + p.swh_side                           # half width of the inside
+    assert half - cw >= 2.4, "side walls too thin"
+    parts = [box(-half, half, 0.0, yb, zb, zt)]
+    dy, e = p.detent_y, 0.7
+    relief = [(dy - p.lock_slide - 1.4, R - 0.01), (dy - p.lock_slide - 0.7, R + e), (dy - 2.7, R + e), (dy - 2.0, R - 0.01)]
+    pocket = [(dy - 0.4, R - 0.01), (dy + 0.3, R + e), (dy + 2.7, R + e), (dy + 3.4, R - 0.01)]
+    toe = [(y0, R), (yb, R), (yb, zb + 0.01), (y0 - (zb - R) + 1.0, zb + 0.01)]      # front slopes back at 45 degrees
+    cuts = []
+    stop = [(0.0, zt - 0.01), (0.0, zt + f), (p.flange_d, zt + f), (p.flange_d + f, zt - 0.01)]
+    rail = fi - p.channel_clear - p.channel_t - 3.0
+    for sx in (-1, 1):
+        a, b = sorted((sx * fi, sx * fo))
+        parts.append(prism_yz(toe, a, b))
+        for cut in (relief, pocket):
+            cuts.append(prism_yz(cut, a - 0.01, b + 0.01))
+        for yl in p.lock_y:
+            lug = [(-0.01, 0.0), (p.lock_w, 0.0), (p.lock_w, 0.6), (-0.01, p.lock_lug_h)]
+            parts.append(_tapered(lug, sx * fo, sx, R, yl, p.lock_len, p.lock_w, (-0.01, 0.0)))
+        a, b = sorted((sx * rail, sx * half))
+        parts.append(prism_yz(stop, a, b))
+        # bump the tray's own snap pocket drops over when it is home
+        td = dy + shift
+        bump = [(td, zi - 0.01), (td + p.bump_h, zi + p.bump_h), (td + 3.0 - p.bump_h, zi + p.bump_h), (td + 3.0, zi - 0.01)]
+        a, b = sorted((sx * (fi + 0.5), sx * (fo - 0.5)))
+        parts.append(prism_yz(bump, a, b))
+    parts += seat(p, zt, y0 + 0.2, yb)
+    cuts.append(box(-cw, cw, -1.0, yb - w, zi, zt - w))
+    nw, nd = p.swh_notch
+    notch = Manifold.cylinder(zt - zb + 2, nw / 2, nw / 2, 64).scale([1, nd / (nw / 2), 1]).translate([0, 0, zb - 1])
+    cuts.append(notch)
+    m = union(parts) - union(cuts)
+    # the bumps were cut away with the inside; put them back
+    for sx in (-1, 1):
+        td = dy + shift
+        bump = [(td, zi - 0.01), (td + p.bump_h, zi + p.bump_h), (td + 3.0 - p.bump_h, zi + p.bump_h), (td + 3.0, zi - 0.01)]
+        a, b = sorted((sx * (fi + 0.5), sx * (fo - 0.5)))
+        m += prism_yz(bump, a, b)
+    return m
+
+
 def swb_geom(p: P):
     """Shared positions for the swatch tray's Skadis base, in the tray's coordinates: half width,
     front and rear faces of its back plate, the bottom of its sockets, socket height."""
     R, y0, yb, hw = sw_geom(p)
-    half = p.foot_x[1] + p.lock_gap + p.channel_t + 1.0 + p.swb_cheek
+    half = swh_geom(p)[0] + 0.5 + p.swb_cheek                 # the cheeks stand outside a swatch housing
     # the tray is set down lock_slide behind its place, in front of the heads of the hook clips
     yf = yb + p.lock_slide + p.sk_head + 1.0 + p.sw_lid_gap + p.sw_lid_t
     hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
@@ -1483,6 +1555,7 @@ if __name__ == "__main__":
     R, sy0, syb, shw = sw_geom(p)
     bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])
     bay["swatch-base"] = swatch_base(p).translate([0, 0, -R + p.base_t])
+    bay["swatch-housing"] = to_print_sleeve(swatch_housing(p), syb)
     bay["swatch-lid"] = _tf(swatch_lid(p), [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0]])       # top on the bed
     for name, mf in bay.items():
         save_stl(mf, root / "bay" / f"{name}.stl")
@@ -1531,7 +1604,8 @@ if __name__ == "__main__":
     print("combined arms, wedge and roof bin footprint", fp)
     fp = plate([[("swatch-lid", bay["swatch-lid"])],
                 [("swatch-tray", bay["swatch-tray"])] + [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(2)],
-                [("swatch-base", bay["swatch-base"])]], root / "bay" / "plate-8-swatch-tray.3mf")
+                [("swatch-base", bay["swatch-base"])]], root / "bay" / "plate-8-swatch-tray.3mf", 6.0)
     assert fp[0] <= 244 and fp[1] <= 250, fp
     print("plate 8 footprint", fp, "; slots:", len(sw_slots(p)) - 1)
+    print("plate 9 footprint", plate([[("swatch-housing", bay["swatch-housing"])]], root / "bay" / "plate-9-swatch-housing.3mf"))
     print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")

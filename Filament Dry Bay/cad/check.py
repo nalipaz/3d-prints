@@ -304,6 +304,36 @@ print("swatch lid: closed overlap %.3f; snap ridges stand %.1f mm into the wall 
       "interference lifting it 1, 2, 4, 6 mm: %s"
       % (overlap(tlid, tray), p.sw_lid_catch - p.sw_lid_gap, p.sw_lid_catch_len,
          ", ".join("%.1f" % overlap(tlid.translate([0, 0, h]), tray) for h in (1.0, 2.0, 4.0, 6.0))))
+# swatch housing: the tray is its drawer; it locks onto a roof or a base, and a bay stacks on it
+from drybay import swatch_housing, swh_geom
+hous = swatch_housing(p)
+_half, _zb, _zi, _zt, _shift = swh_geom(p)
+tl_in = tl.translate([0, _shift, _zi - _R])
+print("swatch housing %s mm: tray with lid home %.3f, tray alone %.3f; pulled out 1, 3, 10, 30, 60, 140 mm: %s; "
+      "pushed 1 mm further in (the snap) %.2f; room behind the lid %.1f mm, above it %.1f mm, beside the lugs %.1f mm"
+      % (size(hous), overlap(tl_in, hous), overlap(tray.translate([0, _shift, _zi - _R]), hous),
+         ", ".join("%.1f" % overlap(tl_in.translate([0, -q, 0]), hous) for q in (1.0, 3.0, 10.0, 30.0, 60.0, 140.0)),
+         overlap(tl_in.translate([0, 1.0, 0]), hous), (_syb - p.swh_wall) - (_syb + _shift + p.sw_lid_gap + p.sw_lid_t),
+         p.swh_head, p.swh_side))
+_dzb = _R + p.wall + p.foot_h
+for _nm, _tgt in (("a roof", full), ("the fixed base", base(p).translate([0, 0, _dzb])),
+                  ("the free-standing base", base(p, p.base_reach).translate([0, 0, _dzb])), ("the swatch base", tbase)):
+    hfit2 = max([overlap(hous.translate([0, S, h]), _tgt) for h in (0.0, 1.0, 3.0, 6.0, 10.0, 30.0)] +
+                [overlap(hous.translate([0, sy, 0]), _tgt) for sy in np.arange(S, 5.99, -1.0)])
+    print("swatch housing on %s: locked overlap %.3f, fitting path %.3f, lift 1 mm collides %.2f, 1 mm further forward %.2f"
+          % (_nm, overlap(hous, _tgt), hfit2, overlap(hous.translate([0, 0, 1.0]), _tgt), overlap(hous.translate([0, -1.0, 0]), _tgt)))
+print("swatch housing on the bay-sized Skadis base collides %.0f (its webs fill the space under a bay): on a board it goes on the swatch base"
+      % overlap(hous, base_skadis(p).translate([0, 0, _dzb])))
+_dz = _zt + p.wall + p.foot_h
+unit_up = unit.translate([0, 0, _dz])
+ufit = max([overlap(unit_up.translate([0, S, h]), hous) for h in (0.0, 1.0, 3.0, 6.0, 10.0, 20.0)] +
+           [overlap(unit_up.translate([0, sy, 0]), hous) for sy in np.arange(S, 5.99, -1.0)])
+print("a bay on the swatch housing: seated overlap %.3f, fitting path %.3f, lift 1 mm collides %.2f, 1 mm further forward %.2f; "
+      "its door swinging against the housing %.3f and against the tray pulled out 60 and 140 mm %.3f; a bay then stands %.1f mm higher"
+      % (overlap(unit_up, hous), ufit, overlap(unit_up.translate([0, 0, 1.0]), hous), overlap(unit_up.translate([0, -1.0, 0]), hous),
+         max(overlap(swing(d, p, min(a, end)).translate([0, 0, _dz]), hous) for a in range(0, 92, 2)),
+         max(overlap(swing(d, p, min(a, end)).translate([0, 0, _dz]), tl_in.translate([0, -q, 0])) for a in range(0, 92, 2) for q in (60.0, 140.0)),
+         _zt - _R))
 tclips = union([swatch_clip(p, x) for x in p.sw_sock_x])
 tb = swatch_board(p, 1)
 print("swatch base on a Skadis row with slots at +-20: base on board %.3f, clips in board %.3f, clips in base %.3f, "
@@ -490,6 +520,13 @@ render([(tray, grey)] + _some, out / "swatch-tray.png", 30, -60, "Swatch tray: s
 render([(tray, grey), (tlid.translate([0, 0, 45]), teal)] + _some, out / "swatch-tray-lid.png", 22, -60, "Swatch tray and its optional snap-on lid")
 render([(tray, grey)], out / "swatch-tray-below.png", -35, -60, "Swatch tray from below: runners with the same lugs and snap pocket as a bay's feet")
 render([(full, grey), (d, teal), (tray, coral)] + _some, out / "swatch-tray-on-bay.png", 20, -50, "Swatch tray locked onto the roof of the top bay")
+_in = lambda q: [(m.translate([0, _shift - q, _zi - _R]), c) for m, c in [(tray, teal)] + _some]
+render([(hous, grey)] + _in(80.0), out / "swatch-housing.png", 25, -55, "Swatch housing: the tray is its drawer; a bay's roof on top, a bay's lugs below")
+_fb = base(p).translate([0, 0, _dzb])
+render([(_fb, amber), (hous, coral), (full.translate([0, 0, _dz]), grey), (d.translate([0, 0, _dz]), teal)] + _in(70.0),
+       out / "swatch-housing-under-bay.png", 15, -50, "A bay stacked on a swatch housing on the fixed base, drawer part way out")
+render([(swatch_board(p, 1), amber), (tbase, grey), (tclips, coral), (hous, grey)] + _in(70.0), out / "swatch-housing-hung.png", 18, -40,
+       "Swatch housing on the swatch base on a Skadis board, drawer part way out")
 render([(tbase, grey), (tclips, coral)], out / "swatch-base.png", 28, -60, "Swatch tray's base for a Skadis board or a wall: two hook sockets, two screw holes")
 render([(swatch_board(p, 1), amber), (tbase, grey), (tclips, coral), (tray, teal)] + _some, out / "swatch-tray-hung.png", 18, -40,
        "Swatch tray locked onto its base on a Skadis board")
