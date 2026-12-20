@@ -335,14 +335,14 @@ print("a bay on the swatch housing: seated overlap %.3f, fitting path %.3f, lift
          max(overlap(swing(d, p, min(a, end)).translate([0, 0, _dz]), hous) for a in range(0, 92, 2)),
          max(overlap(swing(d, p, min(a, end)).translate([0, 0, _dz]), tl_in.translate([0, -q, 0])) for a in range(0, 92, 2) for q in (60.0, 200.0)),
          _zt - _R))
-tclips = union([swatch_clip(p, x) for x in p.sw_sock_x])
-tb = swatch_board(p, 1)
-print("swatch base on a Skadis row with slots at +-20: base on board %.3f, clips in board %.3f, clips in base %.3f, "
-      "clip heads against the tray and lid as they are set down %.3f, offering up %.3f, pulled 1 mm off collides %.2f, 1 mm lower collides %.2f; "
-      "on a row with slots at 0 and +-40 the clips hit the board by %.1f (move it 20 mm)"
-      % (overlap(tbase, tb), overlap(tclips, tb), overlap(tclips, tbase), overlap(tclips, tl.translate([0, S, 0])),
-         overlap((tbase + tclips).translate([0, 0, p.sk_tab + 1.0]), tb), overlap(tclips.translate([0, -1.0, 0]), tb),
-         overlap(tclips.translate([0, 0, -1.0]), tb), overlap(tclips, swatch_board(p, 0))))
+for pat, xs in ((1, (-20.0, 20.0)), (0, (-40.0, 0.0, 40.0))):
+    tclips = union([swatch_clip(p, x) for x in xs])
+    tb = swatch_board(p, pat)
+    print("swatch base on a Skadis row with slots at %s mm: base on board %.3f, clips in board %.3f, clips in base %.3f, "
+          "clip heads against the tray and lid as they are set down %.3f, offering up %.3f, pulled 1 mm off collides %.2f, 1 mm lower collides %.2f"
+          % ("/".join("%+.0f" % x for x in xs), overlap(tbase, tb), overlap(tclips, tb), overlap(tclips, tbase),
+             overlap(tclips, tl.translate([0, S, 0])), overlap((tbase + tclips).translate([0, 0, p.sk_tab + 1.0]), tb),
+             overlap(tclips.translate([0, -1.0, 0]), tb), overlap(tclips.translate([0, 0, -1.0]), tb)))
 lift = p.sk_tab + 1.0
 for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
     clips = sum((skadis_clip(p, x) for x in xs[1:]), skadis_clip(p, xs[0]))
@@ -529,8 +529,8 @@ render([(_fb, amber), (hous, coral), (full.translate([0, 0, _dz]), grey), (d.tra
 _skb = base_skadis(p).translate([0, 0, _dzb])
 render([(skadis_board(p, 0, 140.0).translate([0, 0, _dzb]), amber), (_skb, coral), (clips0.translate([0, 0, _dzb]), coral), (hous, grey)] + _in(90.0),
        out / "swatch-housing-hung.png", 18, -40, "Swatch housing on the Skadis base on a board, drawer part way out")
-render([(tbase, grey), (tclips, coral)], out / "swatch-base.png", 28, -60, "Swatch tray's base for a Skadis board or a wall: two hook sockets, two screw holes")
-render([(swatch_board(p, 1), amber), (tbase, grey), (tclips, coral), (tray, teal)] + _some, out / "swatch-tray-hung.png", 18, -40,
+render([(tbase, grey), (tclips, coral)], out / "swatch-base.png", 28, -60, "Swatch tray's base for a Skadis board or a wall: five hook sockets, two screw holes")
+render([(swatch_board(p, 0), amber), (tbase, grey), (tclips, coral), (tray, teal)] + _some, out / "swatch-tray-hung.png", 18, -40,
        "Swatch tray locked onto its base on a Skadis board")
 render([(rbody, amber), (rlid.translate([0, 0, 25]), coral)], out / "roof-bin.png", 25, -60, "Roof bin and its lid: flanges for the ledges, finger tab, lid catches front and back")
 render([(rbin, amber)], out / "roof-bin-below.png", -30, -120, "Roof bin from below and behind the spool side")

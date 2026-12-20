@@ -275,9 +275,8 @@ class P:
     swb_sock_z: float = 3.5         # swatch base: bottom of the sockets above the shelf, a clip's head clear of it
     swb_cheek: float = 3.0          # thickness of the two cheeks beside the tray
     swb_cheek_len: float = 110.0    # how far forward they run from the back plate
-    swb_screw_x: float = 31.0       # wall screws, either side of centre
-    sw_sock_x: tuple = (-20.0, 20.0)  # swatch base: one row of two sockets. Every other row of a board has slots 40 mm
-                                      # apart at these places, so the base goes on such a row (20 mm up, down or sideways)
+    swb_screw_x: float = 30.0       # wall screws, either side of centre, between the sockets at 20 and 40
+    swb_plate_half: float = 46.0    # half width of the back plate, wide enough for the five sockets at sk_x
     sk_screw_z0: float = 16.0       # lower hole: high enough that a drill chuck (40 mm) clears the webs below it
 
     # ---- derived
@@ -862,7 +861,8 @@ def swb_geom(p: P):
     """Shared positions for the swatch tray's Skadis base, in the tray's coordinates: half width,
     front and rear faces of its back plate, the bottom of its sockets, socket height."""
     R, y0, yb, hw = sw_geom(p)
-    half = p.foot_x[1] + p.lock_gap + p.channel_t + 1.0 + p.swb_cheek
+    half = p.swb_plate_half                                   # the cheeks stand outside the hooks at +-40
+    assert half - p.swb_cheek >= max(p.sk_x) + p.sk_clip_w / 2 + 0.7
     # the tray is set down lock_slide behind its place, in front of the heads of the hook clips
     yf = yb + p.lock_slide + p.sk_head + 1.0 + p.sw_lid_gap + p.sw_lid_t
     hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
@@ -872,7 +872,8 @@ def swb_geom(p: P):
 def swatch_base(p: P):
     """A small shelf for the swatch tray that hangs on a Skadis board or screws to a wall. The tray
     locks onto it as onto a bay's roof. A low back plate stands against the board behind the tray,
-    with two hook sockets 40 mm apart. Two cheeks beside the tray carry the shelf back to the plate.
+    with the same five hook sockets as the bay's Skadis base, so it hangs on either row of slots:
+    three hooks at 0 and +-40 mm, or two at +-20. Two cheeks beside the tray carry the shelf back to the plate.
     Prints as modelled, underside on the bed, without supports."""
     R, y0, yb, hw = sw_geom(p)
     half, yf, yr, zs, hh = swb_geom(p)
@@ -893,10 +894,10 @@ def swatch_base(p: P):
     for y in (front + 9.0, 75.0, 150.0, yf - 9.0):
         parts.append(box(-half, half, y - 9.0, y + 9.0, z0, R))
     parts += seat(p, R, y0 + 0.2, yb)
-    parts.append(box(-half, half, yf, yr, z0, ztop))
+    parts.append(box(-p.swb_plate_half, p.swb_plate_half, yf, yr, z0, ztop))
     m = union(parts)
     hwk = p.sk_clip_w / 2 + p.sk_fit
-    for x in p.sw_sock_x:
+    for x in p.sk_x:
         m -= box(x - hwk, x + hwk, yf - 1.0, yr + 1.0, zs, zs + hh)
     # two wall screws, outside the sockets
     r0, r1 = p.sk_screw_d / 2, p.sk_screw_head / 2
@@ -1608,7 +1609,8 @@ if __name__ == "__main__":
     print("plate 8 footprint", fp, "; slots:", len(sw_slots(p)) - 1)
     # the base is a frame: its two hook clips lie in one of its openings
     fp = plate([[("swatch-base", bay["swatch-base"])]], root / "bay" / "plate-10-swatch-base.3mf",
-               inside=[("skadis-clip-1", bay["skadis-clip"], 0, -17.2), ("skadis-clip-2", bay["skadis-clip"], 0, 8.2)])
+               inside=[("skadis-clip-1", bay["skadis-clip"], 0, -17.2), ("skadis-clip-2", bay["skadis-clip"], 0, 8.2),
+                       ("skadis-clip-3", bay["skadis-clip"], 0, 62.0)])
     assert fp[1] <= 250, fp
     print("plate 10 footprint", fp)
     print("plate 9 footprint", plate([[("swatch-housing", bay["swatch-housing"])]], root / "bay" / "plate-9-swatch-housing.3mf"))
