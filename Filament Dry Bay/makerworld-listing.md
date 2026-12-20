@@ -4,7 +4,7 @@ Draft, not published. Written 2026-12-14 while the first full sleeve was printin
 
 TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps. The first ring (2.5 mm sleeve, 0.5 mm wall) was tried on 2026-12-17: it jammed in the bore, sat crooked, and had a seam knob on one side. The second has a 1.2 mm sleeve and a 0.45 mm wall, and the door's bore gained a 0.6 mm lead-in for the next door print. Slice the ring with the seam set to Random.
 
-TO FILL IN: the sleeve gained outside ribs on its side walls after the first full print bowed inward (about 20 cm3 more plastic, roughly 25 g). Every sleeve weight, time and total below is from the slice before the ribs and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
+TO FILL IN: on 2026-12-20 the sleeve's side walls, roof and floor went from 1.26 mm solid to 4 mm drawn solid and printed hollow (two wall loops and sparse infill give two 0.84 mm skins with infill between), because the first full sleeve bowed and its walls could be pushed in with a finger. The outside ribs added earlier were removed. The extra thickness comes out of the flange, which now stands 3.85 mm off the wall, so the sealing face (7.85 mm), the door, the 100 mm column spacing and the 234.1 mm row spacing are unchanged; the feet are 20.1 mm tall and all three bases changed with them. Not printed yet: the stiffness gain is an estimate (10 times or more), and so is the weight, roughly 300 to 400 g of PETG against 258 g before. Every sleeve weight, time and total below is from the old slice and needs a re-slice, and `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings again.
 
 TO FILL IN: the sleeve's hinge pin hole moved 0.4 mm deeper on 2026-12-18, not yet printed. The pin has 0.45 mm of play in its 2.2 mm holes and the gasket lip pushes the door out through it, so the lip along the bottom edge was barely pressed. On 2026-12-18 the bay read 10 to 12% with the pin out and the door clamped to the sleeve all round, against 16 to 19% on the hinge and magnets, but more desiccant went in at the same time, so that run does not show which of the two did it. A run with the clamps off and the pin back in is under way.
 
@@ -78,7 +78,7 @@ Everything prints without supports on a 256 mm bed.
 - The roof bin prints upside down, open rim on the plate, and its lid prints flat beside it.
 - The gasket prints flat in TPU. On the A1 that means feeding from the external spool, because the AMS lite does not take TPU.
 
-Check that the slicer shows the thin walls of the sleeve as solid lines with no gap down the middle. They are 1.26 mm, three lines of a 0.4 mm nozzle. The grid of ribs on the outside of the side walls keeps those walls from pulling inward as the print cools.
+The sleeve's side walls, roof and floor are 4 mm thick and are meant to print hollow. Keep 2 wall loops and sparse infill, and check in the slicer's preview that each wall shows two skins with infill between them. That makes them far stiffer than a solid wall of the same weight. Do not raise the wall loops until they print solid.
 
 **Assembly**
 
