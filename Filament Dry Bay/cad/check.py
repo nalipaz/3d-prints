@@ -270,19 +270,22 @@ print("Skadis base on a wall: four screw holes, %.0f mm either side of centre at
       % (p.sk_screw_x, *sk_screw_z(p), sk_screw_z(p)[1] - sk_screw_z(p)[0], hfit, max(overlap(sh, sk) for sh in shanks),
          *[_yb1 - (sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink + (p.sk_screw_head - p.sk_screw_d) / 2) for z in sk_screw_z(p)],
          max(overlap(skadis_clip(p, x), hd) for x in p.sk_x for hd in heads)))
-# swatch tray: on a bay's roof, and on a Skadis board
-from drybay import swatch_tray, swatch_clip, swatch_board, sw_geom, sw_slots, union
+# swatch tray: on a bay's roof, and on its own base on a Skadis board, with and without its lid
+from drybay import swatch_tray, swatch_base, swatch_lid, swatch_clip, swatch_board, sw_geom, sw_slots, swb_geom, union
 import trimesh
 from manifold3d import Manifold, Mesh
-tray = swatch_tray(p)
-_R, _sy0, _syb, _shw, _szs, _shh = sw_geom(p)
-tfit = max([overlap(tray.translate([0, S, h]), full) for h in (0.0, 1.0, 3.0, 6.0, 10.0)] +
-           [overlap(tray.translate([0, sy, 0]), full) for sy in np.arange(S, 5.99, -1.0)])
-print("swatch tray on a roof: %d slots; locked overlap %.3f, fitting path %.3f, lift 1 mm collides %.2f, "
-      "1 mm further forward %.2f, 1 mm back (the snap) %.2f, against a neighbour's tray 100 mm away %.3f"
-      % (len(sw_slots(p)) - 1, overlap(tray, full), tfit, overlap(tray.translate([0, 0, 1.0]), full),
-         overlap(tray.translate([0, -1.0, 0]), full), overlap(tray.translate([0, 1.0, 0]), full),
-         overlap(tray, tray.translate([p.pitch_x, 0, 0]))))
+tray, tbase, tlid = swatch_tray(p), swatch_base(p), swatch_lid(p)
+_R, _sy0, _syb, _shw = sw_geom(p)
+tl = tray + tlid
+for _nm, _tgt in (("a roof", full), ("its base", tbase)):
+    tfit = max([overlap(tl.translate([0, S, h]), _tgt) for h in (0.0, 1.0, 3.0, 6.0, 10.0, 30.0)] +
+               [overlap(tl.translate([0, sy, 0]), _tgt) for sy in np.arange(S, 5.99, -1.0)])
+    print("swatch tray with its lid on %s: locked overlap %.3f, fitting path %.3f, lift 1 mm collides %.2f, "
+          "1 mm further forward %.2f, 1 mm back (the snap) %.2f"
+          % (_nm, overlap(tl, _tgt), tfit, overlap(tray.translate([0, 0, 1.0]), _tgt),
+             overlap(tray.translate([0, -1.0, 0]), _tgt), overlap(tray.translate([0, 1.0, 0]), _tgt)))
+print("swatch tray: %d slots; trays with lids on neighbouring roofs 100 mm apart %.3f; bases side by side 100 mm apart %.3f"
+      % (len(sw_slots(p)) - 1, overlap(tl, tl.translate([p.pitch_x, 0, 0])), overlap(tbase, tbase.translate([100.0, 0, 0]))))
 _tm = trimesh.load(Path(__file__).resolve().parent.parent / "out" / "bay" / "filament-sample-plate.stl", process=True)
 _pl = Manifold(Mesh(vert_properties=np.asarray(_tm.vertices, dtype=np.float32), tri_verts=np.asarray(_tm.faces, dtype=np.uint32)))
 _pb = _pl.bounding_box()
@@ -290,20 +293,24 @@ _pb = _pl.bounding_box()
 _stand = _tf(_pl, [[1, 0, 0, -(_pb[0] + _pb[3]) / 2], [0, 0, -1, _pb[5]], [0, 1, 0, -_pb[1]]])
 def plate_in(i):
     return _stand.translate([0, sw_slots(p)[i] + p.sw_rib + (p.sw_pitch - p.sw_rib - (_pb[5] - _pb[2])) / 2, _R + p.sw_floor])
-print("swatch tray: a sample plate %.1f x %.1f x %.1f in the first, middle and last slot overlaps %.3f; it stands %.1f mm above the walls; "
-      "slot %.1f mm for a %.1f mm plate; ribs leave %.1f mm between them for a %.1f mm wide plate"
-      % (_pb[3] - _pb[0], _pb[4] - _pb[1], _pb[5] - _pb[2],
-         max(overlap(plate_in(i), tray) for i in (0, (len(sw_slots(p)) - 1) // 2, len(sw_slots(p)) - 2)),
-         (_pb[4] - _pb[1]) - p.sw_wall_h, p.sw_pitch - p.sw_rib, _pb[5] - _pb[2],
+_ends = (0, (len(sw_slots(p)) - 1) // 2, len(sw_slots(p)) - 2)
+assert abs((_pb[4] - _pb[1]) - p.sw_plate_h) < 0.3, "sw_plate_h no longer matches the sample plate"
+print("swatch tray: a sample plate %.1f x %.1f x %.1f in the first, middle and last slot overlaps the tray %.3f and the lid %.3f; "
+      "it stands %.1f mm above the walls; slot %.1f mm for a %.1f mm plate; ribs leave %.1f mm between them for a %.1f mm wide plate"
+      % (_pb[3] - _pb[0], _pb[4] - _pb[1], _pb[5] - _pb[2], max(overlap(plate_in(i), tray) for i in _ends),
+         max(overlap(plate_in(i), tlid) for i in _ends), (_pb[4] - _pb[1]) - p.sw_wall_h, p.sw_pitch - p.sw_rib, _pb[5] - _pb[2],
          2 * (30.0 + p.sw_side - p.sw_rib_in), _pb[3] - _pb[0]))
+print("swatch lid: closed overlap %.3f; snap ridges stand %.1f mm into the wall line over %.0f mm each side; "
+      "interference lifting it 1, 2, 4, 6 mm: %s"
+      % (overlap(tlid, tray), p.sw_lid_catch - p.sw_lid_gap, p.sw_lid_catch_len,
+         ", ".join("%.1f" % overlap(tlid.translate([0, 0, h]), tray) for h in (1.0, 2.0, 4.0, 6.0))))
 for pat, (up, lo) in ((0, ((0.0,), (-20.0, 20.0))), (1, ((-20.0, 20.0), (0.0,)))):
     tclips = union([swatch_clip(p, x, 1) for x in up] + [swatch_clip(p, x, 0) for x in lo])
     tb = swatch_board(p, pat)
-    last = plate_in(len(sw_slots(p)) - 2)
-    print("swatch tray on Skadis, upper sockets on a row with slots at %s: tray on board %.3f, clips in board %.3f, clips in tray %.3f, "
-          "clip heads against the last plate %.3f, offering up %.3f, pulled 1 mm off collides %.2f, 1 mm lower collides %.2f"
-          % ("0" if pat == 0 else "+-20", overlap(tray, tb), overlap(tclips, tb), overlap(tclips, tray), overlap(tclips, last),
-             max(overlap((tray + tclips).translate([0, 0, h]), tb) for h in (p.sk_tab + 1.0,)),
+    print("swatch base on Skadis, upper sockets on a row with slots at %s: base on board %.3f, clips in board %.3f, clips in base %.3f, "
+          "clip heads against the tray and lid as they are set down %.3f, offering up %.3f, pulled 1 mm off collides %.2f, 1 mm lower collides %.2f"
+          % ("0" if pat == 0 else "+-20", overlap(tbase, tb), overlap(tclips, tb), overlap(tclips, tbase),
+             overlap(tclips, tl.translate([0, S, 0])), overlap((tbase + tclips).translate([0, 0, p.sk_tab + 1.0]), tb),
              overlap(tclips.translate([0, -1.0, 0]), tb), overlap(tclips.translate([0, 0, -1.0]), tb)))
 lift = p.sk_tab + 1.0
 for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
@@ -479,10 +486,13 @@ render([(sk, grey), (clips0, coral)], out / "skadis-base-back.png", 20, 120, "Sk
 render([(skadis_board(p, 0, 140.0), amber), (sk, coral), (clips0, coral), (full, grey), (d, teal)], out / "skadis-hung.png", 12, -35,
        "A bay on its Skadis base, hung on a piece of board")
 _some = [(plate_in(i), c) for i, c in ((1, teal), (4, coral), (5, amber), (9, violet), (10, teal), (16, coral))]
-render([(tray, grey)] + _some, out / "swatch-tray.png", 30, -60, "Swatch tray: sample plates stand in slots; hook sockets in the rear wall")
+render([(tray, grey)] + _some, out / "swatch-tray.png", 30, -60, "Swatch tray: sample plates stand in slots")
+render([(tray, grey), (tlid.translate([0, 0, 45]), teal)] + _some, out / "swatch-tray-lid.png", 22, -60, "Swatch tray and its optional snap-on lid")
 render([(tray, grey)], out / "swatch-tray-below.png", -35, -60, "Swatch tray from below: runners with the same lugs and snap pocket as a bay's feet")
 render([(full, grey), (d, teal), (tray, coral)] + _some, out / "swatch-tray-on-bay.png", 20, -50, "Swatch tray locked onto the roof of the top bay")
-render([(swatch_board(p, 1), amber), (tray, grey), (tclips, coral)] + _some, out / "swatch-tray-hung.png", 18, -40, "Swatch tray hung on a Skadis board by three hook clips")
+render([(tbase, grey), (tclips, coral)], out / "swatch-base.png", 28, -60, "Swatch tray's base for a Skadis board or a wall: hook sockets in two rows, two screw holes")
+render([(swatch_board(p, 1), amber), (tbase, grey), (tclips, coral), (tray, teal)] + _some, out / "swatch-tray-hung.png", 18, -40,
+       "Swatch tray locked onto its base on a Skadis board")
 render([(rbody, amber), (rlid.translate([0, 0, 25]), coral)], out / "roof-bin.png", 25, -60, "Roof bin and its lid: flanges for the ledges, finger tab, lid catches front and back")
 render([(rbin, amber)], out / "roof-bin-below.png", -30, -120, "Roof bin from below and behind the spool side")
 import matplotlib.pyplot as plt

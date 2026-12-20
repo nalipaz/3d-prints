@@ -251,7 +251,7 @@ class P:
     sk_screw_head: float = 9.0      # countersink, for a flat head up to 8.5 mm
     sk_screw_sink: float = 0.4      # the head sits this far below the face, clear of the bay's back wall
     # swatch tray: a slotted box for filament sample plates that are not on a door. It locks onto the
-    # roof of the top bay the way a bay does, or hangs on a Skadis board by the same hook clips.
+    # roof of the top bay the way a bay does, or onto its own small base on a Skadis board or a wall.
     sw_back: float = 146.0          # rear of the tray on a roof (Y), the same as the fixed base
     sw_floor: float = 5.0           # top of the floor above the roof: over the roof's ribs
     sw_wall_h: float = 18.0         # side walls above the floor; a 28 mm plate stands 10 mm proud
@@ -260,8 +260,16 @@ class P:
     sw_rib_in: float = 2.5          # how far the ribs stand in from the side walls
     sw_side: float = 0.4            # plate to side wall, each side
     sw_front: float = 2.0           # front wall
-    sw_rear_clear: float = 4.5      # behind the last slot, for the heads of hook clips
-    sw_sock_z: float = 8.5          # bottom of the lower row of sockets above the tray's underside
+    sw_plate_h: float = 29.3        # a sample plate standing on its lower edge, catches included
+    sw_lid_t: float = 1.6           # lid: top and skirt thickness
+    sw_lid_gap: float = 0.3         # lid skirt to the tray's walls, each side
+    sw_lid_skirt: float = 6.0       # how far the skirt comes down outside the walls
+    sw_lid_catch: float = 0.8       # ridge inside each long side of the skirt, snapping into a groove in the wall
+    sw_lid_catch_len: float = 40.0
+    swb_sock_z: float = 5.0         # swatch base: bottom of the lower row of sockets above the shelf
+    swb_cheek: float = 3.0          # thickness of the two cheeks beside the tray
+    swb_cheek_len: float = 110.0    # how far forward they run from the back plate
+    swb_screw_x: float = 31.0       # wall screws, either side of centre
     sw_sock_x: tuple = (-20.0, 0.0, 20.0)
     sk_screw_z0: float = 16.0       # lower hole: high enough that a drill chuck (40 mm) clears the webs below it
 
@@ -692,17 +700,14 @@ def skadis_board(p: P, pattern=0, width=320.0, rows=(-2, 6)):
 
 def sw_geom(p: P):
     """Shared positions for the swatch tray as it sits locked on a bay's roof: roof level, front and
-    rear (Y), half width, and the bottoms of its two rows of sockets."""
-    R = p.inner_h + p.wall
-    y0 = p.flange_d + p.flange + 0.3
-    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
-    return R, y0, p.sw_back, p.foot_x[1], (R + p.sw_sock_z, R + p.sw_sock_z + 20.0), hh
+    rear (Y) and half width."""
+    return p.inner_h + p.wall, p.flange_d + p.flange + 0.3, p.sw_back, p.foot_x[1]
 
 
 def sw_slots(p: P):
     """Y of the front face of each slot's leading rib."""
-    R, y0, yb, hw, zs, hh = sw_geom(p)
-    a, b = y0 + p.sw_front, yb - p.sw_rear_clear
+    R, y0, yb, hw = sw_geom(p)
+    a, b = y0 + p.sw_front, yb - p.sw_front
     n = int((b - a - p.sw_rib) / p.sw_pitch)
     return [a + i * p.sw_pitch for i in range(n + 1)]       # n slots lie between n + 1 ribs
 
@@ -710,16 +715,13 @@ def sw_slots(p: P):
 def swatch_tray(p: P):
     """Slotted tray for filament sample plates, modelled locked onto a bay's roof. Underneath it has
     a bay's feet, cut down to the height of the roof's ribs: two runners with the same lugs and the
-    same snap pocket. Its rear wall is a plate with hook sockets at two heights, 20 mm apart like
-    the rows of a Skadis board, so one row meets slots at +-20 mm and the other a slot at 0.
-    Prints as modelled, underside on the bed, without supports."""
-    R, y0, yb, hw, zs, hh = sw_geom(p)
+    same snap pocket. It locks onto a roof or onto its own Skadis base. Prints as modelled,
+    underside on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
     fi, fo = p.foot_x
     zf = R + p.sw_floor
     ztop = zf + p.sw_wall_h
-    yp = yb + p.sk_t1                                         # rear face, against the board
-    zplate = zs[1] + hh + p.sk_head + 4.0
-    body = box(-hw, hw, y0, yb + 0.01, R, ztop) + box(-hw, hw, yb, yp, R, zplate)
+    body = box(-hw, hw, y0, yb, R, ztop)
     # underside: grooves for the roof's inner ribs, and the lugs that slide under its lips
     gi = fi - p.channel_clear - p.channel_t - 0.4
     dy, e = p.detent_y, 0.7
@@ -728,7 +730,7 @@ def swatch_tray(p: P):
     cuts, lugs = [], []
     for sx in (-1, 1):
         a, b = sorted((sx * gi, sx * fi))
-        cuts.append(box(a, b, y0 - 1, yp + 1, R - 1, R + p.channel_h + 0.4))
+        cuts.append(box(a, b, y0 - 1, yb + 1, R - 1, R + p.channel_h + 0.4))
         a, b = sorted((sx * fi, sx * fo))
         for cut in (relief, pocket):
             cuts.append(prism_yz(cut, a - 0.01, b + 0.01))
@@ -738,7 +740,7 @@ def swatch_tray(p: P):
     # the inside, then the ribs back in
     xi = 30.0 + p.sw_side
     assert hw - xi >= 2.0, "side walls too thin"
-    cuts.append(box(-xi, xi, y0 + p.sw_front, yb, zf, ztop + 1))
+    cuts.append(box(-xi, xi, y0 + p.sw_front, yb - p.sw_front, zf, ztop + 1))
     m = union([body] + lugs) - union(cuts)
     ribs = []
     c = 0.8                                                   # lead-in at the top of each rib
@@ -749,26 +751,104 @@ def swatch_tray(p: P):
             a, b = sorted((sx * (xi + 0.01), sx * (xi - p.sw_rib_in)))
             ribs.append(prism_yz(prof, a, b))
     m += union(ribs)
+    return m - union(sw_catch(p, 0.15))
+
+
+def sw_catch(p: P, grow=0.0):
+    """The lid's two snap ridges, in place on a closed lid. With `grow` they are the grooves they
+    snap into, in the outside of the tray's long walls."""
+    R, y0, yb, hw = sw_geom(p)
+    zc = R + p.sw_floor + p.sw_wall_h - p.sw_lid_skirt + 2.0
+    c, g = p.sw_lid_catch + grow, p.sw_lid_gap
+    ym = (y0 + yb) / 2
+    out = []
+    for sx in (-1, 1):
+        x = sx * (hw + g)
+        pts = [(x + sx * 0.01, zc - c - grow), (x - sx * c, zc), (x + sx * 0.01, zc + c + grow)]
+        out.append(_xz(pts, ym - p.sw_lid_catch_len / 2 - grow, ym + p.sw_lid_catch_len / 2 + grow))
+    return out
+
+
+def swatch_lid(p: P):
+    """Optional lid for the swatch tray, modelled closed. It rests on top of the walls, a skirt comes
+    down outside them, and a ridge inside each long side snaps into a groove in the wall. Prints
+    upside down, its top on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    g, t = p.sw_lid_gap, p.sw_lid_t
+    ztop = R + p.sw_floor + p.sw_wall_h
+    zl = R + p.sw_floor + p.sw_plate_h + 1.0                  # underside of the lid's top, 1 mm over the plates
+    m = box(-hw - g - t, hw + g + t, y0 - g - t, yb + g + t, ztop - p.sw_lid_skirt, zl + t)
+    m -= box(-hw - g, hw + g, y0 - g, yb + g, ztop - p.sw_lid_skirt - 1, ztop)
+    m -= box(-hw + 1.2, hw - 1.2, y0 + 1.2, yb - 1.2, ztop - 0.01, zl)
+    return m + union(sw_catch(p))
+
+
+def swb_geom(p: P):
+    """Shared positions for the swatch tray's Skadis base, in the tray's coordinates: half width,
+    front and rear faces of its back plate, the bottoms of its two rows of sockets, socket height."""
+    R, y0, yb, hw = sw_geom(p)
+    half = p.foot_x[1] + p.lock_gap + p.channel_t + 1.0 + p.swb_cheek
+    # the tray is set down lock_slide behind its place, in front of the heads of the hook clips
+    yf = yb + p.lock_slide + p.sk_head + 1.0 + p.sw_lid_gap + p.sw_lid_t
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    return half, yf, yf + p.sk_t1, (R + p.swb_sock_z, R + p.swb_sock_z + 20.0), hh
+
+
+def swatch_base(p: P):
+    """A small shelf for the swatch tray that hangs on a Skadis board or screws to a wall. The tray
+    locks onto it as onto a bay's roof. A back plate stands against the board behind the tray, with
+    hook sockets at two heights, 20 mm apart like the rows of a board, so one row meets slots at
+    +-20 mm and the other a slot at 0. Two cheeks beside the tray carry the shelf back to the plate.
+    Prints as modelled, underside on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    half, yf, yr, zs, hh = swb_geom(p)
+    z0 = R - p.base_t
+    f = p.flange
+    front = -6.0
+    ztop = zs[1] + hh + p.sk_head + 4.0
+    parts = []
+    rail = p.foot_x[0] - p.channel_clear - p.channel_t - 3.0
+    stop = [(0.0, R - 0.01), (0.0, R + f), (p.flange_d, R + f), (p.flange_d + f, R - 0.01)]
+    cheek = [(yf - p.swb_cheek_len, R - 0.01), (yf + 0.01, R - 0.01), (yf + 0.01, ztop), (yf - 6.0, ztop)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * rail, sx * half))
+        parts.append(box(a, b, front, yf + 0.01, z0, R))
+        parts.append(prism_yz(stop, a, b))                    # stands in for the flange of a bay
+        a, b = sorted((sx * (half - p.swb_cheek), sx * half))
+        parts.append(prism_yz(cheek, a, b))
+    for y in (front + 9.0, 85.0, yf - 9.0):
+        parts.append(box(-half, half, y - 9.0, y + 9.0, z0, R))
+    parts += seat(p, R, y0 + 0.2, yb)
+    parts.append(box(-half, half, yf, yr, z0, ztop))
+    m = union(parts)
     hwk = p.sk_clip_w / 2 + p.sk_fit
     for z in zs:
         for x in p.sw_sock_x:
-            m -= box(x - hwk, x + hwk, yb - 1.0, yp + 1.0, z, z + hh)
+            m -= box(x - hwk, x + hwk, yf - 1.0, yr + 1.0, z, z + hh)
+    # two wall screws, outside the sockets
+    r0, r1 = p.sk_screw_d / 2, p.sk_screw_head / 2
+    for sx in (-1, 1):
+        x, z, y = sx * p.swb_screw_x, (zs[0] + zs[1] + hh) / 2, yf + p.sk_screw_sink
+        m -= cyl_y(p.sk_screw_d, yf - 1.0, yr + 1.0, x, z)
+        m -= _tf(Manifold.cylinder(r1 - r0, r0, r1, 48), [[1, 0, 0, x], [0, 0, -1, y + (r1 - r0)], [0, 1, 0, z]])
+        m -= cyl_y(p.sk_screw_head, yf - 1.0, y + 0.01, x, z)
     return m
 
 
 def swatch_clip(p: P, x, row):
-    """A Skadis hook clip in one of the tray's sockets (row 0 lower, 1 upper)."""
+    """A Skadis hook clip in one of the swatch base's sockets (row 0 lower, 1 upper)."""
     top, yb0, yb1, zt = sk_geom(p)
-    R, y0, yb, hw, zs, hh = sw_geom(p)
-    return skadis_clip(p, x).translate([0, yb - (yb1 - p.sk_t1), zs[row] + hh - zt])
+    half, yf, yr, zs, hh = swb_geom(p)
+    return skadis_clip(p, x).translate([0, yr - yb1, zs[row] + hh - zt])
 
 
 def swatch_board(p: P, pattern=0):
-    """A piece of Skadis board behind the tray, placed so that the tray's upper sockets meet a row
+    """A piece of Skadis board behind the swatch base, placed so that the upper sockets meet a row
     of slots. pattern 0 puts that row's slots at 0 and +-40 mm, pattern 1 at +-20 mm."""
     top, yb0, yb1, zt = sk_geom(p)
-    R, y0, yb, hw, zs, hh = sw_geom(p)
-    return skadis_board(p, pattern, 200.0, (-3, 3)).translate([0, yb - (yb1 - p.sk_t1), zs[1] + hh - zt])
+    half, yf, yr, zs, hh = swb_geom(p)
+    return skadis_board(p, pattern, 200.0, (-3, 3)).translate([0, yr - yb1, zs[1] + hh - zt])
+
 
 
 def mag_z(p: P):
@@ -1401,8 +1481,10 @@ if __name__ == "__main__":
     bay["base-fixed"] = base(p)
     bay["base-skadis"] = base_skadis(p)
     bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
-    R, sy0, syb, shw, szs, shh = sw_geom(p)
+    R, sy0, syb, shw = sw_geom(p)
     bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])
+    bay["swatch-base"] = swatch_base(p).translate([0, 0, -R + p.base_t])
+    bay["swatch-lid"] = _tf(swatch_lid(p), [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0]])       # top on the bed
     for name, mf in bay.items():
         save_stl(mf, root / "bay" / f"{name}.stl")
         print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
@@ -1448,7 +1530,9 @@ if __name__ == "__main__":
                root / "bay" / "combo-yoke-wedge-and-roof-bin.3mf")
     assert fp[0] <= 240 and fp[1] <= 250, fp
     print("combined arms, wedge and roof bin footprint", fp)
-    print("plate 8 footprint", plate([[("swatch-tray", bay["swatch-tray"])],
-                                      [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(3)]],
-                                     root / "bay" / "plate-8-swatch-tray.3mf"), "; slots:", len(sw_slots(p)) - 1)
+    fp = plate([[("swatch-lid", bay["swatch-lid"])],
+                [("swatch-tray", bay["swatch-tray"])] + [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(3)],
+                [("swatch-base", bay["swatch-base"])]], root / "bay" / "plate-8-swatch-tray.3mf")
+    assert fp[0] <= 244 and fp[1] <= 250, fp
+    print("plate 8 footprint", fp, "; slots:", len(sw_slots(p)) - 1)
     print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")
