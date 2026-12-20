@@ -258,6 +258,17 @@ wfit = max([overlap(unit.translate([0, S, h]), sk) for h in (0.0, 1.0, 3.0, 6.0,
            [overlap(unit.translate([0, sy, 0]), sk) for sy in np.arange(S, 5.99, -1.0)])
 print("Skadis base: seated overlap %.3f, door swing %.3f, fitting path %.3f, lift 1 mm collides %.2f"
       % (overlap(unit, sk), wb, wfit, overlap(unit.translate([0, 0, 1.0]), sk)))
+# the same base screwed to a wall: two flat-head screws on the centre line, heads below the plate's face
+from drybay import sk_geom, sk_screw_z, sk_front_y, cyl_y
+_top, _yb0, _yb1, _zt = sk_geom(p)
+heads = [cyl_y(8.5, sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink, _yb1 + 30.0, 0.0, z) for z in sk_screw_z(p)]
+shanks = [cyl_y(4.2, _yb0, _yb1 + 30.0, 0.0, z) for z in sk_screw_z(p)]
+hfit = max(max(overlap(unit.translate([0, S, h]), hd) for h in (0.0, 1.0, 3.0, 6.0, 10.0, 20.0)) for hd in heads)
+print("Skadis base on a wall: screw holes at Z %.1f and %.1f (%.0f mm apart), 8.5 mm heads against the bay as it is fitted %.3f, "
+      "shanks against the base %.3f, plastic under the heads %.1f and %.1f mm, a clip in the middle socket against the upper hole %.3f"
+      % (*sk_screw_z(p), sk_screw_z(p)[1] - sk_screw_z(p)[0], hfit, max(overlap(sh, sk) for sh in shanks),
+         *[_yb1 - (sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink + (p.sk_screw_head - p.sk_screw_d) / 2) for z in sk_screw_z(p)],
+         overlap(skadis_clip(p, 0.0), heads[1])))
 lift = p.sk_tab + 1.0
 for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
     clips = sum((skadis_clip(p, x) for x in xs[1:]), skadis_clip(p, xs[0]))
@@ -426,6 +437,8 @@ for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed
     render(scene, out / f"{name}.png", 8, 20, title)
 clips0 = sum((skadis_clip(p, x) for x in (0.0, 40.0)), skadis_clip(p, -40.0))
 render([(sk, grey), (clips0, coral)], out / "skadis-base.png", 28, -60, "Skadis base: five sockets in the back plate, hook clips in three of them")
+render([(sk, grey), (heads[0] ^ sk.hull(), coral), (heads[1] ^ sk.hull(), coral)], out / "skadis-base-wall.png", 20, -75,
+       "The same base for a wall: two countersunk screw holes on the centre line of the back plate")
 render([(sk, grey), (clips0, coral)], out / "skadis-base-back.png", 20, 120, "Skadis base from behind: the hooks that go through the board")
 render([(skadis_board(p, 0, 140.0), amber), (sk, coral), (clips0, coral), (full, grey), (d, teal)], out / "skadis-hung.png", 12, -35,
        "A bay on its Skadis base, hung on a piece of board")

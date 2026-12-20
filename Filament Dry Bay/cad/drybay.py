@@ -244,6 +244,11 @@ class P:
     sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
     sk_web_t: float = 4.0
     sk_row: float = 260.0           # rows of bays on the board are this far apart
+    # the same base screws straight to a wall: two countersunk holes on the centre line, one stud wide
+    sk_screw_d: float = 4.6         # clearance for a #8 (4.2 mm) or M4 wood screw
+    sk_screw_head: float = 9.0      # countersink, for a flat head up to 8.5 mm
+    sk_screw_sink: float = 0.4      # the head sits this far below the face, clear of the bay's back wall
+    sk_screw_z0: float = 16.0       # lower hole: high enough that a drill chuck (40 mm) clears the webs below it
 
     # ---- derived
     @property
@@ -605,7 +610,35 @@ def base_skadis(p: P):
     hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
     for x in p.sk_x:
         m -= box(x - hw, x + hw, yf - 1.0, yb1 + 1.0, zt - hh, zt)
+    for z in sk_screw_z(p):
+        m -= sk_screw_cut(p, z)
     return m
+
+
+def sk_screw_z(p: P):
+    """Heights of the two wall-screw holes. The upper one sits just under the middle socket, clear
+    of the head of a hook clip in it."""
+    top, yb0, yb1, zt = sk_geom(p)
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    return p.sk_screw_z0, zt - hh - p.sk_head - p.sk_screw_head / 2 - 2.5
+
+
+def sk_front_y(p: P, z):
+    """Front face of the Skadis base's back plate at height z (it thins toward the top)."""
+    top, yb0, yb1, zt = sk_geom(p)
+    yf = yb1 - p.sk_t1
+    za, zb = -p.wall + 6.0, zt - 24.0
+    return yb0 if z <= za else yf if z >= zb else yb0 + (yf - yb0) * (z - za) / (zb - za)
+
+
+def sk_screw_cut(p: P, z, x=0.0):
+    """A wall-screw hole through the back plate at height z: shank, 90 degree countersink, and room
+    in front of it for the head."""
+    top, yb0, yb1, zt = sk_geom(p)
+    y = sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink     # deepest point of the face across the head
+    r0, r1 = p.sk_screw_d / 2, p.sk_screw_head / 2
+    cone = _tf(Manifold.cylinder(r1 - r0, r0, r1, 48), [[1, 0, 0, x], [0, 0, -1, y + (r1 - r0)], [0, 1, 0, z]])
+    return cyl_y(p.sk_screw_d, yb0 - 1.0, yb1 + 1.0, x, z) + cone + cyl_y(p.sk_screw_head, yb0 - 1.0, y + 0.01, x, z)
 
 
 def skadis_clip(p: P, x=0.0):
