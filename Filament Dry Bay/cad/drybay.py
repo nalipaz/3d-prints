@@ -157,6 +157,7 @@ class P:
     lid_snap_gap: float = 0.85   # room between the lid's skirt and the back wall for that ridge
     lid_snap_w: float = 30.0     # the catch runs this far along the middle of the back wall
     arm_neck: float = 1.4        # the arm's wedge end is an open hook; its mouth is narrower than the 1.75 mm pin, so it snaps on
+    hook_strap: float = 3.0      # extra height above the hook: the arm now hangs the open door, about 33 N of pull each
     hook_finger: float = 1.0     # the door-side jaw of that hook is a spring finger this thick beside the hole
     keeper_gap: float = 0.6      # room between the arm's outer face and the keeper wall on the wedge
     hook_slit: float = 0.6       # relief slit behind the finger
@@ -752,14 +753,21 @@ def arm(p: P, a, b, side=1):
     ring = [(y0 + p.arm_end_r * math.cos(t), z0 + p.arm_end_r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 49)[:-1]]
     c0, c1 = sorted((side * (p.arm_x0 - 0.5), side * (p.arm_x1 - p.arm_end_t)))
     m -= prism_yz(ring, c0, c1)
-    # Both ends are open hooks: a mouth runs from the hole out through the arm's lower edge, so the
-    # arm lifts off its two pins. The wedge comes out for refilling, and a broken arm can be swapped
-    # without touching the pins (which may be glued into the door). Push and pull act along the arm,
-    # across the mouths, so they cannot unhook it.
+    # The door end is a closed eye and the wedge end an open hook: a mouth runs from the hole out
+    # through the arm's lower edge, so the arm lifts off the wedge's pin and the wedge comes out for
+    # refilling. With the door open the arms carry its weight and the spool's, pulling along their
+    # length. A hook opens under that pull, because the load has to go round the hole through the
+    # strip above it, so that strip is made taller at the wedge end. At the door end, which is only
+    # 1 mm thick, a hook would not be strong enough at any height, and a pin working loose there
+    # drops the door, so it is an eye: the pin goes in through the rib, the eye and the tab.
     dy, dz = math.sin(ang), -math.cos(ang)            # square to the arm, towards its lower edge
     n = p.arm_neck / 2
     far = r + 1.0
-    for (yc, zc), sgn in ((b, 1.0), (a, -1.0)):       # sgn: +1 at the wedge end, -1 at the door end
+    hs = p.hook_strap
+    (yb, zb), ca, sa = b, math.cos(ang), math.sin(ang)
+    strap = [(-12.0 - hs, -r + 0.01), (-9.0, -r - hs), (1.5, -r - hs), (r - 0.2, -1.5), (r - 0.2, 0.0), (-12.0 - hs, 0.0)]
+    m += prism_yz([(yb + ca * u + dy * v, zb + sa * u + dz * v) for u, v in strap], x0, x1) - cyl_x(p.arm_hole, x0 - 1, x1 + 1, yb, zb)
+    for (yc, zc), sgn in ((b, 1.0),):                 # sgn: +1 at the wedge end
         ty, tz = sgn * math.cos(ang), sgn * math.sin(ang)   # u points at the arm's tip, away from its middle
 
         def local(uv):                                # u along the arm from the pin, v towards the lower edge
