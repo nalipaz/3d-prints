@@ -36,6 +36,9 @@ class P:
     flange: float = 3.85         # how far the mouth flange stands out from the wall (wall + flange = 7.85 sealing face).
                                  # Sized so that bays side by side sit 100 mm apart, which suits IKEA Skadis boards.
     flange_d: float = 5.0        # straight depth of the flange before its 45 degree chamfer
+    lug_slope_deg: float = 60.0  # back faces of the hinge lugs and magnet ears, measured from the bed when the sleeve
+                                 # prints mouth-up. At 45 the first lines of each lug, which start from nothing on
+                                 # the wall, came out as loose strings on the first full sleeve.
 
     # ---- door
     door_t: float = 4.0          # door thickness round its edge: gasket groove, hinge and magnets
@@ -401,7 +404,8 @@ def sleeve(p: P, depth=None):
     # hinge lugs hanging below the bottom flange
     front = -(p.door_gap + p.door_t)
     lb, lt = p.lug_bottom, p.lug_bottom + p.knuckle
-    back_y = p.flange_d + (-t - lb)       # where the 45 degree back face meets the wall
+    run = math.tan(math.radians(p.lug_slope_deg))   # how far back (up, in the print) a sloped face runs per mm it stands out
+    back_y = p.flange_d + (-t - lb) * run  # where the lug's sloped back face meets the wall
     # the part in front of the sealing face is a round knuckle so the door edge can swing past it
     r = p.knuckle / 2
     hy = p.hinge_y + p.hinge_bias
@@ -414,7 +418,7 @@ def sleeve(p: P, depth=None):
     # magnet ears above the top flange
     top = H + p.land
     ear_poly = [(0, H + t), (0, top + p.mag_ear_h), (p.flange_d, top + p.mag_ear_h),
-                (p.flange_d + p.mag_ear_h + f, H + t)]
+                (p.flange_d + (p.mag_ear_h + f) * run, H + t)]
     for sx in (-1, 1):
         parts.append(prism_yz(ear_poly, sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2))
         # raised pad round the magnet: a hard stop for the door, which brings the two magnets
