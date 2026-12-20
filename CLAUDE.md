@@ -22,3 +22,8 @@
 - Files saved from Bambu Studio can overwrite generated `.3mf` files in `out/`. Where a project has a build script, rebuild from `cad/` instead of editing the `.3mf` by hand.
 - `.venv/` folders are ignored. Keep `requirements.txt` current when a project's Python dependencies change.
 - A whole project that is not public (our own design, not ready to share) lives in its own private GitHub repo and is linked here as a git submodule at its project folder (`Barber Pole/` is `nalipaz/barber-pole`). Commit its files in that repo, never in this one, and keep its description out of this repo's README beyond the folder name. Run `git submodule update --init "<Project>"` to fetch it.
+
+# Filament spools
+
+- The A1 with the AMS Lite does not subtract used filament from the Filament Manager library, so a spool's current weight is entered by hand: weigh the spool and subtract the empty spool's weight.
+- Empty spool weights: Hobby Lobby 1 kg about 184 g and SUNLU 1 kg (newer spool) about 173 g, both from weighing new full spools on 2026-12-19 (1184 g and 1173 g, taking the filament as exactly 1000 g). Bambu reusable spool with its cardboard core about 250 g, from published figures. Replace a figure when an empty spool of that kind is weighed.
