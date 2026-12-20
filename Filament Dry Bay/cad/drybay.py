@@ -1223,7 +1223,6 @@ if __name__ == "__main__":
     # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
     cut = p.wedge_h - 7.0
     test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
-    test["hygrometer-seal-tpu"] = hygro_seal(p)
     # sample pocket test: the patch of door round the pocket, 3 mm thick, to try a sample plate's fit
     # and click without printing a door
     yo = -(p.door_gap + p.door_t)
@@ -1233,9 +1232,6 @@ if __name__ == "__main__":
         save_stl(mf, root / "test-fit" / f"{name}.stl")
     plate([[("test-sample-pocket", test["test-sample-pocket"])]], root / "test-fit" / "test-sample-pocket-plate.3mf")
     print("sample pocket test piece:", size(test["test-sample-pocket"]), "mm")
-    plate([[("hygrometer-seal-tpu", test["hygrometer-seal-tpu"])]], root / "test-fit" / "test-hygrometer-seal-tpu-plate.3mf")
-    print("hygrometer seal:", size(test["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
-          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
     plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
@@ -1252,6 +1248,7 @@ if __name__ == "__main__":
     }
     bay["roof-bin"] = to_print_bin(p, roof_bin(p))
     bay["roof-bin-lid"] = to_print_bin_lid(p, bin_lid(p))
+    bay["hygrometer-seal-tpu"] = hygro_seal(p)
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
     bay["base-skadis"] = base_skadis(p)
@@ -1266,7 +1263,11 @@ if __name__ == "__main__":
         [[("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
         root / "bay" / "plate-4-yoke-and-wedge.3mf"))
-    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
+    # both TPU parts on one plate: the door gasket and the seal ring for the hygrometer
+    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])], [("hygrometer-seal-tpu", bay["hygrometer-seal-tpu"])]],
+                                     root / "bay" / "plate-5-gasket-tpu.3mf"))
+    print("hygrometer seal:", size(bay["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
+          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])]], root / "bay" / "plate-7-roof-bin.3mf"))
     prof, k = bin_profile(p)
     w = p.wedge_wall

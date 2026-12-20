@@ -2,7 +2,7 @@
 
 Draft, not published. Written 2026-12-14 while the first full sleeve was printing. Items marked TO FILL IN wait on the finished bay: the humidity result, the photos, whether the stacking parts have been tried, and the category.
 
-TO FILL IN: a TPU seal ring for the hygrometer is drawn but not tried (`out/test-fit/hygrometer-seal-tpu.stl`). The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. If the ring helps, add it to plate 5, to the parts list and to the assembly steps. The first ring (2.5 mm sleeve, 0.5 mm wall) was tried on 2026-12-17: it jammed in the bore, sat crooked, and had a seam knob on one side. The second has a 1.2 mm sleeve and a 0.45 mm wall, and the door's bore gained a 0.6 mm lead-in for the next door print. Slice the ring with the seam set to Random.
+TO FILL IN: a TPU seal ring for the hygrometer was added to plate 5 on 2026-12-20 (`out/bay/hygrometer-seal-tpu.stl`); the second version was fitted on 2026-12-18, but the bay's door seam was leaking then, so what the ring adds has not been measured. Plate 5 was rebuilt for it and needs its TPU filament set, a slice for the new weight and time, and a save. The first full bay levelled at 21 to 22% with a dry spool, and the 42.4 mm bore leaves about 0.5 mm of air round the 41.35 mm hygrometer body. The first ring (2.5 mm sleeve, 0.5 mm wall) was tried on 2026-12-17: it jammed in the bore, sat crooked, and had a seam knob on one side. The second has a 1.2 mm sleeve and a 0.45 mm wall, and the door's bore gained a 0.6 mm lead-in for the next door print. Slice the ring with the seam set to Random.
 
 TO FILL IN: on 2026-12-20 the sleeve's side walls, roof and floor went from 1.26 mm solid to 4 mm drawn solid and printed hollow (two wall loops and sparse infill give two 0.84 mm skins with infill between), because the first full sleeve bowed and its walls could be pushed in with a finger. The outside ribs added earlier were removed. The extra thickness comes out of the flange, which now stands 3.85 mm off the wall, so the sealing face (7.85 mm), the door, the 100 mm column spacing and the 234.1 mm row spacing are unchanged; the feet are 20.1 mm tall and all three bases changed with them. Not printed yet: the stiffness gain is an estimate (10 times or more). Sliced on 2026-12-20 with 0.20mm Standard, 2 wall loops and 15% infill: 386.85 g and 14 h 0 min, against 257.78 g and 9 h 50 min before (the Strength profile, with 6 wall loops, prints the walls solid: 700 g and 16 h). The sleeve's figures and the totals below use the new slice; the door was re-sliced the same day (93.04 g, 3 h 35 min); the bases and arms have also changed since their figures were taken and still need a re-slice. `plate-1-sleeve.3mf` needs saving from Bambu Studio with its settings.
 
@@ -88,7 +88,7 @@ The sleeve's side walls, roof and floor are 4 mm thick and are meant to print ho
 
 1. Press the gasket into the door's groove, lip facing out.
 2. Glue two magnets into the top of the block on the inside of the door, and two into the tabs that hang from the roof just inside the sleeve's mouth. Check the polarity before the glue sets. Push each one to the bottom of its pocket. The sleeve's magnets then stand 0.2 mm out of the tabs, and the door's sit 0.3 mm below their face. The closed door lands on the tabs with the magnets almost touching.
-3. Press the hygrometer into the door.
+3. Slip the small TPU ring over the back of the hygrometer, up against its bezel, then press the hygrometer into the door.
 4. Line up the door's hinge knuckles with the sleeve's and slide the long pin through.
 5. Push a short pin through each side rib of the door into the tab beside it.
 6. Push a pin through each keeper wall on the wedge into the wedge body.
@@ -119,7 +119,7 @@ The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tr
 
 **Profile description**
 
-Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 387 g and 14 h. A whole bay with the free-standing base is about 552 g and 20 h 45 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold. Plate 7 is the optional roof bin in PLA.
+Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 387 g and 14 h. A whole bay with the free-standing base is about 551 g and 20 h 50 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold. Plate 7 is the optional roof bin in PLA.
 
 ## Print settings
 
@@ -134,14 +134,15 @@ Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.2
 |---|---|---|---|---|
 | 1 | Sleeve | Sunlu PETG, gray | 386.85 g | 14 h 0 min |
 | 2 | Door | Sunlu PETG, gray | 93.04 g | 3 h 35 min |
-| 3 | Free-standing base | Sunlu PETG, gray (this slice was on a PLA slot) | 34.64 g | 1 h 4 min |
-| 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.07 g | 58 min 33 s |
+| 3 | Free-standing base | Sunlu PETG, gray | 33.49 g | 1 h 19 min |
+| 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.10 g | 58 min 8 s |
+| 3 | Skadis base with four hook clips (alternative) | Sunlu PETG, gray | 101.52 g | 4 h 25 min |
 | 4 | Arms, wedge and lid | PLA (arms Bambu PLA Basic, green; wedge and lid Sunlu PLA, clear) | 34.30 g | 1 h 34 min |
-| 5 | Gasket | Sunlu TPU, green | 3.26 g | 22 min 52 s |
+| 5 | Gasket (the hygrometer seal ring was added to this plate afterwards) | Sunlu TPU, green | 3.26 g | 22 min 52 s |
 
-One bay with the free-standing base: 514.53 g of PETG, 34.30 g of PLA and 3.26 g of TPU, 552.09 g in all, and about 20 h 45 min of printing. The fixed base has not been re-sliced since it changed; on its old figures it is about 12 g and 5 min less.
+One bay with the free-standing base: 513.38 g of PETG, 34.30 g of PLA and 3.26 g of TPU, 550.94 g in all, and about 20 h 50 min of printing. With the fixed base it is 10.39 g and about 21 min less. With the Skadis base it is 68.03 g and about 3 h 6 min more.
 
-Weights and times are from the user's Bambu Studio slices on 2026-12-14 (A1, 0.4 mm nozzle, textured PEI). The sleeve, door, plate 4 and the free-standing base were re-sliced on 2026-12-20. The base was sliced on a PLA Basic slot, so in PETG it will weigh a little more (PETG is about 2% denser) and its time may differ. Plate 4 was sliced then as one job with every part on one PLA slot; on 2026-12-14 the arms alone were 6.74 g and 21 min 31 s, and the wedge with its lid 25.68 g and 1 h 21 min, as two jobs, one per color. The PETG temperatures are from the filament profile "SUNLU PETG @BBL A1 - Proper Temps".
+Weights and times are from the user's Bambu Studio slices on 2026-12-14 (A1, 0.4 mm nozzle, textured PEI). The sleeve, door, plate 4 and all three bases were re-sliced on 2026-12-20. Plate 4 was sliced then as one job with every part on one PLA slot; on 2026-12-14 the arms alone were 6.74 g and 21 min 31 s, and the wedge with its lid 25.68 g and 1 h 21 min, as two jobs, one per color. The PETG temperatures are from the filament profile "SUNLU PETG @BBL A1 - Proper Temps".
 
 ## Tags
 
@@ -163,12 +164,12 @@ All in `out/bay/`, one material per plate:
 - `plate-2-door.3mf` PETG
 - `plate-3-base-freestanding.3mf`, `plate-3-base-fixed.3mf` and `plate-3-base-skadis.3mf` PETG. Print one of the three. The Skadis plate also holds four hook clips; a bay uses two or three.
 - `plate-4-yoke-and-wedge.3mf` PLA: both arms, the wedge and its lid. I printed the arms in green and the wedge and lid in clear, which is two filaments on one plate; one color works as well.
-- `plate-5-gasket-tpu.3mf` TPU 95A
+- `plate-5-gasket-tpu.3mf` TPU 95A: the door gasket and the hygrometer seal ring
 - `plate-6-filament-sample-plate.3mf` any filament. The customizer script at its default settings (PETG, SUNLU Gray, 240 / 70).
 - `cad/filament-sample-plate.scad`, uploaded as `Filament Sample Plate.scad`: the customizer for the sample plate. `cad/build_sample_plate.py` builds plate 6 and `filament-sample-plate.stl` from it.
 - `plate-7-roof-bin.3mf` PLA or PETG: the optional second desiccant container and its lid
 - `roof-bin.stl`, `roof-bin-lid.stl`
-- `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`, `base-skadis.stl`, `skadis-clip.stl`
+- `sleeve.stl`, `door.stl`, `yoke-arm-left.stl`, `yoke-arm-right.stl`, `wedge.stl`, `wedge-lid.stl`, `gasket-tpu.stl`, `hygrometer-seal-tpu.stl`, `base-freestanding.stl`, `base-fixed.stl`, `base-skadis.stl`, `skadis-clip.stl`
 
 The plate files carry geometry only, no printer or filament settings. Each needs its settings applied in Bambu Studio and saved before upload.
 
