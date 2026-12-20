@@ -31,7 +31,8 @@ class P:
     # ---- sleeve
     wall: float = 1.26           # side, top and floor wall (three 0.42 mm lines)
     back: float = 1.6            # back wall (first layers of the print)
-    flange: float = 5.44         # how far the mouth flange stands out from the wall (wall + flange = 6.7 sealing face)
+    flange: float = 6.59         # how far the mouth flange stands out from the wall (wall + flange = 7.85 sealing face).
+                                 # Sized so that bays side by side sit 100 mm apart, which suits IKEA Skadis boards.
     flange_d: float = 5.0        # straight depth of the flange before its 45 degree chamfer
 
     # ---- door
