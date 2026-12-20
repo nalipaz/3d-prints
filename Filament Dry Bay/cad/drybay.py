@@ -454,6 +454,21 @@ def sleeve(p: P, depth=None):
     lug_poly = [(p.flange_d, lb), (back_y, -t), (0, -t), (0, lt)] + arc
     for x0, x1 in p.sleeve_lugs:
         parts.append(prism_yz(lug_poly, x0, x1))
+    # The two end lugs reach past the side wall and round the wall's corner, so with the sleeve mouth-up their
+    # outer part started over nothing and printed as loose strings, whatever the slope of the back face. A ramp
+    # under each grows out of the wall, corner and side included, at the same slope: at every height it is the
+    # wall's outline offset by a growing amount, cut to the lug's width, so each layer rests on the one before.
+    cx, cz = W / 2 - p.r_in, p.r_in
+    # The hardest point to reach is the outer end of the line where the lug's back face leaves the wall: the ramp
+    # has to be this far out already at that height, and stays that much ahead of the lug's face all the way up.
+    lead = math.hypot(p.flange_half - cx, cz + t) - (p.r_in + t) + 0.2
+    grow_y = back_y + lead * run
+    need = (grow_y - p.flange_d) / run
+    grown_cs = rrect(-W / 2 - t - need, W / 2 + t + need, -t - need, H + t + need, p.r_in + t + need)
+    env = Manifold.batch_hull([prism_xz(wall_cs, grow_y - 0.01, grow_y),
+                               prism_xz(grown_cs, p.flange_d - 0.01, p.flange_d)])
+    for x0, x1 in (p.sleeve_lugs[0], p.sleeve_lugs[-1]):
+        parts.append(env ^ box(x0, x1, p.flange_d - 0.01, grow_y, lb, cz))
 
     cuts = []
     if depth is None:

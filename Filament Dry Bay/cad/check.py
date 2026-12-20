@@ -475,6 +475,10 @@ out = Path(__file__).resolve().parent.parent / "out" / "previews"
 grey, teal, coral, amber, violet = (0.62, 0.64, 0.66), (0.25, 0.65, 0.55), (0.85, 0.42, 0.25), (0.9, 0.68, 0.2), (0.6, 0.55, 0.85)
 render([(ring, grey), (d, teal)], out / "closed-front.png", 18, -60, "Closed, from the front")
 render([(ring, grey), (swing(d, p, end), teal)], out / "open.png", 25, -55, "Open against the stop")
+# one bottom corner of the mouth from below and behind: the ramp that grows out of the wall, corner and side under
+# the end hinge lug, so that nothing starts over air when the sleeve prints mouth-up
+render([(ring ^ box(-60, -15, -20, 45, -20, 22), grey)], out / "hinge-lug-ramp.png", -28, 62,
+       "End hinge lug from below and behind: the ramp grows out of the wall and round the corner")
 if sample is not None:
     low = box(-200, 200, -50, 50, -20, 62)
     render([(d ^ low, teal), (sample, amber)], out / "sample-plate.png", 12, -70, "Filament sample plate in the door, above the hinge")
