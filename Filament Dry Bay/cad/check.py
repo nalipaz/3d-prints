@@ -111,6 +111,21 @@ print("derived: hinge axis Y=%.1f Z=%.1f, open drop %.1f, row pitch %.1f, column
 full = sleeve(p)
 wd, lid = wedge(p), wedge_lid(p)
 print("\nfull sleeve: door/sleeve overlap closed %.3f" % overlap(d, full))
+# magnets inside the bay: the door lands on the roof tabs, and a spool rolls under them
+from drybay import mag_tabs, mag_z
+tabs = mag_tabs(p)[0] + mag_tabs(p)[1]
+print("magnet tabs: closed door vs sleeve %.3f; door pushed 0.2 mm further in collides %.3f (> 0 = the tabs stop it); "
+      "magnet faces %.2f mm apart" % (overlap(d, full), overlap(d.translate([0, 0.2, 0]), full),
+                                      (p.mag_y + p.mag_hair - p.mag_proud) - (p.mag_y - p.mag_depth + p.mag_t)))
+for w_ in (50.0, 55.0, 60.0, 67.0, 72.0):
+    side = max(0.0, p.arm_x0 - w_ / 2)                 # as far to one side as the yoke arms let it go
+    worst = max(overlap(real_spool(float(yc_), R, w=w_).translate([xo, 0, 0]), tabs)
+                for yc_ in np.arange(-60.0, R + 1.0, 4.0) for xo in (0.0, side))
+    inner = w_ / 2 - p.spool_flange_t - side
+    print("spool %.0f mm wide rolling in under the magnet tabs, centred and %.1f mm to one side: %.3f mm3 "
+          "(nearer flange's inner face at %.1f mm, tab edge at %.1f)" % (w_, side, worst, inner, p.mag_x + p.mag_tab_w / 2))
+print("magnet tabs hang %.1f mm; a full spool's filament is %.1f mm below the roof"
+      % (p.mag_tab_h, p.inner_h - (p.spool_d_max - p.spool_recess)))
 print("closed: 203 mm spool vs wedge %.3f, vs door %.3f" % (overlap(spool, wd + lid), overlap(real_spool(R + 0.5, R), d)))
 
 
@@ -269,9 +284,9 @@ for lift_in in (7.5, 8.5):
     w6 = max([overlap(unit.translate([0, sy, lift_in]), sk + above) for sy in np.arange(-240.0, S + 0.01, 8.0)] +
              [overlap(unit.translate([0, S, h]), sk + above) for h in np.arange(lift_in, -0.01, -1.5)])
     print("Skadis rows: sliding a bay in from the front %.1f mm up, under the row above, then setting it down: %.3f" % (lift_in, w6))
-gap_rows = p.sk_row - (p.inner_h + p.land + p.mag_ear_h) - (p.wall + p.foot_h + p.base_t)
+gap_rows = p.sk_row - (p.inner_h + p.land) - (p.wall + p.foot_h + p.base_t)
 print("Skadis rows: door swing against the row above and below %.3f; fitting a bay beside its left neighbour %.3f; "
-      "air between a bay's magnet ears and the base above %.1f mm" % (w4, w5, gap_rows))
+      "air between a bay's top flange and the base above %.1f mm" % (w4, w5, gap_rows))
 
 # will it tip forward? moments about the front edge it would pivot on, door open, 1 kg spool
 # rolled right out to the handle. Masses are rough: solid volume taken as grams.

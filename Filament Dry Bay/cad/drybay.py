@@ -58,27 +58,35 @@ class P:
     lip_root: float = -0.9       # lip centre at the base, across the groove (- = bay side); it leans 45 degrees outward
 
     # ---- hinge (a length of 1.75 mm filament is the pin)
-    pin_hole: float = 2.2
+    pin_hole: float = 2.0        # was 2.2: with 0.45 mm of play the open door could be swung side to side at its far end
     knuckle: float = 4.6         # height of the hinge knuckles
     hinge_drop: float = 1.2      # gap between flange underside and top of the sleeve lugs
     heel: float = 8.0            # door extends this far below the pin; it is the open stop
     heel_pad: float = 1.3        # raises the heel's stop face; sets the open angle
-    hinge_x_clear: float = 0.4
-    hinge_bias: float = 0.4      # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.45 mm
+    hinge_x_clear: float = 0.25  # knuckle to lug, each side. At 0.4 the door slid 0.8 mm along the pin
+    hinge_bias: float = 0.25     # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.25 mm
                                  # of play in its holes and the gasket lip pushes the door out through all of it,
                                  # so without this the bottom lip is barely pressed.
     tab_w: float = 14.2          # width of each of the three door knuckles
     lug_end_w: float = 11.7      # width of the sleeve lugs at the two outer ends
 
-    # ---- magnets (6 x 2 mm discs), two at the top
+    # ---- magnets (6 x 2 mm discs), two at the top, inside the bay behind the seal.
+    # The sleeve's pair sit in two tabs that hang from the roof just inside the mouth. The door's pair
+    # sit in the top of the spool stop, which reaches into the bay and meets the tabs face to face.
+    # A spool rolling in or out passes under the tabs: they hang between its flanges, where the
+    # filament is at least spool_recess below the rims.
     mag_d: float = 6.2
     mag_depth: float = 2.3       # door pocket: a 2 mm magnet sits 0.3 below the door's face
     mag_t: float = 2.0           # magnet thickness
-    mag_pad: float = 0.55        # pad on each sleeve ear that the closed door lands on (door_gap less a hair)
-    mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the pad, into the door's pocket
-    mag_x: float = 14.0
-    mag_ear_w: float = 9.0
-    mag_ear_h: float = 6.3       # how far the magnet ears rise above the flange
+    mag_hair: float = 0.05       # the closed door lands on the tabs this much before the nominal door_gap
+    mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the tab, into the door's pocket
+    mag_x: float = 7.5           # close to the centre line, so that narrow spools' flanges pass outside the tabs
+    mag_tab_w: float = 9.0
+    mag_tab_h: float = 9.5       # how far the tabs hang below the roof
+    mag_tab_t: float = 4.0       # tab thickness before its sloped back face
+    mag_y: float = 12.0          # the meeting faces: this far inside the sealing face
+    mag_wall: float = 0.9        # plastic under the sleeve's pocket and over the door's
+    mag_notch_clear: float = 0.6 # the door's stop is cut away round each tab by this much
 
     # ---- door inside features
     rib_h: float = 12.0          # side ribs: stiffen the door and act as side rails
@@ -279,9 +287,7 @@ class P:
 
     @property
     def row_gap(self):           # clear space needed between one bay's bottom flange and the next bay's top flange
-        need_heel = -self.heel_bottom - self.land + 0.5
-        need_ear = -self.lug_bottom - self.land + self.mag_ear_h + 0.3
-        return max(need_heel, need_ear)
+        return -self.heel_bottom - self.land + 0.5      # room for the door's heel to swing
 
     @property
     def pitch_z(self):
@@ -415,17 +421,6 @@ def sleeve(p: P, depth=None):
     for x0, x1 in p.sleeve_lugs:
         parts.append(prism_yz(lug_poly, x0, x1))
 
-    # magnet ears above the top flange
-    top = H + p.land
-    ear_poly = [(0, H + t), (0, top + p.mag_ear_h), (p.flange_d, top + p.mag_ear_h),
-                (p.flange_d + (p.mag_ear_h + f) * run, H + t)]
-    for sx in (-1, 1):
-        parts.append(prism_yz(ear_poly, sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2))
-        # raised pad round the magnet: a hard stop for the door, which brings the two magnets
-        # to within 0.15 mm of each other. It starts above the gasket lip's reach.
-        parts.append(box(sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2,
-                         -p.mag_pad, 0.01, top - 0.5, top + p.mag_ear_h))
-
     cuts = []
     if depth is None:
         stack_parts, cuts = stacking(p, y_end)
@@ -435,12 +430,14 @@ def sleeve(p: P, depth=None):
     for c in cuts:
         s -= c
     s -= prism_xz(cavity_cs, -30, p.inner_d)
+    s += union(mag_tabs(p))                # inside the cavity, so they go in after it is cut
     if depth is None:
-        s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
+        s += union(bin_ledges(p, y_end))
         s += union(wedge_stops(p))
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y + p.hinge_bias, p.hinge_z)
+    yt = p.mag_y + p.mag_hair
     for sx in (-1, 1):
-        s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
+        s -= cyl_y(p.mag_d, yt - 0.01, yt + p.mag_t - p.mag_proud, sx * p.mag_x, mag_z(p))
     if depth is not None:
         s = s ^ box(-200, 200, -50, depth, -200, 500)
     return s
@@ -645,8 +642,20 @@ def skadis_board(p: P, pattern=0, width=320.0, rows=(-2, 6)):
 
 
 def mag_z(p: P):
-    # lowest position that keeps a 0.5 mm wall between the pocket and the gasket groove
-    return p.inner_h + p.gasket_offset + p.groove_w / 2 + 0.5 + p.mag_d / 2
+    # magnet centre: mag_wall above the bottom of the sleeve's tab, and the same below the top of the door's stop
+    return p.inner_h - p.mag_tab_h + p.mag_wall + p.mag_d / 2
+
+
+def mag_tabs(p: P):
+    """Two tabs hanging from the roof inside the mouth, each with a magnet pocket in the face that
+    looks out at the door. That face is the stop the closed door lands on. The back of each tab
+    slopes at lug_slope_deg, so it prints mouth-up without supports."""
+    H = p.inner_h
+    y0 = p.mag_y + p.mag_hair
+    run = math.tan(math.radians(p.lug_slope_deg))
+    poly = [(y0, H + 0.01), (y0, H - p.mag_tab_h), (y0 + p.mag_tab_t, H - p.mag_tab_h),
+            (y0 + p.mag_tab_t + p.mag_tab_h * run, H + 0.01)]
+    return [prism_yz(poly, sx * p.mag_x - p.mag_tab_w / 2, sx * p.mag_x + p.mag_tab_w / 2) for sx in (-1, 1)]
 
 
 # ------------------------------------------------------------------ door
@@ -671,9 +680,6 @@ def door(p: P):
     outline = rrect(-half, half, plate_bottom, top, p.r_in + p.land)
     for x0, x1 in p.door_tabs:            # hinge knuckles with the stop heel below
         outline += CrossSection.square([x1 - x0, plate_bottom + 1 - p.heel_bottom]).translate([x0, p.heel_bottom])
-    for sx in (-1, 1):                    # magnet ears
-        outline += CrossSection.square([p.mag_ear_w, p.mag_ear_h + 1]).translate(
-            [sx * p.mag_x - p.mag_ear_w / 2, top - 1])
     d = prism_xz(outline, yo, yi)
     # Inside the edge band the door is a thin panel. A thick slab curls off the bed as its upper
     # layers shrink; a thin one bends with the bed and stays stuck, and the ribs added below make
@@ -763,10 +769,18 @@ def door(p: P):
         d += prism_yz([(yp - 0.01, pz - 6.0), (py + 1.5, pz - 6.0), (py + 4.0, pz - 3.5), (py + 4.0, pz + 3.5),
                        (py + 1.5, pz + 6.0), (yp - 0.01, pz + 6.0)], a, b)
         d -= cyl_x(p.door_pin_press, a - 0.1, b + 0.1, py, pz)
-    # pin hole and magnet pockets
-    d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    # Magnets, in the top of the spool stop. Each sits in a flat face that looks into the bay and
+    # meets one of the sleeve's roof tabs. The stop's sloping top is filled in up to that face and
+    # cut away beyond it, down to the level of the stop's crest, so the door swings clear of the tab.
+    assert p.mag_y - p.mag_depth >= cav_back + 1.5, "magnet pocket too close to the finger pull"
+    assert mag_z(p) + p.mag_d / 2 + 0.8 <= pz1 + 0.01, "magnet pocket too close to the top of the stop"
+    hw = p.mag_tab_w / 2 + p.mag_notch_clear
     for sx in (-1, 1):
-        d -= cyl_y(p.mag_d, yi - p.mag_depth, yi + 1, sx * p.mag_x, mag_z(p))
+        x0, x1 = sx * p.mag_x - hw, sx * p.mag_x + hw
+        d += box(x0, x1, yp + p.stop_h - 0.5, p.mag_y, z_top, pz1)
+        d -= box(x0, x1, p.mag_y, yp + p.stop_rise + 5.0, z_top + p.stop_flat + 0.2, H + 5.0)
+        d -= cyl_y(p.mag_d, p.mag_y - p.mag_depth, p.mag_y + 1, sx * p.mag_x, mag_z(p))
+    d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
     return d
 
 
