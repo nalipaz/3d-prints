@@ -119,7 +119,7 @@ The model is a parametric Python script: https://github.com/nalipaz/3d-prints/tr
 
 **Profile description**
 
-Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 387 g and 14 h. A whole bay with the free-standing base is about 551 g and 20 h 50 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold. Plate 7 is the optional roof bin in PLA.
+Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill, no supports. Printed in Sunlu PETG, gray, with the bed at 80 °C and the nozzle at 250 °C for the first layer and 245 °C after. About 387 g and 14 h. A whole bay with the free-standing base is about 551 g and 21 h 5 min across the five plates. Plates 2 and 3 are the door and base in the same PETG with the same settings. Plate 4 holds the arms, wedge and lid in PLA. Plate 5 is the gasket in TPU 95A at 220 °C nozzle and 50 °C bed. Plate 6 is the filament sample plate at its default text; print it in the filament the bay will hold. Plate 7 is the optional roof bin in PLA.
 
 ## Print settings
 
@@ -137,14 +137,14 @@ Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.2
 | 3 | Free-standing base | Sunlu PETG, gray | 33.49 g | 1 h 19 min |
 | 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.10 g | 58 min 8 s |
 | 3 | Skadis base with four hook clips (alternative) | Sunlu PETG, gray | 101.52 g | 4 h 25 min |
-| 4 | Arms, wedge and lid | PLA (arms Bambu PLA Basic, green; wedge and lid Sunlu PLA, clear) | 34.30 g | 1 h 34 min |
+| 4 | Arms, wedge and lid | PLA: arms 7.42 g in Bambu PLA Basic, green; wedge and lid 26.89 g in Sunlu PLA, clear (sliced as PLA Basic) | 34.30 g, or 37.22 g with the purge and prime tower | 1 h 48 min |
 | 5 | Gasket and hygrometer seal ring | Sunlu TPU, green | 3.60 g | 24 min 35 s |
 | 6 | Filament sample plate | whatever the bay holds (sliced as Generic PLA) | 3.12 g | 14 min 20 s |
 | 7 | Roof bin and lid (optional) | PLA (sliced as Bambu PLA Basic) | 21.28 g | 1 h 10 min |
 
-One bay with the free-standing base: 513.38 g of PETG, 34.30 g of PLA and 3.60 g of TPU, 551.28 g in all, and about 20 h 50 min of printing, not counting the sample plate or the roof bin. With the fixed base it is 10.39 g and about 21 min less. With the Skadis base it is 68.03 g and about 3 h 6 min more.
+One bay with the free-standing base: 513.38 g of PETG, 34.30 g of PLA (37.22 g with the two-color purge) and 3.60 g of TPU, 551.28 g in all, and about 21 h 5 min of printing, not counting the sample plate or the roof bin. With the fixed base it is 10.39 g and about 21 min less. With the Skadis base it is 68.03 g and about 3 h 6 min more.
 
-Weights and times are from the user's Bambu Studio slices on 2026-12-14 (A1, 0.4 mm nozzle, textured PEI). Every plate was re-sliced on 2026-12-20. Plate 4 was sliced then as one job with every part on one PLA slot; on 2026-12-14 the arms alone were 6.74 g and 21 min 31 s, and the wedge with its lid 25.68 g and 1 h 21 min, as two jobs, one per color. The PETG temperatures are from the filament profile "SUNLU PETG @BBL A1 - Proper Temps".
+Weights and times are from the user's Bambu Studio slices on 2026-12-14 (A1, 0.4 mm nozzle, textured PEI). Every plate was re-sliced on 2026-12-20. Plate 4 is sliced as one two-color job with 9 filament changes; in one color it is 1 h 34 min with no purge. The PETG temperatures are from the filament profile "SUNLU PETG @BBL A1 - Proper Temps".
 
 ## Tags
 
