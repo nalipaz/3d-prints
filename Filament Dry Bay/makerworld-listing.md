@@ -138,8 +138,8 @@ Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.2
 | 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.10 g | 58 min 8 s |
 | 3 | Skadis base with four hook clips (alternative) | Sunlu PETG, gray | 101.52 g | 4 h 25 min |
 | 4 | Arms, wedge and lid | PLA (arms Bambu PLA Basic, green; wedge and lid Sunlu PLA, clear) | 34.30 g | 1 h 34 min |
-| 5 | Gasket and hygrometer seal ring | Sunlu TPU, green | 3.60 g | 24 min 37 s |
-| 6 | Filament sample plate | whatever the bay holds (sliced as Generic PLA) | 3.11 g | 14 min 53 s |
+| 5 | Gasket and hygrometer seal ring | Sunlu TPU, green | 3.60 g | 24 min 35 s |
+| 6 | Filament sample plate | whatever the bay holds (sliced as Generic PLA) | 3.12 g | 14 min 20 s |
 | 7 | Roof bin and lid (optional) | PLA (sliced as Bambu PLA Basic) | 21.28 g | 1 h 10 min |
 
 One bay with the free-standing base: 513.38 g of PETG, 34.30 g of PLA and 3.60 g of TPU, 551.28 g in all, and about 20 h 50 min of printing, not counting the sample plate or the roof bin. With the fixed base it is 10.39 g and about 21 min less. With the Skadis base it is 68.03 g and about 3 h 6 min more.
