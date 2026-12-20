@@ -1,6 +1,8 @@
 # Filament Dry Bay
 
-A sealed dry storage bay for filament: a sleeve with a gasketed door on a yoke hinge, a base (fixed or freestanding) and a vented wedge with a lid.
+A sealed dry storage bay for filament: a sleeve with a gasketed door on a yoke hinge, a base (fixed, freestanding, or one that hangs on an IKEA Skadis board) and a vented wedge with a lid.
+
+The Skadis base's hook clips take their sizes (hook width, depth and the gap for the board) from measuring ["AMS Lite wall mount for IKEA Skadis pegboard"](https://makerworld.com/en/models/722370-ams-lite-wall-mount-for-ikea-skadis-pegboard) by Westeros Designs, which fits the board here. Nothing else is taken from that model and none of its files are in this project.
 
 - `cad/drybay.py` is the parametric model (`.venv/bin/python cad/drybay.py`); `cad/check.py` checks it; dependencies are in `requirements.txt`
 - `cad/filament-sample-plate.scad` is the MakerWorld customizer for the filament sample plate that snaps into the door; `cad/build_sample_plate.py` builds its `.stl` and plate from it (needs `openscad`)

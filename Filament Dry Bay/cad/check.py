@@ -235,6 +235,44 @@ for nm, bs in (("free-standing base", base(p, p.base_reach)), ("fixed base", bas
     print("%s: seated overlap %.3f, door swing %.3f, fitting path %.3f, lift 1 mm collides %.2f"
           % (nm, overlap(unit, bs), wb, wfit, overlap(unit.translate([0, 0, 1.0]), bs)))
 
+# on a Skadis board
+from drybay import base_skadis, skadis_clip, skadis_board
+sk = base_skadis(p)
+wb = max(overlap(swing(d, p, min(a, end)), sk) for a in range(0, 92, 2))
+wfit = max([overlap(unit.translate([0, S, h]), sk) for h in (0.0, 1.0, 3.0, 6.0, 10.0, 20.0)] +
+           [overlap(unit.translate([0, sy, 0]), sk) for sy in np.arange(S, 5.99, -1.0)])
+print("Skadis base: seated overlap %.3f, door swing %.3f, fitting path %.3f, lift 1 mm collides %.2f"
+      % (overlap(unit, sk), wb, wfit, overlap(unit.translate([0, 0, 1.0]), sk)))
+lift = p.sk_tab + 1.0
+for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
+    clips = sum((skadis_clip(p, x) for x in xs[1:]), skadis_clip(p, xs[0]))
+    board = skadis_board(p, pat)
+    hung = sk + clips
+    path = max(overlap(hung.translate([0, -dy, lift]), board) for dy in (14.0, 10.0, 6.0, 3.0, 1.0, 0.0))
+    drop = max(overlap(hung.translate([0, 0, h]), board) for h in np.arange(lift, -0.01, -1.0))
+    print("Skadis board, slots at %s mm: hung overlap %.3f, clips in sockets %.3f, offering up %.3f, lowering %.3f, "
+          "pulled 1 mm off the board collides %.2f, 1 mm lower collides %.2f"
+          % ("/".join("%+.0f" % x for x in xs), overlap(hung, board), overlap(sk, clips), path, drop,
+             overlap(hung.translate([0, -1.0, 0]), board), overlap(hung.translate([0, 0, -1.0]), board)))
+skunit = unit + sk
+print("Skadis neighbours 100 mm apart: left %.3f, right %.3f; rows %.0f mm apart: bay above %.3f, bay below %.3f"
+      % (overlap(skunit, skunit.translate([-p.pitch_x, 0, 0])), overlap(skunit, skunit.translate([p.pitch_x, 0, 0])),
+         p.sk_row, overlap(skunit, skunit.translate([0, 0, p.sk_row])), overlap(skunit, skunit.translate([0, 0, -p.sk_row]))))
+w4 = max(max(overlap(swing(d, p, min(a, end)), skunit.translate([0, 0, -p.sk_row])),
+             overlap(swing(d, p, min(a, end)).translate([0, 0, -p.sk_row]), skunit)) for a in range(0, 92, 2))
+left_sk = skunit.translate([-p.pitch_x, 0, 0])
+w5 = max([overlap(unit.translate([0, S, h]), left_sk + sk) for h in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 10.0, 15.0)] +
+         [overlap(unit.translate([0, sy, 0]), left_sk + sk) for sy in np.arange(S, 5.99, -1.0)])
+# a bay going onto its base when the row above is already up: in from the front, lifted, then down
+above = skunit.translate([0, 0, p.sk_row])
+for lift_in in (7.5, 8.5):
+    w6 = max([overlap(unit.translate([0, sy, lift_in]), sk + above) for sy in np.arange(-240.0, S + 0.01, 8.0)] +
+             [overlap(unit.translate([0, S, h]), sk + above) for h in np.arange(lift_in, -0.01, -1.5)])
+    print("Skadis rows: sliding a bay in from the front %.1f mm up, under the row above, then setting it down: %.3f" % (lift_in, w6))
+gap_rows = p.sk_row - (p.inner_h + p.land + p.mag_ear_h) - (p.wall + p.foot_h + p.base_t)
+print("Skadis rows: door swing against the row above and below %.3f; fitting a bay beside its left neighbour %.3f; "
+      "air between a bay's magnet ears and the base above %.1f mm" % (w4, w5, gap_rows))
+
 # will it tip forward? moments about the front edge it would pivot on, door open, 1 kg spool
 # rolled right out to the handle. Masses are rough: solid volume taken as grams.
 kg = lambda m: m.volume() / 1e6
@@ -371,6 +409,11 @@ for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed
     if sy > 5:
         scene.append((spool_now, violet))
     render(scene, out / f"{name}.png", 8, 20, title)
+clips0 = sum((skadis_clip(p, x) for x in (0.0, 40.0)), skadis_clip(p, -40.0))
+render([(sk, grey), (clips0, coral)], out / "skadis-base.png", 28, -60, "Skadis base: five sockets in the back plate, hook clips in three of them")
+render([(sk, grey), (clips0, coral)], out / "skadis-base-back.png", 20, 120, "Skadis base from behind: the hooks that go through the board")
+render([(skadis_board(p, 0, 140.0), amber), (sk, coral), (clips0, coral), (full, grey), (d, teal)], out / "skadis-hung.png", 12, -35,
+       "A bay on its Skadis base, hung on a piece of board")
 render([(rbody, amber), (rlid.translate([0, 0, 25]), coral)], out / "roof-bin.png", 25, -60, "Roof bin and its lid: flanges for the ledges, finger tab, lid catches front and back")
 render([(rbin, amber)], out / "roof-bin-below.png", -30, -120, "Roof bin from below and behind the spool side")
 import matplotlib.pyplot as plt

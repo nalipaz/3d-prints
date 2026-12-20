@@ -215,6 +215,25 @@ class P:
     base_back: float = 146.0        # rear edge (Y)
     base_reach: float = 100.0       # how far the free-standing base reaches in front of the mouth
     base_screw: float = 4.5         # clearance for a 4 mm / #8 countersunk screw
+    # Skadis base: a base with a back plate that hangs on an IKEA Skadis board. Bays are 100 mm apart
+    # and the board's slots are 40 mm apart in a row, with alternate rows shifted 20 mm, so the slots
+    # land either at -40, 0 and +40 mm from a bay's centre or at -20 and +20. The plate has a socket
+    # at each of the five places and loose hook clips go in the ones that line up. The hook's sizes
+    # are those of a printed mount that fits the user's board.
+    sk_x: tuple = (-40.0, -20.0, 0.0, 20.0, 40.0)
+    sk_t0: float = 12.0             # back plate thickness below the bay's floor, where it bends most
+    sk_t1: float = 6.0              # and at the sockets
+    sk_hook_z: float = 105.0        # top of the sockets, above the base's top surface
+    sk_clip_w: float = 4.5          # hook clip width, for a 5 mm slot
+    sk_stem: float = 6.0            # height of the part that sits in the slot
+    sk_tab: float = 7.0             # the tab hangs this far below the slot behind the board (slot is 15 tall: 6 + 7 goes through)
+    sk_board: float = 5.5           # room for the 5 mm board between plate and tab
+    sk_tab_t: float = 6.0
+    sk_head: float = 3.0            # the clip's head: this thick, and this far past the socket above and below
+    sk_fit: float = 0.15            # clip to socket, each side
+    sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
+    sk_web_t: float = 4.0
+    sk_row: float = 260.0           # rows of bays on the board are this far apart
 
     # ---- derived
     @property
@@ -578,6 +597,86 @@ def base(p: P, reach=None):
         m -= Manifold.cylinder(p.base_t + 2, p.base_screw / 2).translate([0, y, z0 - 1])
         m -= Manifold.cylinder(2.3, p.base_screw / 2, p.base_screw / 2 + 2.3).translate([0, y, top - 2.29])
     return m
+
+
+def sk_geom(p: P):
+    """Shared positions for the Skadis base: front and rear faces of its back plate, top of the sockets."""
+    top = -p.wall - p.foot_h
+    yb0 = p.inner_d + p.back + p.lock_slide + 0.5     # a bay is set down lock_slide behind its place
+    return top, yb0, yb0 + p.sk_t0, top + p.sk_hook_z
+
+
+def base_skadis(p: P):
+    """Base that hangs on a Skadis board. The bay locks onto it as onto any base. Two webs run under
+    the bay's floor, in the space between its feet, and carry the load back to a plate that stands
+    against the board behind the bay. Prints as modelled, underside on the bed, without supports."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0 = top - p.base_t
+    y0 = p.flange_d + p.flange + 0.3
+    front = -6.0
+    half = p.inner_w / 2 + p.land
+    f = p.flange
+    parts = []
+    rail = (p.foot_x[0] - p.channel_clear - p.channel_t - 3.0, p.foot_x[1] + p.lock_gap + p.channel_t + 3.0)
+    stop = [(0.0, top - 0.01), (0.0, top + f), (p.flange_d, top + f), (p.flange_d + f, top - 0.01)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * rail[0], sx * rail[1]))
+        parts.append(box(a, b, front, yb0 + 0.01, z0, top))
+        parts.append(prism_yz(stop, a, b))
+    for y in (front + 9.0, 90.0, 160.0):
+        parts.append(box(-half, half, y - 9.0, y + 9.0, z0, top))
+    parts += seat(p, top, y0 + 0.2, p.base_back)
+    # webs and the strip of floor under them
+    wx, wt = p.sk_web_x, p.sk_web_t
+    parts.append(box(-wx - wt / 2 - 4.0, wx + wt / 2 + 4.0, 30.0, yb0 + 0.01, z0, top))
+    web_top = -p.wall - 1.5                           # 1.5 mm under the bay's floor
+    web = [(40.0, top - 0.01), (40.0, top + 4.0), (yb0 - 60.0, web_top), (yb0 + 0.01, web_top), (yb0 + 0.01, top - 0.01)]
+    for sx in (-1, 1):
+        parts.append(prism_yz(web, sx * wx - wt / 2, sx * wx + wt / 2))
+    # back plate: thick up to the bay's floor, then thinning to the sockets
+    ztop = zt + 8.0
+    yf = yb1 - p.sk_t1
+    plate_poly = [(yb0, z0), (yb1, z0), (yb1, ztop), (yf, ztop), (yf, zt - 24.0), (yb0, -p.wall + 6.0)]
+    parts.append(prism_yz(plate_poly, -half, half))
+    m = union(parts)
+    hw = p.sk_clip_w / 2 + p.sk_fit
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    for x in p.sk_x:
+        m -= box(x - hw, x + hw, yf - 1.0, yb1 + 1.0, zt - hh, zt)
+    return m
+
+
+def skadis_clip(p: P, x=0.0):
+    """Hook clip in place in a socket at X = x. It goes in from the front: the tab and stem pass
+    through the socket and the head stops against the plate. Prints lying on its side."""
+    top, yb0, yb1, zt = sk_geom(p)
+    yf = yb1 - p.sk_t1
+    zs = zt - p.sk_fit                                # top of the stem, just under the socket's ceiling
+    h, st, tb = p.sk_head, p.sk_stem, p.sk_tab
+    yt0 = yb1 + p.sk_board
+    yt1 = yt0 + p.sk_tab_t
+    c = 1.5
+    prof = [(yf - h, zs + h), (yf, zs + h), (yf, zs), (yt1 - c, zs), (yt1, zs - c), (yt1, zs - st - tb + c),
+            (yt1 - c, zs - st - tb), (yt0, zs - st - tb), (yt0, zs - st), (yf, zs - st),
+            (yf, zs - st - tb - h), (yf - h, zs - st - tb - h)]
+    return prism_yz(prof, x - p.sk_clip_w / 2, x + p.sk_clip_w / 2)
+
+
+def skadis_board(p: P, pattern=0, width=320.0, rows=(-2, 6)):
+    """A piece of Skadis board behind a base, for the checks and previews: 5 mm thick with 5 x 15 mm
+    slots. pattern 0 puts the hook row's slots at 0 and +-40 mm, pattern 1 at +-20 mm."""
+    top, yb0, yb1, zt = sk_geom(p)
+    zs0 = zt - p.sk_fit - p.sk_stem                   # the stem rests on the bottom of its slot
+    b = box(-width / 2, width / 2, yb1, yb1 + 5.0, zs0 + rows[0] * 20.0 - 30.0, zs0 + rows[1] * 20.0 + 30.0)
+    cuts = []
+    for r in range(rows[0], rows[1] + 1):
+        off = 20.0 * ((pattern + r) % 2)
+        x = off - 40.0 * round(width / 80.0)
+        while x < width / 2 - 5:
+            if x > -width / 2 + 5:
+                cuts.append(box(x - 2.5, x + 2.5, yb1 - 1, yb1 + 6, zs0 + r * 20.0, zs0 + r * 20.0 + 15.0))
+            x += 40.0
+    return b - union(cuts)
 
 
 def mag_z(p: P):
@@ -1176,6 +1275,8 @@ if __name__ == "__main__":
     bay["roof-bin-lid"] = to_print_bin_lid(p, bin_lid(p))
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
+    bay["base-skadis"] = base_skadis(p)
+    bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
     for name, mf in bay.items():
         save_stl(mf, root / "bay" / f"{name}.stl")
         print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
@@ -1197,4 +1298,7 @@ if __name__ == "__main__":
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
+    print("Skadis base plate footprint", plate(
+        [[("base-skadis", bay["base-skadis"])], [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)]],
+        root / "bay" / "plate-3-base-skadis.3mf"))
     print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")
