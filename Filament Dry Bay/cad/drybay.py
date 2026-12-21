@@ -58,13 +58,15 @@ class P:
     lip_root: float = -0.9       # lip centre at the base, across the groove (- = bay side); it leans 45 degrees outward
 
     # ---- hinge (a length of 1.75 mm filament is the pin)
-    pin_hole: float = 2.0        # was 2.2: with 0.45 mm of play the open door could be swung side to side at its far end
+    pin_hole: float = 2.1        # 2.2 left 0.45 mm of play and the open door could be swung side to side at its far end;
+                                 # 2.0 ran well but the pin was hard to feed through a full sleeve and door
+    pin_lead: float = 0.35       # funnel at each end of every pin hole: this deep, and this much wider all round
     knuckle: float = 4.6         # height of the hinge knuckles
     hinge_drop: float = 1.2      # gap between flange underside and top of the sleeve lugs
     heel: float = 8.0            # door extends this far below the pin; it is the open stop
     heel_pad: float = 1.3        # raises the heel's stop face; sets the open angle
     hinge_x_clear: float = 0.25  # knuckle to lug, each side. At 0.4 the door slid 0.8 mm along the pin
-    hinge_bias: float = 0.25     # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.25 mm
+    hinge_bias: float = 0.35     # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.35 mm
                                  # of play in its holes and the gasket lip pushes the door out through all of it,
                                  # so without this the bottom lip is barely pressed.
     tab_w: float = 14.2          # width of each of the three door knuckles
@@ -412,6 +414,16 @@ def cyl_x(d, x0, x1, y, z):
     return _tf(Manifold.cylinder(x1 - x0, d / 2), [[0, 0, 1, x0], [1, 0, 0, y], [0, 1, 0, z]])
 
 
+def pin_leads(p, ranges, y, z):
+    """Funnels at both ends of the pin hole in each lug or knuckle (X ranges), so the pin finds the next hole."""
+    r, e = p.pin_hole / 2, p.pin_lead
+    out = []
+    for x0, x1 in ranges:
+        out.append(_tf(Manifold.cylinder(e + 0.01, r + e + 0.01, r), [[0, 0, 1, x0 - 0.01], [1, 0, 0, y], [0, 1, 0, z]]))
+        out.append(_tf(Manifold.cylinder(e + 0.01, r, r + e + 0.01), [[0, 0, 1, x1 - e], [1, 0, 0, y], [0, 1, 0, z]]))
+    return union(out)
+
+
 def cyl_y(d, y0, y1, x, z):
     return _tf(Manifold.cylinder(y1 - y0, d / 2), [[1, 0, 0, x], [0, 0, -1, y1], [0, 1, 0, z]])
 
@@ -484,6 +496,7 @@ def sleeve(p: P, depth=None):
         s += union(bin_ledges(p, y_end))
         s += union(wedge_stops(p))
     s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y + p.hinge_bias, p.hinge_z)
+    s -= pin_leads(p, p.sleeve_lugs, p.hinge_y + p.hinge_bias, p.hinge_z)
     yt = p.mag_y + p.mag_hair
     for sx in (-1, 1):
         s -= cyl_y(p.mag_d, yt - 0.01, yt + p.mag_t - p.mag_proud, sx * p.mag_x, mag_z(p))
@@ -1080,6 +1093,7 @@ def door(p: P):
         d -= box(x0, x1, p.mag_y, yp + p.stop_rise + 5.0, z_top + p.stop_flat + 0.2, H + 5.0)
         d -= cyl_y(p.mag_d, p.mag_y - p.mag_depth, p.mag_y + 1, sx * p.mag_x, mag_z(p))
     d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    d -= pin_leads(p, p.door_tabs, p.hinge_y, p.hinge_z)
     return d
 
 
