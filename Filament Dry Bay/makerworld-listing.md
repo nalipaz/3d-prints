@@ -10,6 +10,8 @@ TO FILL IN: comparison readings from 2026-12-20, taken on the printed PLA covers
 
 TO FILL IN: on 2026-12-20 the magnets moved inside the bay, behind the seal, and the ears above the mouth on the sleeve and door are gone. The sleeve's two magnets sit in tabs that hang 9.5 mm from the roof, 12 mm inside the mouth and 14 mm either side of the centre line, where the old ears were; the door's two sit in the top of the spool stop, which is notched so it swings past the tabs. A spool rolls in under the tabs, which hang between its flanges: in the model every spool from 60 to 72 mm wide clears them wherever it sits, and a 203 mm spool 55 mm wide or less catches a tab if it is pushed to one side. Rows are now 233.7 mm apart. The same day the hinge was tightened after the open door could be swung from side to side: pin holes 2.0 mm (were 2.2), knuckle-to-lug gaps 0.25 mm (were 0.4), and the sleeve's pin hole 0.25 mm deeper than the door's (was 0.4). None of this is printed. If the pin is too tight, run a 2 mm drill through the holes. The sleeve and door must be printed as a pair from now on.
 
+TO FILL IN: the full double-wall sleeve with the ramps under the end hinge lugs was printed overnight and finished 2026-12-21: 14 h 8 min and 386 g as reported by the printer. The side walls came out straight (the first sleeve was visibly bowed before its print ended), and the end hinge lugs printed clean, so both changes are confirmed in print. Still to check on it: hinge pin, magnets, feet on a base, and the humidity against the AMS lite cover's 15% RH.
+
 TO FILL IN: test-fit plate printed and assembled 2026-12-20 (mouth ring, door, label plate, door gasket, hygrometer with its seal ring, magnets). Result: the door closes with a tight, even gap, both gaskets seat correctly and the magnets pull the door shut. The hinge at 2.0 mm pin holes and the inside magnets are confirmed on this test. Still unprinted: the full double-wall sleeve, the ramp under the end hinge lugs, the bases and the swatch parts.
 
 TO FILL IN: steepening the lugs to 60 degrees did not fix the two end hinge lugs: on the test ring printed 2026-12-20 their outer corners still came out ragged. The cause is that the end lugs reach 3.85 mm past the side wall and round the wall's corner, so the outer end of each started over air (an 8.7 mm line in the model). A ramp now grows out of the wall, corner and side under each end lug at the same 60 degrees, starting 31.9 mm behind the sealing face; in the model no layer of the ring now reaches more than 0.2 mm past the layer below. All fit checks are unchanged. Not printed yet. `plate-1-sleeve.3mf` and `test-fit-petg-plate.3mf` were rebuilt for this and are bare geometry again: plate 1 needs 0.20mm Standard, 2 wall loops, sparse infill, SUNLU PETG; the test plate needs SUNLU PETG Proper Temps and an outer brim on the ring only.
@@ -148,7 +150,7 @@ Plate 1 is the sleeve, standing on its back wall with the mouth up. Standard 0.2
 
 | Plate | Part | Filament | Weight | Time |
 |---|---|---|---|---|
-| 1 | Sleeve | Sunlu PETG, gray | 386.85 g | 14 h 0 min |
+| 1 | Sleeve | Sunlu PETG, gray | 386 g | 14 h 8 min |
 | 2 | Door | Sunlu PETG, gray | 93.04 g | 3 h 35 min |
 | 3 | Free-standing base | Sunlu PETG, gray | 33.49 g | 1 h 19 min |
 | 3 | Fixed base (alternative) | Sunlu PETG, gray | 23.10 g | 58 min 8 s |
