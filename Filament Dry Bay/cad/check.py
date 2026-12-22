@@ -270,10 +270,14 @@ print("Skadis base joint: at home overlap %.3f, assembly path (in 8 mm, down %.1
       "1 mm sideways %.1f, 0.5 mm further down %.1f; pulled forward half way up %.1f"
       % (overlap(sk_sh, sk_bk), _H + 1.0, max(_path), overlap(sk_sh.translate([0, -1.0, 0]), sk_bk), overlap(sk_sh.translate([1.0, 0, 0]), sk_bk),
          overlap(sk_sh.translate([0, 0, -0.5]), sk_bk), overlap(sk_sh.translate([0, -1.0, _H / 2]), sk_bk)))
-from drybay import skadis_pin
-_pin = skadis_pin(p)
-print("  locking pin (1.75 mm filament, %.0f mm): in shelf %.3f, in plate %.3f; with the pin in, the shelf lifted 1 mm collides with it %.2f"
-      % (size(_pin)[0], overlap(_pin, sk_sh), overlap(_pin, sk_bk), overlap(_pin, sk_sh.translate([0, 0, 1.0]))))
+from drybay import skadis_key
+sk_key = skadis_key(p)
+_up = p.sk_key_short - 0.1
+print("  key %s mm: in the shelf %.3f, in the plate %.2f mm3 (its four ribs, the press fit), on its way in 6 mm out %.3f; it still goes in with the shelf "
+      "%.1f mm short of home (key at the top of the pocket) %.3f; with the key in, the shelf lifted %.1f mm collides %.1f"
+      % (size(sk_key), overlap(sk_key, sk_sh), overlap(sk_key, sk_bk), overlap(sk_key.translate([0, -6.0, 0]), sk_bk + sk_sh),
+         _up, overlap(sk_key.translate([0, 0, _up]), sk_sh.translate([0, 0, _up])), p.sk_key_short + 1.0,
+         overlap(sk_key.translate([0, 0, p.sk_key_short]), sk_sh.translate([0, 0, p.sk_key_short + 1.0]))))
 print("  taper: %.2f mm of room on each face with 10 mm still to go, %.2f with 2 mm to go, %.2f at home"
       % (p.sk_j_fit + p.sk_j_taper * 10.0 / (_ztop - _z0), p.sk_j_fit + p.sk_j_taper * 2.0 / (_ztop - _z0), p.sk_j_fit))
 
@@ -294,7 +298,7 @@ def overhang_reach(m, lh=0.2, tol=0.25):
 
 
 _bk_print = to_print_sleeve(sk_bk, sk_geom(p)[2])
-print("  as printed: shelf %s mm, longest unsupported start %.1f mm; back plate %s mm, longest %.1f mm (both are the roof of the 2 mm pin hole)"
+print("  as printed: shelf %s mm, longest unsupported start %.1f mm; back plate %s mm, longest %.1f mm"
       % (size(sk_sh), overhang_reach(sk_sh), size(_bk_print), overhang_reach(_bk_print)))
 # the same base screwed to a wall: four flat-head screws, two each side, heads below the plate's face
 from drybay import sk_screw_z, sk_front_y, cyl_y
@@ -555,10 +559,12 @@ clips0 = sum((skadis_clip(p, x) for x in (0.0, 40.0)), skadis_clip(p, -40.0))
 render([(sk, grey), (clips0, coral)], out / "skadis-base.png", 28, -60, "Skadis base: five sockets in the back plate, hook clips in three of them")
 render([(sk, grey)] + [(hd ^ sk.hull(), coral) for hd in heads], out / "skadis-base-wall.png", 20, -75,
        "The same base for a wall: four countersunk screw holes in the back plate")
-render([(sk_sh, grey), (sk_bk.translate([0, 26.0, -(_H + 6.0)]), teal)], out / "skadis-base-joint.png", 30, -125,
-       "Skadis base apart: tongues go into the pockets, then slide down the tapered slots")
+render([(sk_sh, grey), (sk_bk.translate([0, 26.0, -(_H + 6.0)]), teal), (sk_key.translate([0, -14.0, 22.0]), coral)], out / "skadis-base-joint.png", 30, -125,
+       "Skadis base apart: tongues go into the pocket and slide down the tapered slots; the key fills the pocket")
+render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 45, 400, -100, 200), grey), (sk_bk ^ box(-200, 200, 0, 400, -100, 30), teal), (sk_key, coral)],
+       out / "skadis-base-key.png", 28, -118, "Assembled: the key sits in the pocket above the tongues, flush with the plate")
 render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 40, 400, -100, 200), grey)], out / "skadis-base-tongues.png", 24, 118,
-       "Rear end of the shelf: two dovetail tongues, and the hole across them for the locking pin")
+       "Rear end of the shelf: two dovetail tongues that slide down into the back plate")
 _shp = sk_sh.translate([70 - sk_sh.bounding_box()[0] + 8, 0, -_z0])
 _bkp = _bk_print.translate([-50 - _bk_print.bounding_box()[0], 60 - _bk_print.bounding_box()[1], -_bk_print.bounding_box()[2]])
 render([(box(-60, 196, -10, 246, -1.0, 0.0), amber), (_shp, grey), (_bkp, teal)], out / "skadis-base-on-bed.png", 38, -62,

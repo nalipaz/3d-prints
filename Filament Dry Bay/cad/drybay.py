@@ -258,10 +258,13 @@ class P:
     sk_j_wall: float = 6.0          # cross wall on the shelf's rear end that carries the tongues
     sk_j_wall_x: float = 23.5       # its half width: between the bay's feet
     sk_j_entry: float = 0.3         # tongue to entry pocket, each side
-    sk_j_pin_y: float = 2.5         # locking pin: a length of 1.75 mm filament, as in the hinge, pushed in from one side of
-                                    # the plate through both tongues, this far behind the plate's front face
-    sk_j_pin_slack: float = 0.2     # the tongues' holes are this much larger than pin_hole, so the pin still goes in
-                                    # with the shelf a hair short of home
+    # The lock is a printed key: a flat block pressed into the entry pocket above the tongues once they are down, so
+    # they cannot come back up. Nothing has to line up for it to go in.
+    sk_key_short: float = 1.0       # the key is this much shorter than the space above the tongues, so it still goes in
+                                    # with the shelf a little short of home
+    sk_key_side: float = 0.15       # key to pocket, each side
+    sk_key_grip: float = 0.12       # two ribs on each side of the key stand this far into the pocket's walls: a press fit
+    sk_key_notch: tuple = (14.0, 2.5, 3.0)   # slot in the key's top front edge for a fingernail or screwdriver: width, depth, height
     sk_row: float = 260.0           # rows of bays on the board are this far apart
     # the same base screws straight to a wall: four countersunk holes, two each side. One side's pair
     # can go into a stud; the other side then takes wall anchors.
@@ -731,8 +734,7 @@ def skadis_shelf(p: P):
     """Front piece of the Skadis base: the shelf the bay locks onto, with the two webs under the bay's floor.
     A cross wall on its rear end carries two dovetail tongues that slide down into the back plate. Prints as
     modelled, underside on the bed, without supports: the tongues' undersides rise at 45 degrees from the wall.
-    An arrow on the front of the cross wall points the way the shelf goes into the plate. A hole across both
-    tongues takes the locking pin."""
+    An arrow on the front of the cross wall points the way the shelf goes into the plate."""
     top, yb0, yb1, zt = sk_geom(p)
     z0, zb, ztop, _ = sk_joint(p)
     m = _sk_whole(p) ^ box(-200, 200, -100, yb0, -200, 400)
@@ -740,7 +742,6 @@ def skadis_shelf(p: P):
     under = prism_yz([(yb0 - 0.02, zb), (yb0 + 20.0, zb + 20.02), (yb0 + 20.0, ztop + 1.0), (yb0 - 0.02, ztop + 1.0)], -100, 100)
     for sx in (-1, 1):
         m += _sk_tongue(p, sx * p.sk_j_x) ^ under
-    m -= cyl_x(p.pin_hole + p.sk_j_pin_slack, -100, 100, yb0 + p.sk_j_pin_y, sk_pin_z(p))
     yw = yb0 - p.sk_j_wall
     m -= prism_xz(CrossSection([_arrow_down(0.0, top + 1.5, ztop - top - 3.5, 7.0, 2.6)]), yw - 0.01, yw + 0.5)
     return m
@@ -750,8 +751,8 @@ def skadis_back(p: P):
     """Rear piece of the Skadis base: the plate that stands against the board, with the hook sockets and the
     wall-screw holes. Each of the shelf's tongues goes straight into a pocket in the front face and then slides
     down into a tapered dovetail slot that is closed at the bottom. Prints lying on its rear face. Two arrows on
-    the front face point the way the shelf slides. A length of 1.75 mm filament pushed in from either side, through the
-    plate and both tongues, keeps the shelf from sliding back up."""
+    the front face point the way the shelf slides. The printed key, pressed into the pocket above the tongues,
+    keeps the shelf from sliding back up."""
     top, yb0, yb1, zt = sk_geom(p)
     z0, zb, ztop, z_entry = sk_joint(p)
     m = _sk_whole(p) ^ box(-200, 200, yb0, 400, -200, 400)
@@ -759,23 +760,28 @@ def skadis_back(p: P):
     for sx in (-1, 1):
         xc = sx * p.sk_j_x
         m -= _sk_tongue(p, xc, p.sk_j_fit, zb)
-        m -= box(xc - e, xc + e, yb0 - 0.01, yb0 + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, ztop - 0.01, z_entry)
         m -= prism_xz(CrossSection([_arrow_down(sx * 37.0, z0 + 5.0)]), yb0 - 0.01, yb0 + 0.5)
-    m -= cyl_x(p.pin_hole, -100, 100, yb0 + p.sk_j_pin_y, sk_pin_z(p))
+    # one entry pocket for both tongues; the key fills it afterwards
+    m -= box(-p.sk_j_x - e, p.sk_j_x + e, yb0 - 0.01, yb0 + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, ztop - 0.01, z_entry)
     return m
 
 
-def sk_pin_z(p: P):
-    """Height of the Skadis base's locking pin: through the upper half of the tongues."""
-    z0, zb, ztop, _ = sk_joint(p)
-    return (zb + ztop) / 2 + 2.0
-
-
-def skadis_pin(p: P):
-    """The locking pin in place, for the checks: 1.75 mm filament as long as the plate is wide."""
+def skadis_key(p: P):
+    """The Skadis base's lock, in place: a flat block that fills the entry pocket above the tongues, flush with the
+    plate's front face. Two ribs on each side press into the pocket's walls and hold it. A slot in its top front
+    edge takes a fingernail or a small screwdriver to lever it out. Prints lying on its rear face."""
     top, yb0, yb1, zt = sk_geom(p)
-    half = p.inner_w / 2 + p.land
-    return cyl_x(1.75, -half, half, yb0 + p.sk_j_pin_y, sk_pin_z(p))
+    z0, zb, ztop, z_entry = sk_joint(p)
+    hw = p.sk_j_x + p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry - p.sk_key_side
+    zk = z_entry - p.sk_key_short
+    m = box(-hw, hw, yb0, yb0 + p.sk_j_d, ztop + 0.02, zk)
+    r = 0.6
+    for sx in (-1, 1):
+        for z in (ztop + 5.0, zk - 5.0):
+            m += cyl_y(2 * r, yb0 + 1.0, yb0 + p.sk_j_d, sx * (hw + p.sk_key_side + p.sk_key_grip - r), z)
+    nw, nd, nh = p.sk_key_notch
+    m -= box(-nw / 2, nw / 2, yb0 - 1.0, yb0 + nd, zk - nh, zk + 1.0)
+    return m
 
 
 def base_skadis(p: P):
@@ -1695,6 +1701,7 @@ if __name__ == "__main__":
     top_, yb0_, yb1_, _ = sk_geom(p)
     bay["base-skadis-shelf"] = skadis_shelf(p)
     bay["base-skadis-back"] = to_print_sleeve(skadis_back(p), yb1_)     # lying on its rear face, front up
+    bay["base-skadis-key"] = to_print_sleeve(skadis_key(p), yb0_ + p.sk_j_d)
     bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
     R, sy0, syb, shw = sw_geom(p)
     bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])
@@ -1729,7 +1736,7 @@ if __name__ == "__main__":
     print("Skadis base plate footprint", plate(
         [[(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)] + [("base-skadis-back", bay["base-skadis-back"])],
          [("base-skadis-shelf", bay["base-skadis-shelf"])]],
-        root / "bay" / "plate-3-base-skadis.3mf"))
+        root / "bay" / "plate-3-base-skadis.3mf", inside=[("base-skadis-key", bay["base-skadis-key"], 0, -68.0)]))
     # combined plates, for fewer print starts: the door beside each base (PETG), and the roof bin
     # beside the arms and wedge (PLA). The single plates above stay, for printing one part again.
     # The Skadis base has no combined plate: its shelf, back plate and clips fill a plate of their own.
