@@ -245,6 +245,22 @@ class P:
     sk_fit: float = 0.15            # clip to socket, each side
     sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
     sk_web_t: float = 4.0
+    # The Skadis base is two pieces, so that neither stands tall on the bed: the shelf the bay sits on, and the back
+    # plate. Two dovetail tongues on the shelf's rear end go into pockets in the plate's front face and slide down
+    # into slots that taper, so the joint tightens as it reaches home and the bay's weight keeps it there.
+    sk_j_x: float = 12.0            # tongues at +-this
+    sk_j_neck: float = 6.0          # half width of a tongue where it leaves the shelf
+    sk_j_d: float = 5.0             # how far it reaches into the plate, widening 45 degrees each side
+    sk_j_taper: float = 0.8         # each face of a tongue is this much smaller at its bottom than at its top
+    sk_j_fit: float = 0.05          # tongue to slot at home, each face. Printed a little tight it wedges just short
+                                    # of home and is tapped down the rest of the way
+    sk_j_floor: float = 2.0         # plate left under the slots: the stop
+    sk_j_wall: float = 6.0          # cross wall on the shelf's rear end that carries the tongues
+    sk_j_wall_x: float = 23.5       # its half width: between the bay's feet
+    sk_j_entry: float = 0.3         # tongue to entry pocket, each side
+    sk_j_screw: float = 3.4         # locking screws, one through each tongue from the plate's rear face: M3 x 12
+    sk_j_pilot: float = 2.6         # or #4 x 1/2 in., self-tapping into this pilot hole
+    sk_j_head: tuple = (6.8, 3.0)   # recess for the head in the rear face: diameter, depth
     sk_row: float = 260.0           # rows of bays on the board are this far apart
     # the same base screws straight to a wall: four countersunk holes, two each side. One side's pair
     # can go into a stud; the other side then takes wall anchors.
@@ -630,10 +646,10 @@ def sk_geom(p: P):
     return top, yb0, yb0 + p.sk_t0, top + p.sk_hook_z
 
 
-def base_skadis(p: P):
-    """Base that hangs on a Skadis board. The bay locks onto it as onto any base. Two webs run under
-    the bay's floor, in the space between its feet, and carry the load back to a plate that stands
-    against the board behind the bay. Prints as modelled, underside on the bed, without supports."""
+def _sk_whole(p: P):
+    """The Skadis base as one solid, before it is cut into shelf and back plate. The bay locks onto it
+    as onto any base. Two webs run under the bay's floor, in the space between its feet, and carry
+    the load back to a plate that stands against the board behind the bay."""
     top, yb0, yb1, zt = sk_geom(p)
     z0 = top - p.base_t
     y0 = p.flange_d + p.flange + 0.3
@@ -671,6 +687,86 @@ def base_skadis(p: P):
         for sx in (-1, 1):
             m -= sk_screw_cut(p, z, sx * p.sk_screw_x)
     return m
+
+
+def prism_xy(poly, z0, z1):
+    """Extrude an (X, Y) polygon along Z from z0 to z1."""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))
+    if area < 0:
+        poly = poly[::-1]
+    return Manifold.extrude(CrossSection([poly]), z1 - z0).translate([0, 0, z0])
+
+
+def sk_joint(p: P):
+    """Heights of the Skadis base's joint: underside, bottom of the slots, top of the tongues, top of the entry pockets."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0 = top - p.base_t
+    zb, ztop = z0 + p.sk_j_floor, -p.wall - 1.5
+    return z0, zb, ztop, ztop + (ztop - zb) + 1.5
+
+
+def _sk_tongue(p: P, xc, grow=0.0, z_from=None):
+    """One dovetail tongue (grow = 0) or the slot for it (grow = fit), tapering toward the bottom. In plan it is
+    sk_j_neck either side of xc at the plate's front face and widens at 45 degrees to its rear face."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, _ = sk_joint(p)
+    za = z0 if z_from is None else z_from
+
+    def cut(z):
+        g = grow - p.sk_j_taper * (ztop - z) / (ztop - z0)
+        n, dd = p.sk_j_neck + g, p.sk_j_d + g
+        return prism_xy([(xc - n, yb0 - 0.01), (xc + n, yb0 - 0.01), (xc + n + dd, yb0 + dd), (xc - n - dd, yb0 + dd)], z - 0.005, z + 0.005)
+    return Manifold.batch_hull([cut(za), cut(ztop)])
+
+
+def _arrow_down(xc, z_tip, length=16.0, head=8.0, shaft=3.0):
+    """(X, Z) outline of an arrow pointing down, its tip at (xc, z_tip)."""
+    zh = z_tip + head * 0.75
+    return [(xc, z_tip), (xc + head / 2, zh), (xc + shaft / 2, zh), (xc + shaft / 2, z_tip + length),
+            (xc - shaft / 2, z_tip + length), (xc - shaft / 2, zh), (xc - head / 2, zh)]
+
+
+def skadis_shelf(p: P):
+    """Front piece of the Skadis base: the shelf the bay locks onto, with the two webs under the bay's floor.
+    A cross wall on its rear end carries two dovetail tongues that slide down into the back plate. Prints as
+    modelled, underside on the bed, without supports: the tongues' undersides rise at 45 degrees from the wall.
+    An arrow on the front of the cross wall points the way the shelf goes into the plate."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, _ = sk_joint(p)
+    m = _sk_whole(p) ^ box(-200, 200, -100, yb0, -200, 400)
+    m += box(-p.sk_j_wall_x, p.sk_j_wall_x, yb0 - p.sk_j_wall, yb0, z0, ztop)
+    under = prism_yz([(yb0 - 0.02, zb), (yb0 + 20.0, zb + 20.02), (yb0 + 20.0, ztop + 1.0), (yb0 - 0.02, ztop + 1.0)], -100, 100)
+    for sx in (-1, 1):
+        m += _sk_tongue(p, sx * p.sk_j_x) ^ under
+        m -= cyl_y(p.sk_j_pilot, yb0 - 3.5, yb0 + p.sk_j_d + 1.0, sx * p.sk_j_x, (zb + ztop) / 2 + 2.0)
+    yw = yb0 - p.sk_j_wall
+    m -= prism_xz(CrossSection([_arrow_down(0.0, top + 1.5, ztop - top - 3.5, 7.0, 2.6)]), yw - 0.01, yw + 0.5)
+    return m
+
+
+def skadis_back(p: P):
+    """Rear piece of the Skadis base: the plate that stands against the board, with the hook sockets and the
+    wall-screw holes. Each of the shelf's tongues goes straight into a pocket in the front face and then slides
+    down into a tapered dovetail slot that is closed at the bottom. Prints lying on its rear face. Two arrows on
+    the front face point the way the shelf slides; a screw through the rear face into each tongue keeps it there."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, z_entry = sk_joint(p)
+    m = _sk_whole(p) ^ box(-200, 200, yb0, 400, -200, 400)
+    e = p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry
+    hd, hdepth = p.sk_j_head
+    for sx in (-1, 1):
+        xc = sx * p.sk_j_x
+        m -= _sk_tongue(p, xc, p.sk_j_fit, zb)
+        m -= box(xc - e, xc + e, yb0 - 0.01, yb0 + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, ztop - 0.01, z_entry)
+        zs = (zb + ztop) / 2 + 2.0
+        m -= cyl_y(p.sk_j_screw, yb0, yb1 + 1.0, xc, zs) + cyl_y(hd, yb1 - hdepth, yb1 + 1.0, xc, zs)
+        m -= prism_xz(CrossSection([_arrow_down(sx * 37.0, z0 + 5.0)]), yb0 - 0.01, yb0 + 0.5)
+    return m
+
+
+def base_skadis(p: P):
+    """The Skadis base assembled: shelf and back plate, for the checks and previews."""
+    return skadis_shelf(p) + skadis_back(p)
 
 
 def sk_screw_z(p: P):
@@ -1582,7 +1678,9 @@ if __name__ == "__main__":
     bay["hygrometer-seal-tpu"] = hygro_seal(p)
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
-    bay["base-skadis"] = base_skadis(p)
+    top_, yb0_, yb1_, _ = sk_geom(p)
+    bay["base-skadis-shelf"] = skadis_shelf(p)
+    bay["base-skadis-back"] = to_print_sleeve(skadis_back(p), yb1_)     # lying on its rear face, front up
     bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
     R, sy0, syb, shw = sw_geom(p)
     bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])
@@ -1615,15 +1713,14 @@ if __name__ == "__main__":
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
     print("Skadis base plate footprint", plate(
-        [[("base-skadis", bay["base-skadis"])], [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)]],
+        [[(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)] + [("base-skadis-back", bay["base-skadis-back"])],
+         [("base-skadis-shelf", bay["base-skadis-shelf"])]],
         root / "bay" / "plate-3-base-skadis.3mf"))
     # combined plates, for fewer print starts: the door beside each base (PETG), and the roof bin
     # beside the arms and wedge (PLA). The single plates above stay, for printing one part again.
-    clips = [(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)]
-    for kind, extra in (("freestanding", []), ("fixed", []), ("skadis", [clips])):
-        # the clips go on the left: their short column stays clear of the A1's front left corner,
-        # which the printer keeps for its purge wipe (about 18 x 28 mm)
-        fp = plate(extra + [[("door", bay["door"])], [(f"base-{kind}", bay[f"base-{kind}"])]],
+    # The Skadis base has no combined plate: its shelf, back plate and clips fill a plate of their own.
+    for kind in ("freestanding", "fixed"):
+        fp = plate([[("door", bay["door"])], [(f"base-{kind}", bay[f"base-{kind}"])]],
                    root / "bay" / f"combo-door-and-base-{kind}.3mf")
         assert fp[0] <= 240 and fp[1] <= 250, (kind, fp)
         print(f"combined door and {kind} base footprint", fp)
