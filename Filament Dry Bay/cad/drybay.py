@@ -258,12 +258,16 @@ class P:
     sk_j_wall: float = 6.0          # cross wall on the shelf's rear end that carries the tongues
     sk_j_wall_x: float = 23.5       # its half width: between the bay's feet
     sk_j_entry: float = 0.3         # tongue to entry pocket, each side
-    # The lock is a printed key: a flat block pressed into the entry pocket above the tongues once they are down, so
-    # they cannot come back up. Nothing has to line up for it to go in.
+    # The lock is a printed key: a flat block tapped into the entry pocket above the tongues once they are down, so
+    # they cannot come back up. Nothing has to line up for it to go in. Its two sides taper from front to back and
+    # so do the pocket's, so it wedges tight as it goes in, like the tongues do.
     sk_key_short: float = 1.0       # the key is this much shorter than the space above the tongues, so it still goes in
                                     # with the shelf a little short of home
-    sk_key_side: float = 0.15       # key to pocket, each side
-    sk_key_grip: float = 0.12       # two ribs on each side of the key stand this far into the pocket's walls: a press fit
+    sk_key_t: float = 4.0           # key thickness, front to back
+    sk_key_taper: float = 0.6       # each side of the key comes in this much from its front face to its rear face
+    sk_key_sink: float = 1.0        # at nominal size the key wedges with its front this far below the plate's face.
+                                    # 0.1 mm of printing error each side moves that by 0.7 mm, so it stays below the face
+    sk_key_pocket: float = 6.0      # depth of the pocket, with room behind the key for one that prints small
     sk_key_notch: tuple = (14.0, 2.5, 3.0)   # slot in the key's top front edge for a fingernail or screwdriver: width, depth, height
     sk_row: float = 260.0           # rows of bays on the board are this far apart
     # the same base screws straight to a wall: four countersunk holes, two each side. One side's pair
@@ -751,7 +755,7 @@ def skadis_back(p: P):
     """Rear piece of the Skadis base: the plate that stands against the board, with the hook sockets and the
     wall-screw holes. Each of the shelf's tongues goes straight into a pocket in the front face and then slides
     down into a tapered dovetail slot that is closed at the bottom. Prints lying on its rear face. Two arrows on
-    the front face point the way the shelf slides. The printed key, pressed into the pocket above the tongues,
+    the front face point the way the shelf slides. The printed key, tapped into the tapered pocket above the tongues,
     keeps the shelf from sliding back up."""
     top, yb0, yb1, zt = sk_geom(p)
     z0, zb, ztop, z_entry = sk_joint(p)
@@ -762,26 +766,32 @@ def skadis_back(p: P):
         m -= _sk_tongue(p, xc, p.sk_j_fit, zb)
         m -= prism_xz(CrossSection([_arrow_down(sx * 37.0, z0 + 5.0)]), yb0 - 0.01, yb0 + 0.5)
     # one entry pocket for both tongues; the key fills it afterwards
-    m -= box(-p.sk_j_x - e, p.sk_j_x + e, yb0 - 0.01, yb0 + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, ztop - 0.01, z_entry)
+    hr, k = sk_key_half(p)
+    m -= prism_xy([(-hr - k * (p.sk_key_pocket + 0.01), yb0 - 0.01), (hr + k * (p.sk_key_pocket + 0.01), yb0 - 0.01),
+                   (hr, yb0 + p.sk_key_pocket), (-hr, yb0 + p.sk_key_pocket)], ztop - 0.01, z_entry)
     return m
 
 
-def skadis_key(p: P):
-    """The Skadis base's lock, in place: a flat block that fills the entry pocket above the tongues, flush with the
-    plate's front face. Two ribs on each side press into the pocket's walls and hold it. A slot in its top front
-    edge takes a fingernail or a small screwdriver to lever it out. Prints lying on its rear face."""
+def sk_key_half(p: P):
+    """Half width of the key's pocket at its floor (the tongues still pass), and how much it widens per mm toward the front."""
+    return p.sk_j_x + p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, p.sk_key_taper / p.sk_key_t
+
+
+def skadis_key(p: P, deeper=0.0):
+    """The Skadis base's lock, in place: a flat block tapped into the entry pocket above the tongues. Its sides taper
+    front to back like the pocket's, so it wedges; at nominal size it stops sk_key_sink below the plate's front
+    face. A slot in its top front edge takes a small screwdriver to lever it out. Prints lying on its rear face."""
     top, yb0, yb1, zt = sk_geom(p)
     z0, zb, ztop, z_entry = sk_joint(p)
-    hw = p.sk_j_x + p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry - p.sk_key_side
+    hr, k = sk_key_half(p)
+    yf = yb0 + p.sk_key_sink
+    yr = yf + p.sk_key_t
+    half = lambda y: hr + k * (yb0 + p.sk_key_pocket - y)
     zk = z_entry - p.sk_key_short
-    m = box(-hw, hw, yb0, yb0 + p.sk_j_d, ztop + 0.02, zk)
-    r = 0.6
-    for sx in (-1, 1):
-        for z in (ztop + 5.0, zk - 5.0):
-            m += cyl_y(2 * r, yb0 + 1.0, yb0 + p.sk_j_d, sx * (hw + p.sk_key_side + p.sk_key_grip - r), z)
+    m = prism_xy([(-half(yf), yf), (half(yf), yf), (half(yr), yr), (-half(yr), yr)], ztop + 0.02, zk)
     nw, nd, nh = p.sk_key_notch
-    m -= box(-nw / 2, nw / 2, yb0 - 1.0, yb0 + nd, zk - nh, zk + 1.0)
-    return m
+    m -= box(-nw / 2, nw / 2, yf - 1.0, yf + nd, zk - nh, zk + 1.0)
+    return m.translate([0, deeper, 0])
 
 
 def base_skadis(p: P):
@@ -1701,7 +1711,7 @@ if __name__ == "__main__":
     top_, yb0_, yb1_, _ = sk_geom(p)
     bay["base-skadis-shelf"] = skadis_shelf(p)
     bay["base-skadis-back"] = to_print_sleeve(skadis_back(p), yb1_)     # lying on its rear face, front up
-    bay["base-skadis-key"] = to_print_sleeve(skadis_key(p), yb0_ + p.sk_j_d)
+    bay["base-skadis-key"] = to_print_sleeve(skadis_key(p), yb0_ + p.sk_key_sink + p.sk_key_t)
     bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
     R, sy0, syb, shw = sw_geom(p)
     bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])

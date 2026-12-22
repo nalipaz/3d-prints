@@ -273,10 +273,13 @@ print("Skadis base joint: at home overlap %.3f, assembly path (in 8 mm, down %.1
 from drybay import skadis_key
 sk_key = skadis_key(p)
 _up = p.sk_key_short - 0.1
-print("  key %s mm: in the shelf %.3f, in the plate %.2f mm3 (its four ribs, the press fit), on its way in 6 mm out %.3f; it still goes in with the shelf "
-      "%.1f mm short of home (key at the top of the pocket) %.3f; with the key in, the shelf lifted %.1f mm collides %.1f"
-      % (size(sk_key), overlap(sk_key, sk_sh), overlap(sk_key, sk_bk), overlap(sk_key.translate([0, -6.0, 0]), sk_bk + sk_sh),
-         _up, overlap(sk_key.translate([0, 0, _up]), sk_sh.translate([0, 0, _up])), p.sk_key_short + 1.0,
+_both = sk_bk + sk_sh
+print("  key %s mm, tapered: wedged %.1f mm below the plate's face, overlap with plate and shelf %.3f; 2 mm short of that %.3f; driven 0.5 mm deeper collides %.1f; "
+      "0.1 mm of error each side moves where it wedges by %.2f mm, room behind it %.2f mm"
+      % (size(sk_key), p.sk_key_sink, overlap(sk_key, _both), overlap(skadis_key(p, -2.0), _both), overlap(skadis_key(p, 0.5), _both),
+         0.1 * p.sk_key_t / p.sk_key_taper, p.sk_key_pocket - p.sk_key_sink - p.sk_key_t))
+print("  key and shelf: it still goes in with the shelf %.1f mm short of home (key at the top of the pocket) %.3f; with the key in, the shelf lifted %.1f mm collides %.1f"
+      % (_up, overlap(sk_key.translate([0, 0, _up]), sk_sh.translate([0, 0, _up])), p.sk_key_short + 1.0,
          overlap(sk_key.translate([0, 0, p.sk_key_short]), sk_sh.translate([0, 0, p.sk_key_short + 1.0]))))
 print("  taper: %.2f mm of room on each face with 10 mm still to go, %.2f with 2 mm to go, %.2f at home"
       % (p.sk_j_fit + p.sk_j_taper * 10.0 / (_ztop - _z0), p.sk_j_fit + p.sk_j_taper * 2.0 / (_ztop - _z0), p.sk_j_fit))
@@ -562,7 +565,7 @@ render([(sk, grey)] + [(hd ^ sk.hull(), coral) for hd in heads], out / "skadis-b
 render([(sk_sh, grey), (sk_bk.translate([0, 26.0, -(_H + 6.0)]), teal), (sk_key.translate([0, -14.0, 22.0]), coral)], out / "skadis-base-joint.png", 30, -125,
        "Skadis base apart: tongues go into the pocket and slide down the tapered slots; the key fills the pocket")
 render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 45, 400, -100, 200), grey), (sk_bk ^ box(-200, 200, 0, 400, -100, 30), teal), (sk_key, coral)],
-       out / "skadis-base-key.png", 28, -118, "Assembled: the key sits in the pocket above the tongues, flush with the plate")
+       out / "skadis-base-key.png", 28, -118, "Assembled: the key is wedged in the pocket above the tongues, just below the plate's face")
 render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 40, 400, -100, 200), grey)], out / "skadis-base-tongues.png", 24, 118,
        "Rear end of the shelf: two dovetail tongues that slide down into the back plate")
 _shp = sk_sh.translate([70 - sk_sh.bounding_box()[0] + 8, 0, -_z0])
