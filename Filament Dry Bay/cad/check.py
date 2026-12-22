@@ -270,6 +270,10 @@ print("Skadis base joint: at home overlap %.3f, assembly path (in 8 mm, down %.1
       "1 mm sideways %.1f, 0.5 mm further down %.1f; pulled forward half way up %.1f"
       % (overlap(sk_sh, sk_bk), _H + 1.0, max(_path), overlap(sk_sh.translate([0, -1.0, 0]), sk_bk), overlap(sk_sh.translate([1.0, 0, 0]), sk_bk),
          overlap(sk_sh.translate([0, 0, -0.5]), sk_bk), overlap(sk_sh.translate([0, -1.0, _H / 2]), sk_bk)))
+from drybay import skadis_pin
+_pin = skadis_pin(p)
+print("  locking pin (1.75 mm filament, %.0f mm): in shelf %.3f, in plate %.3f; with the pin in, the shelf lifted 1 mm collides with it %.2f"
+      % (size(_pin)[0], overlap(_pin, sk_sh), overlap(_pin, sk_bk), overlap(_pin, sk_sh.translate([0, 0, 1.0]))))
 print("  taper: %.2f mm of room on each face with 10 mm still to go, %.2f with 2 mm to go, %.2f at home"
       % (p.sk_j_fit + p.sk_j_taper * 10.0 / (_ztop - _z0), p.sk_j_fit + p.sk_j_taper * 2.0 / (_ztop - _z0), p.sk_j_fit))
 
@@ -290,7 +294,7 @@ def overhang_reach(m, lh=0.2, tol=0.25):
 
 
 _bk_print = to_print_sleeve(sk_bk, sk_geom(p)[2])
-print("  as printed: shelf %s mm, longest unsupported start %.1f mm (the roof of a 2.6 mm pilot hole); back plate %s mm, longest %.1f mm (the roof of a screw head recess)"
+print("  as printed: shelf %s mm, longest unsupported start %.1f mm; back plate %s mm, longest %.1f mm (both are the roof of the 2 mm pin hole)"
       % (size(sk_sh), overhang_reach(sk_sh), size(_bk_print), overhang_reach(_bk_print)))
 # the same base screwed to a wall: four flat-head screws, two each side, heads below the plate's face
 from drybay import sk_screw_z, sk_front_y, cyl_y
@@ -554,7 +558,7 @@ render([(sk, grey)] + [(hd ^ sk.hull(), coral) for hd in heads], out / "skadis-b
 render([(sk_sh, grey), (sk_bk.translate([0, 26.0, -(_H + 6.0)]), teal)], out / "skadis-base-joint.png", 30, -125,
        "Skadis base apart: tongues go into the pockets, then slide down the tapered slots")
 render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 40, 400, -100, 200), grey)], out / "skadis-base-tongues.png", 24, 118,
-       "Rear end of the shelf: two dovetail tongues, pilot holes for the locking screws")
+       "Rear end of the shelf: two dovetail tongues, and the hole across them for the locking pin")
 _shp = sk_sh.translate([70 - sk_sh.bounding_box()[0] + 8, 0, -_z0])
 _bkp = _bk_print.translate([-50 - _bk_print.bounding_box()[0], 60 - _bk_print.bounding_box()[1], -_bk_print.bounding_box()[2]])
 render([(box(-60, 196, -10, 246, -1.0, 0.0), amber), (_shp, grey), (_bkp, teal)], out / "skadis-base-on-bed.png", 38, -62,
