@@ -314,7 +314,7 @@ print("Skadis base on a wall: four screw holes, %.0f mm either side of centre at
       "shanks against the base %.3f, plastic under the heads %.1f and %.1f mm, clips in all five sockets against the holes %.3f"
       % (p.sk_screw_x, *sk_screw_z(p), sk_screw_z(p)[1] - sk_screw_z(p)[0], hfit, max(overlap(sh, sk) for sh in shanks),
          *[_yb1 - (sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink + (p.sk_screw_head - p.sk_screw_d) / 2) for z in sk_screw_z(p)],
-         max(overlap(skadis_clip(p, x), hd) for x in p.sk_x for hd in heads)))
+         max(overlap(skadis_clip(p, x, grip=False), hd) for x in p.sk_x for hd in heads)))
 # swatch tray: on a bay's roof, and on its own base on a Skadis board, with and without its lid
 from drybay import swatch_tray, swatch_base, swatch_lid, swatch_clip, swatch_board, sw_geom, sw_slots, swb_geom, union
 import trimesh
@@ -390,7 +390,7 @@ for pat, xs in ((1, (-20.0, 20.0)), (0, (-40.0, 0.0, 40.0))):
              overlap(tclips.translate([0, -1.0, 0]), tb), overlap(tclips.translate([0, 0, -1.0]), tb)))
 lift = p.sk_tab + 1.0
 for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
-    clips = sum((skadis_clip(p, x) for x in xs[1:]), skadis_clip(p, xs[0]))
+    clips = sum((skadis_clip(p, x, grip=False) for x in xs[1:]), skadis_clip(p, xs[0], grip=False))
     board = skadis_board(p, pat)
     hung = sk + clips
     path = max(overlap(hung.translate([0, -dy, lift]), board) for dy in (14.0, 10.0, 6.0, 3.0, 1.0, 0.0))
@@ -399,6 +399,14 @@ for pat, xs in ((0, (-40.0, 0.0, 40.0)), (1, (-20.0, 20.0))):
           "pulled 1 mm off the board collides %.2f, 1 mm lower collides %.2f"
           % ("/".join("%+.0f" % x for x in xs), overlap(hung, board), overlap(sk, clips), path, drop,
              overlap(hung.translate([0, -1.0, 0]), board), overlap(hung.translate([0, 0, -1.0]), board)))
+_g = skadis_clip(p, 0.0)
+_sock = p.sk_clip_w + 2 * p.sk_fit
+_yf = _yb1 - p.sk_t1
+_home = p.sk_t1 * (1 - p.sk_fit * 2 / p.sk_grip)          # how far in the ramp first fills the socket
+print("Skadis clip grip: stem %.2f mm wide at the tab and %.2f at the head in a %.2f mm socket, touches with %.1f mm still to go, "
+      "%.2f mm tight at home (overlap %.2f mm3), ramp ends at the plate's rear face (past it %.3f)"
+      % (p.sk_clip_w, p.sk_clip_w + p.sk_grip, _sock, p.sk_t1 - _home, p.sk_clip_w + p.sk_grip - _sock, overlap(_g, sk),
+         (_g ^ box(-10, 10, _yb1 + 0.01, _yb1 + 5.4, -200, 200) ^ box(p.sk_clip_w / 2 + 0.001, 10, 0, 400, -200, 200)).volume()))
 skunit = unit + sk
 print("Skadis neighbours 100 mm apart: left %.3f, right %.3f; rows %.0f mm apart: bay above %.3f, bay below %.3f"
       % (overlap(skunit, skunit.translate([-p.pitch_x, 0, 0])), overlap(skunit, skunit.translate([p.pitch_x, 0, 0])),
@@ -558,7 +566,7 @@ for ang, name, title in ((0, "yoke-closed", "Door closed (near side wall removed
     if sy > 5:
         scene.append((spool_now, violet))
     render(scene, out / f"{name}.png", 8, 20, title)
-clips0 = sum((skadis_clip(p, x) for x in (0.0, 40.0)), skadis_clip(p, -40.0))
+clips0 = sum((skadis_clip(p, x, grip=False) for x in (0.0, 40.0)), skadis_clip(p, -40.0, grip=False))
 render([(sk, grey), (clips0, coral)], out / "skadis-base.png", 28, -60, "Skadis base: five sockets in the back plate, hook clips in three of them")
 render([(sk, grey)] + [(hd ^ sk.hull(), coral) for hd in heads], out / "skadis-base-wall.png", 20, -75,
        "The same base for a wall: four countersunk screw holes in the back plate")

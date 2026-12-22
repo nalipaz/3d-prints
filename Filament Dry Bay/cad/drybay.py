@@ -243,6 +243,8 @@ class P:
     sk_tab_t: float = 6.0
     sk_head: float = 3.0            # the clip's head: this thick, and this far past the socket above and below
     sk_fit: float = 0.15            # clip to socket, each side
+    sk_grip: float = 0.5            # a ramp on one side of the clip's stem, rising to this at the head: the clip
+                                    # wedges in the socket over its last millimetres, so it stays in the plate
     sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
     sk_web_t: float = 4.0
     # The Skadis base is two pieces, so that neither stands tall on the bed: the shelf the bay sits on, and the back
@@ -825,9 +827,11 @@ def sk_screw_cut(p: P, z, x=0.0):
     return cyl_y(p.sk_screw_d, yb0 - 1.0, yb1 + 1.0, x, z) + cone + cyl_y(p.sk_screw_head, yb0 - 1.0, y + 0.01, x, z)
 
 
-def skadis_clip(p: P, x=0.0):
+def skadis_clip(p: P, x=0.0, grip=True):
     """Hook clip in place in a socket at X = x. It goes in from the front: the tab and stem pass
-    through the socket and the head stops against the plate. Prints lying on its side."""
+    through the socket and the head stops against the plate. Prints lying on its side. A ramp on the
+    side that prints upward makes the stem wider than the socket next to the head, so the clip is
+    pressed home and stays there; grip=False leaves it off, for the clearance checks."""
     top, yb0, yb1, zt = sk_geom(p)
     yf = yb1 - p.sk_t1
     zs = zt - p.sk_fit                                # top of the stem, just under the socket's ceiling
@@ -838,7 +842,11 @@ def skadis_clip(p: P, x=0.0):
     prof = [(yf - h, zs + h), (yf, zs + h), (yf, zs), (yt1 - c, zs), (yt1, zs - c), (yt1, zs - st - tb + c),
             (yt1 - c, zs - st - tb), (yt0, zs - st - tb), (yt0, zs - st), (yf, zs - st),
             (yf, zs - st - tb - h), (yf - h, zs - st - tb - h)]
-    return prism_yz(prof, x - p.sk_clip_w / 2, x + p.sk_clip_w / 2)
+    clip = prism_yz(prof, x - p.sk_clip_w / 2, x + p.sk_clip_w / 2)
+    if grip and p.sk_grip > 0:
+        xs = x + p.sk_clip_w / 2
+        clip += prism_xy([(xs - 0.01, yf), (xs + p.sk_grip, yf), (xs - 0.01, yb1)], zs - st + 0.6, zs - 0.6)
+    return clip
 
 
 def skadis_board(p: P, pattern=0, width=320.0, rows=(-2, 6)):
@@ -1063,11 +1071,11 @@ def swatch_base(p: P):
     return m
 
 
-def swatch_clip(p: P, x):
+def swatch_clip(p: P, x, grip=False):
     """A Skadis hook clip in one of the swatch base's sockets."""
     top, yb0, yb1, zt = sk_geom(p)
     half, yf, yr, zs, hh = swb_geom(p)
-    return skadis_clip(p, x).translate([0, yr - yb1, zs + hh - zt])
+    return skadis_clip(p, x, grip).translate([0, yr - yb1, zs + hh - zt])
 
 
 def swatch_board(p: P, pattern=0):
