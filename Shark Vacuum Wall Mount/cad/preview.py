@@ -81,7 +81,7 @@ show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the 
 show(fig.add_subplot(gs[0, 1]), [(m, GREY), (plug(p), DARK)], 22, 122, "From the front right")
 show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
      "Battery home (battery and its housing only, cut off at the top)")
-show(fig.add_subplot(gs[1, 1]), [(m, GREY), (plug(p, dy=24, dz=p.sill + 0.3, turn=90), DARK)], 22, 58,
+show(fig.add_subplot(gs[1, 1]), [(m, GREY), (plug(p, dy=24, turn=90), DARK)], 22, 58,
      "Plug on its way in from the front, cable toward you")
 
 start = p.lip_len + 2
@@ -108,7 +108,7 @@ fig.savefig(out / "mount.png", dpi=110, bbox_inches="tight")
 fig = plt.figure(figsize=(12, 4.8))
 t = plug_seat_test(p)
 show(fig.add_subplot(1, 3, 1), [(t, GREY)], 25, 125, "Plug seat test piece, as printed", px=12.0)
-show(fig.add_subplot(1, 3, 2), [(t, GREY), (plug(p, dy=12, dz=p.sill + 0.3, turn=90), DARK)], 25, 125,
-     "Plug going in, groove on the fork", px=12.0)
-show(fig.add_subplot(1, 3, 3), [(t, GREY), (plug(p), DARK)], 25, 125, "Seated, cable turned down", px=12.0)
+show(fig.add_subplot(1, 3, 2), [(t, GREY), (plug(p, dy=12, turn=90), DARK)], 25, 125,
+     "Going in: flange on its narrow side", px=12.0)
+show(fig.add_subplot(1, 3, 3), [(t, GREY), (plug(p), DARK)], 25, 125, "Seated and turned: cable down, flange locked", px=12.0)
 fig.savefig(out / "plug-seat-test.png", dpi=120, bbox_inches="tight")

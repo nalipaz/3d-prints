@@ -53,23 +53,24 @@ check("seated plug clears the mount", V() < 0.01, f"{V():.3f} mm3")
 check("fork holds the plug against the vacuum's push", V(dx=-0.5) > 5, f"overlap {V(dx=-0.5):.0f} mm3 if moved 0.5 mm")
 check("fork holds the plug when the vacuum pulls away", V(dx=1.0) > 5, f"overlap {V(dx=1.0):.0f} mm3 if moved 1 mm")
 check("fork fits the groove", p.fork_t + 0.3 <= 1.62, f"fork {p.fork_t} mm, groove 1.62 mm at the least the readings allow")
-check("sill stops the plug sliding straight out the front", V(dy=3.0) > 5, f"overlap {V(dy=3.0):.0f} mm3 if moved 3 mm")
-L = p.sill + 0.3
-path = [dict(dy=t, dz=L, turn=90) for t in np.linspace(26, L, 40)] + [dict(dy=t, dz=t, turn=90) for t in np.linspace(L, 0, 12)]
-worst = max(V(**k) for k in path)
-check("plug goes in from the front, cable toward you, barrel and all", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("turned flange cannot come back out the front", V(dy=2.0) > 5, f"overlap {V(dy=2.0):.0f} mm3 if moved 2 mm")
+check("turned flange cannot ride up or down out of the pocket", min(V(dz=1.5), V(dz=-1.5), V(dy=1.5, dz=1.5)) > 1)
+worst = max(V(dy=t, turn=90) for t in np.linspace(26, 0, 50))
+check("plug slides in level from the front, cable toward you, barrel and all", worst < 0.01, f"worst overlap {worst:.3f} mm3")
 worst = max(V(turn=a) for a in np.linspace(90, 0, 31))
-check("cable turns down a quarter turn once the plug is seated", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("flange turns a quarter turn in its pocket", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("slot is wider than the flange's short side and narrower than its long side",
+      p.flange_short < p.flange_short + p.slot_fit < p.body_d - 3, f"{p.flange_short + p.slot_fit:.1f} mm")
 check("barrel's tip stops short of the port's end with the battery home", p.flange_gap > 0, f"{p.flange_gap} mm")
 
-# --- printing upright without supports ---
+# --- printing on the end wall's outer face without supports (up is toward the battery) ---
 mesh = m.to_mesh()
 v, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
 tri = v[t]
 n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
 area = np.linalg.norm(n, axis=1) / 2
-steep = (n[:, 2] / (2 * area + 1e-12) < -0.75) & (tri[:, :, 2].mean(axis=1) > p.zb + 0.2) & (area > 1e-9)
-check("no overhang flatter than 45 degrees, apart from the screw holes' tops", area[steep].sum() < 60,
+steep = (n[:, 0] / (2 * area + 1e-12) > 0.75) & (tri[:, :, 0].mean(axis=1) < -p.x_block_l - 0.2) & (area > 1e-9)
+check("no overhang flatter than 45 degrees, apart from 6 mm bridges over the screw slots", area[steep].sum() < 200,
       f"{area[steep].sum():.0f} mm2")
 
 # --- screws ---

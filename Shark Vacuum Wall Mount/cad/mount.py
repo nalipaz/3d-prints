@@ -18,14 +18,17 @@ Frame used inside this file (as mounted):
 Facing the wall, the port is on the battery's left, so +x is to the right. With y toward
 you and z up that is a left-handed frame, so every solid is mirrored in x on its way out
 (see HAND): in the files, the plug block is on the left as you face the wall.
-It prints upright, as it hangs on the wall, standing on its bottom edge.
+The plug seat uses the plug's own flange as a quarter-turn lock. The flange is a disc with
+two flats: as wide as the plug body one way (along the cable) and 7.4 mm the other. The
+mount's left end wall is thinned to a fork around the plug, with a parallel-sided slot that
+the groove behind the flange slides along from the front. In front of the fork a channel
+8 mm high lets the flange through on its narrow side, cable pointing at you, and ends in a
+round pocket. Turning the cable down a quarter turn there puts the flange's long side across
+the channel, so the plug cannot come back out, and across the fork's slot, so it cannot move
+along the barrel. The plug's body and cable stay outside the mount, left of the end wall.
 
-The plug seat uses the groove behind the plug's flange. The block's face is a thin fork that
-the groove slides onto from the front, cable pointing at you; the fork then holds the plug
-both ways along the barrel. The seat is 2 mm lower than the way in, so the plug drops behind
-a sill and the cable's weight keeps it there. Turning the cable down a quarter turn lets it
-hang through a slot. Every roof over the way in rises at 45 degrees toward the front, so the
-seat prints upright without supports.
+It prints standing on the end wall's outer face, so the fork and its slot are the first
+layers on the bed and nothing overhangs (see print_pose).
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,12 +42,12 @@ class P:
     # --- measured by the user with calipers, 2026-12-23 ---
     battery_w: float = 77.95        # battery width, left to right
     plugged_w: float = 94.45        # battery plus the plug pushed home
-    body_d: float = 12.40           # plug's plastic body and its flange, same diameter (12.39, 12.41)
+    body_d: float = 12.40           # plug's plastic body, and the flange along the cable's direction (12.39, 12.41)
+    flange_short: float = 7.43      # flange across the cable's direction, between its flats (7.45, 7.40)
     plug_len: float = 16.39         # body's rear end to the flange's front face
     plug_overall: float = 27.80     # body's rear end to the barrel's tip
     flange_t: float = 2.13          # flange at the base of the barrel (read as the flange; the other reading was 1.85)
     groove_w: float = 1.80          # groove between flange and body (1.78, 1.85)
-    neck_d: float = 7.43            # neck inside the groove (7.45, 7.40)
     barrel_d: float = 5.49
     battery_t: float = 26.30        # battery alone, back face to front face, on the bare body
     battery_t_pad: float = 27.33    # same at the rubber pad on its back near the top edge, above the mount
@@ -60,6 +63,8 @@ class P:
     # --- ESTIMATED or assumed, not measured ---
     relief_d: float = 6.0           # cable strain relief where it leaves the plug body
     relief_x: float = 4.5           # its centre, from the body's rear face
+    neck_d: float = 7.0             # neck inside the groove: not measured, no wider than the flange's short side
+    # Assumed: the flange's ends are arcs of the body's diameter, so it turns inside a round pocket.
     # Assumed: the housing is centred on the battery's width.
 
     # --- mount ---
@@ -78,14 +83,10 @@ class P:
 
     # --- plug seat ---
     fit: float = 0.5                # way in is this much wider than the body and flange (on diameter)
-    neck_fit: float = 0.6           # fork's slot is this much wider than the neck
+    slot_fit: float = 0.6           # slot and channel are this much wider than the flange's short side
+    pocket_fit: float = 0.8         # pocket the flange turns in is this much wider than its long side
     fork_t: float = 1.3             # fork that sits in the groove
     flange_gap: float = 0.15        # flange's front face stops this far short of the battery's end face
-    sill: float = 2.0               # seat is this much lower than the way in
-    rear_gap: float = 0.7           # room behind the body: the fork takes the push, not the rear wall
-    rear_t: float = 3.0
-    relief_slot: float = 8.0        # width of the slot the cable swings down through
-
     @property
     def barrel_len(self):           # metal barrel past the flange (the user's "right around 11")
         return self.plug_overall - self.plug_len
@@ -108,7 +109,7 @@ class P:
 
     @property
     def x_block_l(self):
-        return self.x_body_rear - self.rear_gap - self.rear_t
+        return self.x_fork_r            # the fork's outer face is the mount's left end
 
     @property
     def x_relief(self):
@@ -189,11 +190,13 @@ def _plug(p: P, dx=0.0, dy=0.0, dz=0.0, turn=0.0, barrel=True):
     x0, xf = p.x_body_rear, p.x_fork_f
     m = cyl_x(p.body_d, x0, xf - p.groove_w, y, z)
     m += cyl_x(p.neck_d, xf - p.groove_w - 0.01, xf + 0.01, y, z)
-    m += cyl_x(p.body_d, xf, xf + p.flange_t, y, z)
     if barrel:
         m += cyl_x(p.barrel_d, xf, x0 + p.plug_overall, y, z)
+    h = p.flange_short / 2          # the turning parts, built about the axis with the cable down
+    turning = cyl_x(p.body_d, xf, xf + p.flange_t, 0, 0) ^ box(xf - 1, xf + p.flange_t + 1, -h, h, -10, 10)
     relief = Manifold.cylinder(18.0, p.relief_d / 2, p.relief_d / 2, 48).translate([0, 0, -18.0 - p.body_d / 2 + 2])
-    m += relief.rotate([turn, 0, 0]).translate([p.x_relief, y, z])
+    turning += relief.translate([p.x_relief, 0, 0])
+    m += turning.rotate([turn, 0, 0]).translate([0, y, z])
     return m.translate([dx, dy, dz])
 
 
@@ -204,26 +207,21 @@ def prism_yz(cs, x0, x1):
     return cs.extrude(x1 - x0).transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0.0]]))
 
 
-def way_in(p: P, d, x0, x1):
-    """Path of a round part of diameter d from the block's front to its seat on the plug's axis:
-    a round seat, a floor one sill higher in front of it, and a roof rising at 45 degrees."""
-    r, y, z = d / 2, p.port_y, p.port_z
+def way_in(p: P, w, x0, x1, pocket=0.0):
+    """Level, parallel-sided slot of width w from the block's front to the plug's axis, with a
+    round end, or a round pocket of the given diameter there."""
+    y, z = p.port_y, p.port_z
     yf = p.y_front + 1
-    k = r / np.sqrt(2)
-    cs = CrossSection.circle(r, 96).translate([y, z])
-    cs += CrossSection([[(y, z - r + p.sill), (yf, z - r + p.sill), (yf, z + 2 * k + (yf - y)), (y - k, z + k)]])
+    cs = CrossSection.circle(max(w, pocket) / 2, 96).translate([y, z])
+    cs += CrossSection([[(y, z - w / 2), (yf, z - w / 2), (yf, z + w / 2), (y, z + w / 2)]])
     return prism_yz(cs, x0, x1)
 
 
 def plug_seat_cuts(p: P):
-    y, z = p.port_y, p.port_z
-    wide = p.body_d + p.fit
-    cut = way_in(p, wide, p.x_body_rear - p.rear_gap, p.x_fork_r)          # body
-    cut += way_in(p, p.neck_d + p.neck_fit, p.x_fork_r - 0.01, p.x_fork_f + 0.01)   # neck, through the fork
-    cut += way_in(p, wide, p.x_fork_f, 0.0)                                # flange
+    w = p.flange_short + p.slot_fit
+    cut = way_in(p, w, p.x_fork_r - 1, p.x_fork_f + 0.01)                  # groove's neck, through the fork
+    cut += way_in(p, w, p.x_fork_f, 0.0, pocket=p.body_d + p.pocket_fit)   # flange, narrow side up, then turned
     cut += way_in(p, p.barrel_d + 1.2, -0.01, p.reach + 1.0)               # barrel, through the lip
-    w = p.relief_slot / 2                                                  # cable swings from front to down
-    cut += box(p.x_relief - w, p.x_relief + w, y - p.relief_d / 2 - 0.6, p.y_front + 1, p.zb - 1, z)
     return cut
 
 
@@ -259,7 +257,7 @@ def _mount(p: P):
 
 def plug_seat_test(p: P):
     """The plug seat alone, cut out of the mount, for a fit check."""
-    return HAND(_mount(p) ^ box(p.x_block_l, 0, 2.0, p.y_front, p.zb, 34.0))
+    return HAND(_mount(p) ^ box(p.x_block_l, 0, 2.0, p.y_front, p.zb, 32.0))
 
 
 def HAND(mf):
@@ -268,8 +266,8 @@ def HAND(mf):
 
 
 def print_pose(mf):
-    """It prints as it hangs on the wall, standing on its bottom edge."""
-    return mf
+    """Real part, turned to stand on the end wall's outer face."""
+    return mf.transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0.0]]))
 
 
 def mount(p: P):
