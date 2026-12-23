@@ -104,6 +104,12 @@ Result, 2026-12-23: printed in PETG, the plug fits and locks. Front face to the 
 
 If it will not go in, or is loose, say which, and `dove_clr` and `ridge` in `cad/mount.py` change to suit.
 
+## Which vacuums it should fit
+
+Designed and tested on the UZ565HV5, which uses Shark's XBATR620SL battery. Shark's page for that battery also lists the IZ540H, IZ560H and IZ562H, and the IZ500 Series owner's guide covers the IZ540H, IZ562H and UZ565H. Third-party battery sellers add the IZ531H, IZ541H, IZ562HC and IZ563H. None of those has been tried. The Stratos IZ840H, IZ862H and UZ865H use a different battery.
+
+MakerWorld: not published yet. The draft listing is in `makerworld-listing.md`.
+
 ## Files
 
 - `cad/mount.py` builds the parts with manifold3d and writes `out/`. All sizes are in the `P` dataclass at the top.
@@ -118,4 +124,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## License
 
-Our own design, under the repo's license (see `LICENSE.md`).
+Our own design, under the repo's license, CC BY-NC-SA 4.0 (see `LICENSE.md`): others may print, share and remix it with credit, but not sell it.
