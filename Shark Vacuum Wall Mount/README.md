@@ -2,7 +2,7 @@
 
 A wall mount for the Shark Cordless Pro stick vacuum (UZ565HV5) that holds the charger's plug in a fixed place, so setting the vacuum in the mount pushes the battery's charge port onto the plug. Our own design.
 
-Status: in progress. The mount is modelled to caliper measurements and passes its checks. A first plug seat test piece, with the plug pushed into a bore, was too tight; the seat now uses the plug's flange as a quarter-turn lock. The new seat and the mount have not been printed. Print the plug seat test piece first.
+Status: in progress. The plug seat test piece has been printed and fits: the plug slides in, turns and locks, and the cable passes through its slot. With the plug in the battery's port, the test piece's front face measured 31.66 mm from the battery's back face, against 31.80 mm in the model, so the plug's distance from the wall is right to 0.14 mm. The full mount has not been printed.
 
 ## How it works
 
@@ -83,6 +83,8 @@ From Shark's IZ500 Series owner's guide: the battery slides into the back of the
 3. Try to lift the plug back out without turning it. It should not move.
 4. Push and pull on the barrel along its length. The plug should not move more than about half a millimetre.
 5. Check that the cable's strain relief passes through the slot. Its size is still an estimate.
+
+Result, 2026-12-23: printed in PETG, the plug fits and locks. Front face to the battery's back with the plug in the port: 31.66 mm measured, 31.80 mm modelled.
 
 ![Plug seat test piece](out/previews/plug-seat-test.png)
 
