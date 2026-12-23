@@ -100,7 +100,7 @@ for k, (z, dx, title) in enumerate(rows):
     if dx:
         ax.annotate("", xy=(dx + p.battery_w - 2, p.body_t + 9), xytext=(dx + p.battery_w + 28, p.body_t + 9),
                     arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.set_xlim(-30, 105); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-30, 110); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title(title, fontsize=10)
     if k == 0:
         ax.legend(loc="upper right", fontsize=8, frameon=False)

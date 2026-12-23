@@ -100,7 +100,11 @@ for name, part in (("base", print_pose(B)), ("lip", lip_pose(L))):
 
 # --- screws ---
 for x, z in p.screws():
-    check(f"screw at x={x:.0f}, z={z:.0f} can be reached with a driver", x - p.screw_head_d / 2 > p.lip_len + 3)
+    behind_lip = x - p.screw_head_d / 2 < p.lip_len + 3
+    ok = (x - p.screw_head_d / 2 >= 1.0 and z - p.screw_adjust - p.screw_head_d / 2 > p.cap_r + 2) if behind_lip else True
+    check(f"screw at x={x:.0f}, z={z:.0f} can be reached with a driver" + (", lip off" if behind_lip else ""), ok)
+xs = sorted({x for x, _ in p.screws()})
+check("screws are spread across the plate", xs[-1] - xs[0] >= 30, f"{xs[-1] - xs[0]:.0f} mm apart, left to right")
 
 check("test pieces are each one solid", all(len(t.decompose()) == 1 for t in (plug_seat_test(p),) + joint_test(p)))
 print("\n%d failed" % len(fails) if fails else "\nall checks passed")

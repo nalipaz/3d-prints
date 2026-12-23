@@ -76,7 +76,7 @@ class P:
     # --- mount ---
     clr: float = 0.5                # play around the battery between the plate and the lip
     plate_t: float = 4.0
-    plate_right: float = 36.0       # plate's reach to the right of the battery's port end
+    plate_right: float = 46.0       # plate's reach to the right of the battery's port end
     top: float = 100.0              # top of the mount, above the battery's bottom edge
     lip_t: float = 5.0
     lip_len: float = 11.5           # lip's reach across the battery's front; the housing starts at 13.26
@@ -156,8 +156,10 @@ class P:
     def y_front(self):
         return self.y_lip + self.lip_t
 
-    def screws(self):               # (x, z) of the wall screws, all to the right of the lip
-        return [(20.0, 18.0), (20.0, self.top - 14.0), (self.plate_right - 7.0, self.top / 2 + 2)]
+    def screws(self):               # (x, z) of the four wall screws
+        # The left pair sits in the plate beside the block, behind the lip: reached with the lip off.
+        xl, xr = self.screw_head_d / 2 + 1.5, self.plate_right - 8.0
+        return [(xl, 30.0), (xl, self.top - 14.0), (xr, 30.0), (xr, self.top - 14.0)]
 
 
 # ---------- helpers ----------
