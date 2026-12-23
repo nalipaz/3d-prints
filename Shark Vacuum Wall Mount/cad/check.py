@@ -75,8 +75,8 @@ n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
 area = np.linalg.norm(n, axis=1) / 2
 yc = tri[:, :, 1].mean(axis=1)
 steep = (n[:, 1] / (2 * area + 1e-12) < -0.75) & (yc > -p.plate_t + 0.2) & (area > 1e-9)
-under_lip = steep & (yc > p.y_lip - 3.1)   # lip, and the wedge under the battery's front corner at its foot
- & (yc < p.y_lip + p.lead_in * 0.6 + 0.1)   # flat underside and its lead-in ramp
+# the lip's flat underside, its lead-in ramp, and the wedge under the battery's front corner at its foot
+under_lip = steep & (yc > p.y_lip - 3.1) & (yc < p.y_lip + p.lead_in * 0.6 + 0.1)
 check("the lip and the front wedge at its foot are the only overhangs that need supports", area[steep & ~under_lip].sum() < 25,
       f"lip {area[under_lip].sum():.0f} mm2, elsewhere {area[steep & ~under_lip].sum():.0f} mm2")
 
