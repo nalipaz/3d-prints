@@ -390,8 +390,18 @@ if __name__ == "__main__":
     plates = (("plug-seat-test", "test-fit", [("plug-seat-test", print_pose(plug_seat_test(p)))]),
               ("joint-test", "test-fit", [("joint-test-base", print_pose(jb)), ("joint-test-lip", lip_pose(jl))]),
               ("shark-wall-mount", "", [("base", print_pose(base(p))), ("lip", lip_pose(lip(p)))]))
+    import sys
+    import zipfile
     for name, folder, parts in plates:
-        save_3mf(parts, out / folder / f"{name}.3mf")
+        target = out / folder / f"{name}.3mf"
+        # A .3mf saved from Bambu Studio carries the print profile's settings; do not write over it
+        # unless asked. After a change of shape: run with --3mf, open it in Bambu Studio, set the
+        # profile again (see makerworld-listing.md) and save.
+        saved = target.exists() and "Metadata/project_settings.config" in zipfile.ZipFile(target).namelist()
+        if saved and "--3mf" not in sys.argv:
+            print(f"kept {target.name}: saved from Bambu Studio with its settings (--3mf to rebuild it)")
+        else:
+            save_3mf(parts, target)
         for part, mf in parts:
             save_stl(mf, out / folder / (f"{name}.stl" if len(parts) == 1 else f"{name}-{part}.stl".replace("joint-test-joint-test", "joint-test")))
             print(part, "as printed", size(mf), "mm,", round(mf.volume() / 1000, 1), "cm3")

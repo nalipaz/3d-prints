@@ -71,9 +71,25 @@ Not affiliated with or endorsed by SharkNinja. Shark is a trademark of its owner
 
 **Profile description**
 
-Both parts on one plate, laid out as they should print: the base on its back and the lip face down with the dovetail up. Printed on a Bambu Lab A1 with a 0.4 mm nozzle and SUNLU PETG on the textured PEI plate. No supports and no brim. Use at least 3 walls, because the plug slot has a thin fork and the dovetail carries the lip. Both parts are about 100 mm long, so slow the first layer down if long parts tend to lift on your plate. PLA will work too, but PETG handles the clicking joint better.
+Both parts on one plate, laid out as they should print: the base on its back and the lip face down with the dovetail up. Printed on a Bambu Lab A1 with a 0.4 mm nozzle and SUNLU PETG on the textured PEI plate. 0.20 mm Standard profile with 2 walls and 15% grid infill, no supports. Both parts are about 100 mm long, so the first layer is slowed to 30 mm/s (50 mm/s for its infill) to help it grip. PLA will work too, but PETG handles the clicking joint better.
 
-To fill in from the slice: print time and filament weight. To confirm with the user: layer height (written as 0.2 mm) and wall count (written as 3).
+Settings as saved in `out/shark-wall-mount.3mf` from Bambu Studio 2.9.2 on 2026-12-23:
+
+| Setting | Value |
+|---|---|
+| Printer | Bambu Lab A1, 0.4 mm nozzle |
+| Process | 0.20mm Standard @BBL A1 |
+| Filament | SUNLU PETG @BBL A1 - Proper Temps, white |
+| Plate | Textured PEI, 80 °C |
+| Nozzle | 250 °C first layer, 245 °C after |
+| Walls | 2 |
+| Infill | 15% grid |
+| Top / bottom layers | 5 / 3 |
+| First layer speed | 30 mm/s, infill 50 mm/s (changed from the profile's defaults) |
+| Supports | off |
+| Brim | auto |
+
+To fill in: print time and filament weight. The saved file holds the settings but not a slice, so read both from Bambu Studio's slice result or the printer's screen.
 
 ## Tags
 
