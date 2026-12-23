@@ -77,16 +77,16 @@ out.mkdir(parents=True, exist_ok=True)
 
 fig = plt.figure(figsize=(11, 17))
 gs = fig.add_gridspec(5, 2, height_ratios=[3, 3, 1.5, 1.5, 1.5])
-show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the front left: plug in its seat, arm above")
+show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the front left, plug in its seat")
 show(fig.add_subplot(gs[0, 1]), [(m, GREY), (plug(p), DARK)], 22, 122, "From the front right")
 show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
      "Battery home (battery and its housing only, cut off at the top)")
 show(fig.add_subplot(gs[1, 1]), [(print_pose(m), GREY)], 28, -60, "As printed: standing on the plug block's outer face")
 
-start = p.arm_len + 2
+start = p.lip_len + 2
 rows = ((p.port_z, start, "From above, cut at the port's height: battery against the wall, before the slide"),
         (p.port_z, 0.0, "Battery home: the port is on the plug"),
-        ((p.arm_z0 + p.arm_z1) / 2, 0.0, "Battery home, cut at the arm's height: the arm passes through the handle opening"))
+        (60.0, 0.0, "Battery home, cut higher up: the lip sits beside the housing"))
 for k, (z, dx, title) in enumerate(rows):
     ax = fig.add_subplot(gs[2 + k, :])
     plan(ax, m, z, GREY, label="mount")
@@ -94,11 +94,11 @@ for k, (z, dx, title) in enumerate(rows):
     if z == p.port_z:
         plan(ax, plug(p), z, DARK, label="plug")
     ax.axhline(-p.plate_t, color="k", lw=2)
-    ax.text(118, -p.plate_t - 0.5, "wall", va="top", fontsize=8)
+    ax.text(98, -p.plate_t - 0.5, "wall", va="top", fontsize=8)
     if dx:
         ax.annotate("", xy=(dx + p.battery_w - 2, p.body_t + 9), xytext=(dx + p.battery_w + 28, p.body_t + 9),
                     arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.set_xlim(-30, 125); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-30, 105); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title(title, fontsize=10)
     if k == 0:
         ax.legend(loc="upper right", fontsize=8, frameon=False)

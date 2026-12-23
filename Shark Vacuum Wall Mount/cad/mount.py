@@ -2,13 +2,13 @@
 
 Run:  .venv/bin/python cad/mount.py     (writes out/)
 
-One printed part. A plate screws to the wall behind the battery. At its left end
-a block holds the charger plug low down, barrel pointing right. Higher up, an arm
-runs from the block to the right, through the handle opening, in front of the
-housing the battery slots into. The vacuum stands on the floor to the right of its
-final place and moves left: the battery goes in between the plate and the arm, a
-ledge under its rounded bottom-back corner sets its height, and the charge port in
-its left end face meets the plug.
+One printed part, a channel that the battery's left end slides into. A plate screws
+to the wall behind the battery. At its left end a block holds the charger plug,
+barrel pointing right. A lip returns from the block across the front of the
+battery's left edge, beside the narrower housing the battery slots onto, and keeps
+the battery against the wall. Wedges under the battery's rounded bottom corners set
+its height. The vacuum stands on the floor a little to the right of its final place
+and moves left until the charge port in the battery's left end face is on the plug.
 
 Frame used inside this file (as mounted):
   x  along the wall, measured from the battery's port end face when home; the plug is at
@@ -18,7 +18,7 @@ Frame used inside this file (as mounted):
 Facing the wall, the port is on the battery's left, so +x is to the right. With y toward
 you and z up that is a left-handed frame, so every solid is mirrored in x on its way out
 (see HAND): in the files, the plug block is on the left as you face the wall.
-It prints standing on the block's outer face, so the plug's bore is vertical and the arm
+It prints standing on the block's outer face, so the plug's bore is vertical and the lip
 rises straight off the bed (see print_pose).
 """
 from dataclasses import dataclass
@@ -37,31 +37,32 @@ class P:
     collar_d: float = 7.45          # small collar at the base of the barrel
     collar_len: float = 1.78
     barrel_d: float = 5.49
-    body_t: float = 45.08           # battery's back face to the front of the housing it slots into
+    body_t: float = 45.08           # battery's back face to the front of the housing it slots onto
+    housing_w: float = 51.43        # width of that housing, measured with the battery off
+    rim_inset: float = 10.48        # dust cup's rim starts this far in front of the battery's back
     handle_opening_h: float = 48.19 # height of the opening inside the handle
     port_y: float = 12.98           # port centre from the battery's back face
     port_z: float = 14.39           # port centre above the battery's bottom edge
     neck_under: float = 122.79      # battery's bottom edge up to the underside of the handle's neck
     battery_h: float = 166.0        # tape measure, to a few mm; nothing in the mount depends on it
 
-    # --- ESTIMATED from photos, not measured ---
+    # --- ESTIMATED or assumed, not measured ---
     relief_d: float = 6.0           # cable strain relief where it leaves the plug body
     relief_x: float = 4.5           # its centre, from the body's rear face
     barrel_len: float = 9.5         # barrel past the collar
-    rim_inset: float = 5.0          # the dust cup's rim starts about this far in front of the battery's back
-    low_y: float = 22.0             # plug block's depth; kept short of where the dust cup may pass the battery's end
+    # Assumed: the port is on the centre line of the battery's end face, so the battery is
+    # 2 x port_y thick, and the housing is centred on the battery's width.
 
     # --- mount ---
-    clr: float = 0.5                # play around the battery between the plate and the arm
+    clr: float = 0.5                # play around the battery between the plate and the lip
     plate_t: float = 4.0
-    plate_right: float = 46.0       # plate's reach to the right of the battery's port end
-    plate_top: float = 121.0
-    arm_t: float = 7.0
-    arm_len: float = 30.0           # how far the arm reaches across the front of the housing
-    arm_margin: float = 4.4         # gap left under and over the arm inside the handle opening
+    plate_right: float = 36.0       # plate's reach to the right of the battery's port end
+    top: float = 100.0              # top of the mount, above the battery's bottom edge
+    lip_t: float = 5.0
+    lip_len: float = 11.5           # lip's reach across the battery's front; the housing starts at 13.26
     ledge_len: float = 20.0
-    lead_in: float = 6.0            # length of the ramps at the arm's tip and the ledge's end
-    below: float = 2.0              # mount's bottom edge, below the battery's bottom edge
+    lead_in: float = 3.0            # length of the ramps at the lip's tip and the ledge's end
+    above_rim: float = 0.8          # mount's bottom edge, above the battery's bottom edge and so above the rim
     screw_d: float = 4.5
     screw_head_d: float = 9.0
     screw_adjust: float = 3.0       # screw holes are slots: the mount moves up or down this much
@@ -91,28 +92,24 @@ class P:
         return self.port_y
 
     @property
-    def opening_bottom(self):       # top of the dust cup, the floor of the handle opening
-        return self.neck_under - self.handle_opening_h
+    def cap_t(self):
+        return 2 * self.port_y
 
     @property
-    def arm_z0(self):
-        return self.opening_bottom + self.arm_margin
-
-    @property
-    def arm_z1(self):
-        return self.neck_under - self.arm_margin - 1.4
+    def housing_x0(self):           # housing's left edge, from the battery's port end
+        return (self.battery_w - self.housing_w) / 2
 
     @property
     def zb(self):                   # bottom of the mount
-        return -self.below
+        return self.above_rim
 
     @property
-    def y_arm(self):                # arm's inner face
-        return self.body_t + self.clr
+    def y_lip(self):                # lip's inner face
+        return self.cap_t + self.clr
 
     @property
     def y_front(self):
-        return self.y_arm + self.arm_t
+        return self.y_lip + self.lip_t
 
     @property
     def x_body_rear(self):
@@ -126,8 +123,8 @@ class P:
     def x_relief(self):
         return self.x_body_rear + self.relief_x
 
-    def screws(self):               # (x, z) of the wall screws, all clear of the arm and the block
-        return [(10.0, 45.0), (self.plate_right - 8.0, self.arm_z1 - 12.0), (self.plate_right - 8.0, 16.0)]
+    def screws(self):               # (x, z) of the wall screws, all to the right of the lip
+        return [(20.0, 18.0), (20.0, self.top - 14.0), (self.plate_right - 7.0, self.top / 2 + 2)]
 
 
 # ---------- helpers ----------
@@ -160,13 +157,14 @@ def prism_xy(pts, z0, z1):
 # ---------- the vacuum's parts, for checks and previews ----------
 
 def _battery(p: P, dx=0.0, grow=0.0):
-    """Battery and the housing in front of it. The battery's end face is a stadium with
-    full-round top and bottom; the housing is taken as a plain slab of the same width."""
+    """Battery and, in front of it, the narrower housing it slots onto. The battery's end
+    face is a stadium with full-round top and bottom."""
     r = p.cap_r
     x0, x1 = dx - grow, dx + p.battery_w + grow
     cap = (box(x0, x1, -grow, 2 * r + grow, r, p.battery_h - r)
            + cyl_x(2 * (r + grow), x0, x1, r, r) + cyl_x(2 * (r + grow), x0, x1, r, p.battery_h - r))
-    housing = box(x0, x1, r, p.body_t + grow, -grow, p.battery_h)
+    housing = box(dx + p.housing_x0 - grow, dx + p.housing_x0 + p.housing_w + grow,
+                  r, p.body_t + grow, -grow, p.battery_h)
     return cap + housing
 
 
@@ -213,16 +211,17 @@ def screw_slot(p: P, x, z):
 def _mount(p: P):
     zb, r = p.zb, p.cap_r
     x0, xf = p.x_block_l, -p.face_gap
-    plate = box(x0, p.plate_right, -p.plate_t, 0, zb, p.plate_top)
-    block = box(x0, xf, 0, p.low_y, zb, p.arm_z0) + box(x0, xf, 0, p.y_front, p.arm_z0, p.arm_z1)
+    plate = box(x0, p.plate_right, -p.plate_t, 0, zb, p.top)
+    block = box(x0, xf, 0, p.y_front, zb, p.top)
     li = p.lead_in
-    arm = prism_xy([(x0, p.y_arm), (p.arm_len - li, p.y_arm), (p.arm_len, p.y_arm + p.arm_t - 1.6),
-                    (p.arm_len, p.y_front), (x0, p.y_front)], p.arm_z0, p.arm_z1)
-    # ledge under the battery's rounded bottom-back corner, behind the dust cup's rim
-    ledge = box(xf, p.ledge_len, 0, p.rim_inset - 0.5, zb, r)
-    ledge -= prism_xz([(p.ledge_len - li, r + 1), (p.ledge_len + 1, r + 1), (p.ledge_len + 1, zb + 0.8)], -1, p.rim_inset)
-    body = plate + block + arm + ledge
-    body -= _battery(p, dx=-p.face_gap, grow=0.0).translate([0, 0, 0])      # battery rests on the ledge
+    lip = prism_xy([(xf, p.y_lip - 3), (p.lip_len - li, p.y_lip - 3), (p.lip_len - li, p.y_lip),
+                    (p.lip_len, p.y_lip + li * 0.6), (p.lip_len, p.y_front), (xf, p.y_front)], zb, p.top)
+    # wedge under the battery's rounded bottom-back corner, behind the dust cup's rim
+    ledge = box(xf, p.ledge_len, 0, p.rim_inset - 1.0, zb, r)
+    ledge -= prism_xz([(p.ledge_len - 2 * li, r + 1), (p.ledge_len + 1, r + 1), (p.ledge_len + 1, zb + 0.4)],
+                      -1, p.rim_inset)
+    body = plate + block + lip + ledge
+    body -= _battery(p, dx=-p.face_gap)                                  # battery rests on the wedges
     body -= _battery(p, dx=p.clr - p.face_gap, grow=p.clr).translate([0, 0, p.clr])  # play in front and above
     body -= plug_seat_cuts(p)
     for x, z in p.screws():
@@ -233,7 +232,7 @@ def _mount(p: P):
 def plug_seat_test(p: P):
     """The plug seat alone, cut out of the mount, for a fit check."""
     m = 9.0
-    return HAND(_mount(p) ^ box(p.x_block_l, -p.face_gap, p.port_y - m, p.low_y, p.zb, p.port_z + m))
+    return HAND(_mount(p) ^ box(p.x_block_l, -p.face_gap, p.port_y - m, p.port_y + m, p.zb, p.port_z + m))
 
 
 def HAND(mf):

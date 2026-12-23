@@ -6,18 +6,18 @@ Status: in progress. The mount is modelled to caliper measurements and passes it
 
 ## How it works
 
-One printed part, screwed to the wall with three screws.
+One printed part, a channel that the battery's left end slides into, screwed to the wall with three screws.
 
 - A plate sits on the wall behind the battery.
-- At the plate's left end a block holds the charger plug low down, with the barrel pointing right, parallel to the wall.
-- Higher up, an arm runs from the block to the right, through the handle opening, in front of the housing the battery slots into. It keeps the battery against the wall.
-- A ledge under the battery's rounded bottom-back corner sets the height, so the port lines up with the plug.
+- At the plate's left end a block holds the charger plug, with the barrel pointing right, parallel to the wall.
+- A lip returns from the block across the front of the battery's left edge and keeps the battery against the wall. The housing the battery slots onto is narrower than the battery (51.43 against 77.95 mm), which leaves 13 mm of the battery's front free on each side; the lip uses 11.5 mm of it.
+- Wedges under the battery's rounded bottom corners set the height, so the port lines up with the plug.
 
-The vacuum stays fully assembled with the floor nozzle on the floor, battery back to the wall. To park it, set the battery against the wall about 32 mm to the right of its final place and move it left. The battery goes in between the plate and the arm, and the port in its left end face meets the plug. Pull it to the right to take it out.
+The vacuum stays fully assembled with the floor nozzle on the floor, battery back to the wall. To park it, set the battery against the wall about 14 mm to the right of its final place and move it left until the port in its left end face is on the plug. Pull it to the right to take it out.
 
 The plug pushes into its seat from the battery side, before the vacuum is there. A wall behind it takes the push from the vacuum. A small lip at the mouth of the seat and a narrowing in the cable slot hold it when the vacuum pulls away. The cable leaves through a slot in the bottom of the block.
 
-The dust cup sits directly under and in front of the battery, so below the handle opening the mount stays within 22 mm of the wall.
+The mount's bottom edge is 0.8 mm above the battery's bottom edge, so it stays above the dust cup's rim.
 
 ![The mount](out/previews/mount.png)
 
@@ -38,7 +38,9 @@ Caliper readings, 2026-12-23:
 | Collar at the base of the barrel, diameter | 7.45 |
 | Collar length | 1.78 |
 | Metal barrel, diameter | 5.49 |
-| Battery's back face to the front of the housing it slots into | 45.08 |
+| Battery's back face to the front of the housing it slots onto | 45.08 |
+| Width of that housing, battery off | 51.43 |
+| Dust cup's rim, in front of the battery's back face | 10.48 |
 | Port centre from the battery's back face | 12.98 |
 | Port centre above the battery's bottom edge | 14.39 |
 | Battery's bottom edge up to the underside of the handle's neck | 122.79 |
@@ -52,15 +54,14 @@ Estimated from photos, not measured, and marked as such in `cad/mount.py`:
 | Cable strain relief, diameter | 6 |
 | Strain relief's centre from the plug body's rear face | 4.5 |
 | Metal barrel's length past the collar | 9.5 |
-| Dust cup's rim, in front of the battery's back face | 5 |
 
-The battery's end face is taken as a stadium 25.96 mm thick, twice the port's distance from the back, with the port on its centre line.
+Two things are assumed: the battery is 25.96 mm thick, twice the port's distance from its back, with the port on the centre line of its end face; and the housing is centred on the battery's width. The battery's top edge is about 50 mm above the top of the handle opening and about 90 mm above its bottom (by eye).
 
 From Shark's IZ500 Series owner's guide: the battery slides into the back of the handheld, the charge port is on the battery and works with the battery in the vacuum, and the vacuum will not turn on while the charger is connected.
 
 ## Test piece: plug seat
 
-`out/test-fit/plug-seat-test.3mf` is the block around the plug, cut out of the mount: 25 x 18 x 19 mm, about 6 cm3. Print it in PETG as it lies, round opening facing up, no supports.
+`out/test-fit/plug-seat-test.3mf` is the block around the plug, cut out of the mount: 23 x 18 x 19 mm, about 5 cm3. Print it in PETG as it lies, round opening facing up, no supports.
 
 1. Push the plug into the round opening, cable in the slot, until it stops. It should take a firm push past the lip and then sit without rattling.
 2. Pull on the barrel. The plug should stay in at the force it takes to unplug it from the battery, and still come out with a harder pull.
@@ -71,8 +72,8 @@ From Shark's IZ500 Series owner's guide: the battery slides into the back of the
 ## Files
 
 - `cad/mount.py` builds the parts with manifold3d and writes `out/`. All sizes are in the `P` dataclass at the top.
-- `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the ledge, and is fully guided before the barrel's tip reaches the port; the arm stays inside the handle opening over the whole height adjustment; nothing reaches forward into the dust cup's space; the plug seat holds the plug both ways; every screw can be reached.
-- `out/shark-wall-mount.3mf` is the mount, standing on the plug block's outer face as it prints: 123 x 57 mm on the bed, 66 mm tall, about 105 cm3 solid. PETG, no supports.
+- `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the wedges, and is on the height wedge before the barrel's tip reaches the port; the lip stops short of the housing; the mount stays below the handle's neck and above the dust cup's rim; the plug seat holds the plug both ways; every screw can be reached.
+- `out/shark-wall-mount.3mf` is the mount, standing on the plug block's outer face as it prints: 99 x 36 mm on the bed, 56 mm tall, about 82 cm3 solid. PETG, no supports.
 - `cad/preview.py` renders `out/previews/`.
 
 ```
