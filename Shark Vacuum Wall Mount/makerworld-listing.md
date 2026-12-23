@@ -1,6 +1,6 @@
 # MakerWorld listing: Shark Vacuum Wall Mount
 
-Draft, not published. Waiting on the first full print: photos, both covers, and the sliced time and weight for the print profile are still to come. Fields that depend on them are marked "to fill in".
+Draft, not published. Waiting on the first full print: photos and both covers are still to come. Fields that depend on them are marked "to fill in".
 
 ## Title (48 characters, limit is 50)
 
@@ -71,7 +71,7 @@ Not affiliated with or endorsed by SharkNinja. Shark is a trademark of its owner
 
 **Profile description**
 
-Both parts on one plate, laid out as they should print: the base on its back and the lip face down with the dovetail up. Printed on a Bambu Lab A1 with a 0.4 mm nozzle and SUNLU PETG on the textured PEI plate. 0.20 mm Standard profile with 2 walls and 15% grid infill, no supports. Both parts are about 100 mm long, so the first layer is slowed to 30 mm/s (50 mm/s for its infill) to help it grip. PLA will work too, but PETG handles the clicking joint better.
+Both parts on one plate, laid out as they should print: the base on its back and the lip face down with the dovetail up. Printed on a Bambu Lab A1 with a 0.4 mm nozzle and SUNLU PETG on the textured PEI plate. 0.20 mm Standard profile with 2 walls and 15% grid infill, no supports. It takes about 1 hour 50 minutes and 47 g of filament. Both parts are about 100 mm long, so the first layer is slowed to 30 mm/s (50 mm/s for its infill) to help it grip. PLA will work too, but PETG handles the clicking joint better.
 
 Settings as saved in `out/shark-wall-mount.3mf` from Bambu Studio 2.9.2 on 2026-12-23:
 
@@ -88,8 +88,10 @@ Settings as saved in `out/shark-wall-mount.3mf` from Bambu Studio 2.9.2 on 2026-
 | First layer speed | 30 mm/s, infill 50 mm/s (changed from the profile's defaults) |
 | Supports | off |
 | Brim | auto |
+| Print time | 1 h 50 min |
+| Filament | 47 g |
 
-To fill in: print time and filament weight. The saved file holds the settings but not a slice, so read both from Bambu Studio's slice result or the printer's screen.
+Print time 1 h 50 min, 47 g of filament for both parts (from the user's slice, 2026-12-23).
 
 ## Tags
 
