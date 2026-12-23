@@ -2,16 +2,16 @@
 
 A wall mount for the Shark Cordless Pro stick vacuum (UZ565HV5) that holds the charger's plug in a fixed place, so setting the vacuum in the mount pushes the battery's charge port onto the plug. Our own design.
 
-Status: in progress. The plug seat test piece has been printed and fits: the plug slides in, turns and locks, and the cable passes through its slot. With the plug in the battery's port, the test piece's front face measured 31.66 mm from the battery's back face, against 31.80 mm in the model, so the plug's distance from the wall is right to 0.14 mm. The full mount has not been printed.
+Status: in progress. The plug seat test piece has been printed and fits: the plug slides in, turns and locks, and the cable passes through its slot. With the plug in the battery's port, the test piece's front face measured 31.66 mm from the battery's back face, against 31.80 mm in the model, so the plug's distance from the wall is right to 0.14 mm. The full mount, now two parts joined by a dovetail, has not been printed; print the joint test piece first.
 
 ## How it works
 
-One printed part, a channel that the battery's left end slides into, screwed to the wall with three screws.
+Two printed parts, a base and a lip, that together make a channel the battery's left end slides into. The base is screwed to the wall with three screws. Neither part needs supports.
 
 - A plate sits on the wall behind the battery.
 - At the plate's left end a block holds the charger plug, with the barrel pointing right, parallel to the wall. The block surrounds the plug's body above, below and behind, with a wall behind its rear end, so the plug cannot be bent or knocked out of line.
-- A lip returns from the block across the front of the battery's left edge and keeps the battery against the wall. The housing the battery slots onto is narrower than the battery (51.43 against 77.95 mm), which leaves 13 mm of the battery's front free on each side; the lip uses 11.5 mm of it.
-- Wedges under the battery's rounded bottom corners set the height, so the port lines up with the plug.
+- The lip is a separate flat bar across the block's front that reaches over the front of the battery's left edge and keeps the battery against the wall. A dovetail tongue on its back slides down a groove in the block's front from the top until it sits on the groove's closed end. A ridge near the top of the tongue squeezes by 0.25 mm over the last few millimetres and snaps into a notch. The battery pushes the lip straight out from the wall, which a dovetail cannot give to; nothing but lifting pushes it back up the groove. The housing the battery slots onto is narrower than the battery (51.43 against 77.95 mm), which leaves 13 mm of the battery's front free on each side; the lip uses 11.5 mm of it.
+- A wedge under the battery's rounded bottom-back corner sets the height, so the port lines up with the plug.
 
 The vacuum stays fully assembled with the floor nozzle on the floor, battery back to the wall. To park it, set the battery against the wall about 14 mm to the right of its final place and move it left until the port in its left end face is on the plug. Pull it to the right to take it out.
 
@@ -21,7 +21,7 @@ The plug's flange is a disc with two flats: 12.4 mm along the cable's direction 
 2. Slide it into the block from the front. The body goes into a trough, the groove behind the flange rides on a fork 1.3 mm thick, and the flange passes along a channel 8 mm high in front of the fork.
 3. At the end of the slot the channel opens into a round pocket. Turn the cable down a quarter turn; it swings down through a slot in the trough's floor. The flange's long side now stands across the channel, so the plug cannot come back out, and across the fork's slot, so the vacuum's push cannot move it. The body's shoulder behind the fork holds it when the vacuum pulls away.
 
-The slot and channel have parallel sides and a closed top. The cable's weight keeps the plug turned. The lip has a gap 7 mm high at the plug's height for the barrel to pass on its way in. The battery's end stops against the block's face, with the barrel's tip 0.15 mm short of the bottom of the port.
+The slot and channel have parallel sides and a closed top. The cable's weight keeps the plug turned. The lip starts 24 mm above the battery's bottom edge, above the plug's way in. The battery's end stops against the block's face, with the barrel's tip 0.15 mm short of the bottom of the port.
 
 The mount's bottom edge is 0.8 mm above the battery's bottom edge, so it stays above the dust cup's rim.
 
@@ -88,11 +88,21 @@ Result, 2026-12-23: printed in PETG, the plug fits and locks. Front face to the 
 
 ![Plug seat test piece](out/previews/plug-seat-test.png)
 
+## Test piece: lip joint
+
+`out/test-fit/joint-test.3mf` is the top 18 mm of the joint, both parts on one plate, about 10 cm3 together. Print it in PETG as it lies, no supports.
+
+1. Slide the lip piece's tongue down the groove in the block piece, from the end where the groove is open.
+2. It should slide by hand, tighten over the last few millimetres as the ridge meets the groove, and click as it comes level.
+3. Pull the lip straight off the block's face and try to rock it. It should not move.
+
+If it will not go in, or is loose, say which, and `dove_clr` and `ridge` in `cad/mount.py` change to suit.
+
 ## Files
 
 - `cad/mount.py` builds the parts with manifold3d and writes `out/`. All sizes are in the `P` dataclass at the top.
-- `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the wedges, and is on the height wedge before the barrel's tip reaches the port; the lip stops short of the housing; the mount stays below the handle's neck and above the dust cup's rim; the plug slides into its seat from the front, turns a quarter turn, and is then held in every direction; the surround backs the plug's body; the lip is the only overhang; every screw can be reached.
-- `out/shark-wall-mount.3mf` is the mount, lying on its back as it prints, wall side on the bed: 56 x 99 mm on the bed, 36 mm tall, about 84 cm3 solid. It needs supports under the lip only (about 12 x 99 mm, standing on the plate); the plug seat opens upward and needs none. PETG.
+- `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the wedges, and is on the height wedge before the barrel's tip reaches the port; the lip stops short of the housing; the mount stays below the handle's neck and above the dust cup's rim; the plug slides into its seat from the front, turns a quarter turn, and is then held in every direction; the surround backs the plug's body; the lip cannot pull off, drop or shift on its dovetail and its ridge squeezes on the way in; neither part has an overhang; every screw can be reached.
+- `out/shark-wall-mount.3mf` holds both parts on one plate as they print. The base lies on its back, wall side on the bed: 56 x 99 mm, 31 mm tall, about 68 cm3 solid. The lip lies front face down, tongue up: 32 x 76 mm, 8 mm tall, about 14 cm3. PETG, no supports. `out/shark-wall-mount-base.stl` and `out/shark-wall-mount-lip.stl` are the same parts singly.
 - `cad/preview.py` renders `out/previews/`.
 
 ```

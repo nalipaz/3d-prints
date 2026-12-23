@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mount import box, P, mount, battery, plug, plug_seat_test, print_pose  # noqa: E402
+from mount import box, P, mount, base, lip, lip_pose, joint_test, battery, plug, plug_seat_test, print_pose  # noqa: E402
 
 p = P()
 m = mount(p)
@@ -18,10 +18,24 @@ def check(name, ok, detail=""):
         fails.append(name)
 
 
-check("mount is one solid", len(m.decompose()) == 1)
-b = print_pose(m).bounding_box()
-check("fits the bed with margin", max(b[3] - b[0], b[4] - b[1]) < 220,
-      f"{b[3] - b[0]:.0f} x {b[4] - b[1]:.0f} mm footprint, {b[5] - b[2]:.0f} mm tall")
+B, L = base(p), lip(p)
+check("base and lip are each one solid", len(B.decompose()) == 1 and len(L.decompose()) == 1)
+for name, part in (("base", print_pose(B)), ("lip", lip_pose(L))):
+    b = part.bounding_box()
+    check(f"{name} fits the bed with margin", max(b[3] - b[0], b[4] - b[1]) < 220,
+          f"{b[3] - b[0]:.0f} x {b[4] - b[1]:.0f} mm footprint, {b[5] - b[2]:.0f} mm tall")
+
+# --- the joint between them ---
+check("assembled lip and base do not overlap", (B ^ L).volume() < 0.01, f"{(B ^ L).volume():.3f} mm3")
+check("lip cannot pull straight off the block, out from the wall", (B ^ L.translate([0, 1.0, 0])).volume() > 50)
+check("lip cannot slide down past its seat", (B ^ L.translate([0, 0, -1.0])).volume() > 5)
+check("lip cannot shift sideways", min((B ^ L.translate([d, 0, 0])).volume() for d in (-1.0, 1.0)) > 20)
+snap = (B ^ L.translate([0, 0, 2.0])).volume()
+check("ridge squeezes on the way in and is free once home", 0.05 < snap < 5 and p.ridge > p.dove_clr,
+      f"overlap {snap:.2f} mm3 with 2 mm to go, squeeze {p.ridge - p.dove_clr:.2f} mm")
+check("above the ridge's travel the lip slides freely", (B ^ L.translate([0, 0, 12.0])).volume() < 0.01)
+check("lip's bottom edge is clear of the plug's way in", p.lip_z0 > p.port_z + (p.body_d + p.pocket_fit) / 2 + 2,
+      f"{p.lip_z0 - p.port_z - (p.body_d + p.pocket_fit) / 2:.1f} mm above the flange's pocket")
 
 # --- the slide: battery moves left along the wall from clear of the arm to home ---
 start = p.lip_len + 2.0
@@ -67,23 +81,25 @@ check("rear wall backs the plug's body", V(dx=-(p.rear_gap + 0.5)) > 30 and p.re
 check("surround covers the body's whole length above, below and behind",
       (m ^ plug(p, barrel=False).translate([0, 0, 1.5])).volume() > 40 and (m ^ plug(p, barrel=False).translate([0, -1.5, 0])).volume() > 40)
 
-# --- printing on its back (up is out from the wall) ---
-mesh = m.to_mesh()
-v, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
-tri = v[t]
-n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-area = np.linalg.norm(n, axis=1) / 2
-yc = tri[:, :, 1].mean(axis=1)
-steep = (n[:, 1] / (2 * area + 1e-12) < -0.75) & (yc > -p.plate_t + 0.2) & (area > 1e-9)
-# the lip's flat underside, its lead-in ramp, and the wedge under the battery's front corner at its foot
-under_lip = steep & (yc > p.y_lip - 3.1) & (yc < p.y_lip + p.lead_in * 0.6 + 0.1)
-check("the lip and the front wedge at its foot are the only overhangs that need supports", area[steep & ~under_lip].sum() < 25,
-      f"lip {area[under_lip].sum():.0f} mm2, elsewhere {area[steep & ~under_lip].sum():.0f} mm2")
+# --- printing without supports: base on its back, lip front face down ---
+def overhang(part):
+    mesh = part.to_mesh()
+    v, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
+    tri = v[t]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    area = np.linalg.norm(n, axis=1) / 2
+    zmin = tri[:, :, 2].min()
+    steep = (n[:, 2] / (2 * area + 1e-12) < -0.75) & (tri[:, :, 2].mean(axis=1) > zmin + 0.2) & (area > 1e-9)
+    return area[steep].sum()
+
+
+for name, part in (("base", print_pose(B)), ("lip", lip_pose(L))):
+    check(f"{name} has no overhang flatter than 45 degrees", overhang(part) < 25, f"{overhang(part):.0f} mm2")
 
 # --- screws ---
 for x, z in p.screws():
     check(f"screw at x={x:.0f}, z={z:.0f} can be reached with a driver", x - p.screw_head_d / 2 > p.lip_len + 3)
 
-check("test piece is one solid", len(plug_seat_test(p).decompose()) == 1)
+check("test pieces are each one solid", all(len(t.decompose()) == 1 for t in (plug_seat_test(p),) + joint_test(p)))
 print("\n%d failed" % len(fails) if fails else "\nall checks passed")
 sys.exit(1 if fails else 0)

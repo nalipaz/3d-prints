@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mount import P, mount, battery, plug, plug_seat_test, print_pose  # noqa: E402
+from mount import P, mount, base, lip, battery, plug, plug_seat_test, print_pose  # noqa: E402
 
 np.seterr(all="ignore")   # numpy on macOS warns spuriously in matmul
 LIGHT = np.array([-0.55, 0.35, 0.75]) / np.linalg.norm([0.55, 0.35, 0.75])
@@ -78,7 +78,8 @@ out.mkdir(parents=True, exist_ok=True)
 fig = plt.figure(figsize=(11, 17))
 gs = fig.add_gridspec(5, 2, height_ratios=[3, 3, 1.5, 1.5, 1.5])
 show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the front left, plug in its seat")
-show(fig.add_subplot(gs[0, 1]), [(m, GREY), (plug(p), DARK)], 22, 122, "From the front right")
+show(fig.add_subplot(gs[0, 1]), [(base(p), GREY), (lip(p).translate([0, 0, 45]), np.array((0.85, 0.6, 0.3))), (plug(p), DARK)], 22, 122,
+     "From the front right, lip part way down its dovetail")
 show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
      "Battery home (battery and its housing only, cut off at the top)")
 show(fig.add_subplot(gs[1, 1]), [(m, GREY), (plug(p, dy=24, turn=90), DARK)], 22, 58,

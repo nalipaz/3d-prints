@@ -28,8 +28,12 @@ the channel, so the plug cannot come back out, and across the fork's slot, so it
 along the barrel. Behind the fork the block surrounds the plug's body: a trough open at the
 front, with a wall behind the body's rear end and a slot in its floor for the cable.
 
-It prints lying on its back, wall side down, so the trough and the fork's slot open upward.
-The lip then overhangs the battery's channel and needs supports under it (see print_pose).
+Two printed parts, so neither needs supports. The base (plate, block, wedge) prints lying on
+its back, wall side down, so the trough and the fork's slot open upward. The lip is a flat
+bar that prints front face down. A dovetail tongue on its back slides down a groove in the
+block's front from the top, until it sits on the groove's closed end; a ridge near the top of
+the tongue snaps into a notch in the groove over the last few millimetres. The battery pushes
+the lip straight out from the wall, which the dovetail cannot give to.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -81,6 +85,14 @@ class P:
     screw_d: float = 4.5
     screw_head_d: float = 9.0
     screw_adjust: float = 3.0       # screw holes are slots: the mount moves up or down this much
+
+    # --- joint between the lip and the block ---
+    lip_z0: float = 24.0            # lip's bottom edge, above the plug's way in
+    dove_root: float = 7.0          # tongue's width where it leaves the lip
+    dove_d: float = 3.0             # its depth; the sides flare at 45 degrees
+    dove_clr: float = 0.15          # gap between tongue and groove, each face
+    ridge: float = 0.4              # height of the snap ridge; it squeezes by ridge - dove_clr on its way in
+    ridge_z: float = 5.0            # ridge's distance below the top
 
     # --- plug seat ---
     fit: float = 0.5                # way in is this much wider than the body and flange (on diameter)
@@ -240,31 +252,64 @@ def screw_slot(p: P, x, z):
     return (one.translate([0, 0, z - a]) + one.translate([0, 0, z + a])).hull()
 
 
-def _mount(p: P):
+def _dovetail(p: P, grow, z0, z1):
+    xc = p.x_block_l / 2
+    r, t = p.dove_root / 2 + grow * 1.41, p.dove_root / 2 + p.dove_d + grow * 1.41
+    return prism_xy([(xc - r, p.y_lip + 0.01), (xc - t, p.y_lip - p.dove_d - grow),
+                     (xc + t, p.y_lip - p.dove_d - grow), (xc + r, p.y_lip + 0.01)], z0, z1)
+
+
+def _ridge(p: P, grow=0.0):
+    """Snap ridge across the tongue's inner face, near its top; grow makes the notch it lands in."""
+    xc, y, z, h = p.x_block_l / 2, p.y_lip - p.dove_d, p.top - p.ridge_z, p.ridge + grow
+    cs = CrossSection([[(y + 0.01, z + 3 * h), (y - h, z), (y + 0.01, z - 3 * h)]])
+    return prism_yz(cs, xc - 3 - grow, xc + 3 + grow)
+
+
+def _base(p: P):
     zb, r = p.zb, p.cap_r
     x0 = p.x_block_l
     plate = box(x0, p.plate_right, -p.plate_t, 0, zb, p.top)
-    block = box(x0, 0, 0, p.y_front, zb, p.top)          # its face is the stop for the battery's end
+    block = box(x0, 0, 0, p.y_lip, zb, p.top)            # its face is the stop for the battery's end
     li = p.lead_in
-    lip = prism_xy([(-1, p.y_lip - 3), (p.lip_len - li, p.y_lip - 3), (p.lip_len - li, p.y_lip),
-                    (p.lip_len, p.y_lip + li * 0.6), (p.lip_len, p.y_front), (-1, p.y_front)], zb, p.top)
     # wedge under the battery's rounded bottom-back corner, behind the dust cup's rim
     ledge = box(-1, p.ledge_len, 0, p.rim_inset - 1.0, zb, r)
     ledge -= prism_xz([(p.ledge_len - 2 * li, r + 1), (p.ledge_len + 1, r + 1), (p.ledge_len + 1, zb + 0.4)],
                       -1, p.rim_inset)
-    body = plate + block + lip + ledge
-    body -= _battery(p)                                                   # battery rests on the wedges
-    play = _battery(p, dx=p.clr, grow=p.clr).translate([0, 0, p.clr])     # play in front and above only
-    body -= play ^ box(-5, 200, 0, 200, -5, 300)
+    body = plate + block + ledge
+    body -= _battery(p)                                                   # battery rests on the wedge
     body -= plug_seat_cuts(p)
+    body -= _dovetail(p, p.dove_clr, p.lip_z0, p.top + 1)                 # groove, closed at its bottom end
+    body -= _ridge(p, p.dove_clr).translate([0, -p.dove_clr, 0])          # notch in the groove's floor
     for x, z in p.screws():
         body -= screw_slot(p, x, z)
     return body
 
 
+def _lip(p: P):
+    li = p.lead_in
+    bar = prism_xy([(p.x_block_l, p.y_lip), (p.lip_len - li, p.y_lip), (p.lip_len, p.y_lip + li * 0.6),
+                    (p.lip_len, p.y_front), (p.x_block_l, p.y_front)], p.lip_z0, p.top)
+    return bar + _dovetail(p, 0.0, p.lip_z0, p.top) + _ridge(p)
+
+
+def _mount(p: P):
+    """Both parts, assembled."""
+    return _base(p) + _lip(p)
+
+
 def plug_seat_test(p: P):
-    """The plug seat alone, cut out of the mount, for a fit check."""
-    return HAND(_mount(p) ^ box(p.x_block_l, 0, 2.0, p.y_front, p.zb, 26.0))
+    """The plug seat alone, cut out of the base, for a fit check."""
+    return HAND(_base(p) ^ box(p.x_block_l, 0, 2.0, p.y_front, p.zb, 23.0))
+
+
+def _joint_box(p: P):
+    return box(p.x_block_l, p.lip_len + 1, 6.0, p.y_front + 1, p.top - 18.0, p.top + 1)
+
+
+def joint_test(p: P):
+    """Top 18 mm of the joint, both parts, for a fit check: (base piece, lip piece)."""
+    return HAND(_base(p) ^ _joint_box(p)), HAND(_lip(p) ^ _joint_box(p))
 
 
 def HAND(mf):
@@ -279,6 +324,19 @@ def print_pose(mf):
 
 def mount(p: P):
     return HAND(_mount(p))
+
+
+def base(p: P):
+    return HAND(_base(p))
+
+
+def lip(p: P):
+    return HAND(_lip(p))
+
+
+def lip_pose(mf):
+    """Real lip, laid front face down, tongue up."""
+    return mf.transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0.0]]))
 
 
 def battery(p: P, dx=0.0, grow=0.0):
@@ -300,13 +358,15 @@ def save_stl(mf, path):
     tm.export(path)
 
 
-def save_3mf(parts, path, bed=256.0):
-    """One plate, parts centred on the bed, resting on z = 0."""
+def save_3mf(parts, path, bed=256.0, gap=8.0):
+    """One plate, parts side by side about the bed's centre, resting on z = 0."""
     import trimesh
     scene = trimesh.Scene()
-    for name, mf in parts:
-        b = mf.bounding_box()
-        placed = mf.translate([bed / 2 - (b[0] + b[3]) / 2, bed / 2 - (b[1] + b[4]) / 2, -b[2]])
+    boxes = [mf.bounding_box() for _, mf in parts]
+    x = bed / 2 - (sum(b[3] - b[0] for b in boxes) + gap * (len(parts) - 1)) / 2
+    for (name, mf), b in zip(parts, boxes):
+        placed = mf.translate([x - b[0], bed / 2 - (b[1] + b[4]) / 2, -b[2]])
+        x += b[3] - b[0] + gap
         mesh = placed.to_mesh()
         scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
                                            np.asarray(mesh.tri_verts), process=False), geom_name=name)
@@ -322,8 +382,12 @@ def size(mf):
 if __name__ == "__main__":
     p = P()
     out = Path(__file__).resolve().parent.parent / "out"
-    for name, mf, folder in (("plug-seat-test", plug_seat_test(p), "test-fit"), ("shark-wall-mount", mount(p), "")):
-        posed = print_pose(mf)
-        save_stl(posed, out / folder / f"{name}.stl")
-        save_3mf([(name, posed)], out / folder / f"{name}.3mf")
-        print(name, "as printed", size(posed), "mm,", round(mf.volume() / 1000, 1), "cm3")
+    jb, jl = joint_test(p)
+    plates = (("plug-seat-test", "test-fit", [("plug-seat-test", print_pose(plug_seat_test(p)))]),
+              ("joint-test", "test-fit", [("joint-test-base", print_pose(jb)), ("joint-test-lip", lip_pose(jl))]),
+              ("shark-wall-mount", "", [("base", print_pose(base(p))), ("lip", lip_pose(lip(p)))]))
+    for name, folder, parts in plates:
+        save_3mf(parts, out / folder / f"{name}.3mf")
+        for part, mf in parts:
+            save_stl(mf, out / folder / (f"{name}.stl" if len(parts) == 1 else f"{name}-{part}.stl".replace("joint-test-joint-test", "joint-test")))
+            print(part, "as printed", size(mf), "mm,", round(mf.volume() / 1000, 1), "cm3")
