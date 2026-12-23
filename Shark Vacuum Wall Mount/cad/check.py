@@ -63,15 +63,22 @@ check("slot is wider than the flange's short side and narrower than its long sid
       p.flange_short < p.flange_short + p.slot_fit < p.body_d - 3, f"{p.flange_short + p.slot_fit:.1f} mm")
 check("barrel's tip stops short of the port's end with the battery home", p.flange_gap > 0, f"{p.flange_gap} mm")
 
-# --- printing on the end wall's outer face without supports (up is toward the battery) ---
+check("rear wall backs the plug's body", V(dx=-(p.rear_gap + 0.5)) > 30 and p.rear_t >= 3)
+check("surround covers the body's whole length above, below and behind",
+      (m ^ plug(p, barrel=False).translate([0, 0, 1.5])).volume() > 40 and (m ^ plug(p, barrel=False).translate([0, -1.5, 0])).volume() > 40)
+
+# --- printing on its back (up is out from the wall) ---
 mesh = m.to_mesh()
 v, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
 tri = v[t]
 n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
 area = np.linalg.norm(n, axis=1) / 2
-steep = (n[:, 0] / (2 * area + 1e-12) > 0.75) & (tri[:, :, 0].mean(axis=1) < -p.x_block_l - 0.2) & (area > 1e-9)
-check("no overhang flatter than 45 degrees, apart from 6 mm bridges over the screw slots", area[steep].sum() < 200,
-      f"{area[steep].sum():.0f} mm2")
+yc = tri[:, :, 1].mean(axis=1)
+steep = (n[:, 1] / (2 * area + 1e-12) < -0.75) & (yc > -p.plate_t + 0.2) & (area > 1e-9)
+under_lip = steep & (yc > p.y_lip - 3.1)   # lip, and the wedge under the battery's front corner at its foot
+ & (yc < p.y_lip + p.lead_in * 0.6 + 0.1)   # flat underside and its lead-in ramp
+check("the lip and the front wedge at its foot are the only overhangs that need supports", area[steep & ~under_lip].sum() < 25,
+      f"lip {area[under_lip].sum():.0f} mm2, elsewhere {area[steep & ~under_lip].sum():.0f} mm2")
 
 # --- screws ---
 for x, z in p.screws():

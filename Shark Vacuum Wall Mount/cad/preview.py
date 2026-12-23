@@ -107,8 +107,8 @@ fig.savefig(out / "mount.png", dpi=110, bbox_inches="tight")
 
 fig = plt.figure(figsize=(12, 4.8))
 t = plug_seat_test(p)
-show(fig.add_subplot(1, 3, 1), [(t, GREY)], 25, 125, "Plug seat test piece, as printed", px=12.0)
-show(fig.add_subplot(1, 3, 2), [(t, GREY), (plug(p, dy=12, turn=90), DARK)], 25, 125,
+show(fig.add_subplot(1, 3, 1), [(t, GREY)], 25, 100, "Plug seat test piece, as it sits on the wall", px=12.0)
+show(fig.add_subplot(1, 3, 2), [(t, GREY), (plug(p, dy=12, turn=90), DARK)], 25, 100,
      "Going in: flange on its narrow side", px=12.0)
-show(fig.add_subplot(1, 3, 3), [(t, GREY), (plug(p), DARK)], 25, 125, "Seated and turned: cable down, flange locked", px=12.0)
+show(fig.add_subplot(1, 3, 3), [(t, GREY), (plug(p), DARK)], 25, 100, "Seated and turned: cable down, flange locked", px=12.0)
 fig.savefig(out / "plug-seat-test.png", dpi=120, bbox_inches="tight")
