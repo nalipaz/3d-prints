@@ -75,7 +75,7 @@ class P:
 
     # --- mount ---
     clr: float = 0.5                # play around the battery between the plate and the lip
-    plate_t: float = 6.0            # thick enough to sink a pan head below the face the battery rests on
+    plate_t: float = 6.5            # thick enough to sink a pan head below the face the battery rests on
     plate_right: float = 46.0       # plate's reach to the right of the battery's port end
     top: float = 100.0              # top of the mount, above the battery's bottom edge
     lip_t: float = 5.0
@@ -84,8 +84,8 @@ class P:
     lead_in: float = 3.0            # length of the ramps at the lip's tip and the ledge's end
     above_rim: float = 0.8          # mount's bottom edge, above the battery's bottom edge and so above the rim
     screw_d: float = 4.5
-    screw_head_d: float = 10.0      # counterbore: takes pan heads up to #10 (9.3 mm), and flat heads
-    screw_head_depth: float = 3.2   # a #8 pan head is 2.8 mm tall; not measured, from standard sizes
+    screw_head_d: float = 10.0      # counterbore; the user's anchor screws have heads 8.7 mm across
+    screw_head_depth: float = 3.8   # their heads are 3.3 mm tall (measured), thread 3.85 mm
     screw_adjust: float = 3.0       # screw holes are slots: the mount moves up or down this much
 
     # --- joint between the lip and the block ---
