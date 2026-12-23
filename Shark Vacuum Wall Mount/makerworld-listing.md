@@ -12,13 +12,15 @@ Park the vacuum and it charges. The mount holds the charger's plug, so sliding t
 
 ## Description
 
-I got tired of bending down to find the charger cable and poke it into the battery every time I put the vacuum away. This mount holds the charger's own plug in a fixed spot on the wall. Stand the vacuum against the wall a little to the right, slide it left about half an inch, and the battery's charge port goes onto the plug. Slide it right to take it out.
+I got tired of bending down to find the charger cable and poke it into the battery every time I put the vacuum away. This mount holds the charger's own plug in a fixed spot on the wall. Stand the vacuum with the battery pack flat against the wall, a little to the right of the mount. Slide it left about half an inch and the battery's charge port goes onto the plug. Slide it right to take it out.
 
 The vacuum stays fully assembled with the floor head on the floor. The mount only holds the battery end against the wall, so there is nothing to lift the vacuum onto.
 
 **How it holds the plug**
 
 The Shark charger's plug has a flange with two flat sides and a groove behind it. The mount uses both. Hold the plug with the cable pointing at you, slide it into the slot from the front, and turn the cable down a quarter turn. The flange is now turned across the slot, so the plug can't back out and can't be pushed or pulled along its length. The body of the plug sits in a pocket with a wall behind it, so it can't get bent or knocked out of line.
+
+I have only tested this with the charger that came with the vacuum, which has that flange on its plug. A replacement charger may have a different plug and may not fit.
 
 **Two parts, no supports**
 
@@ -33,18 +35,19 @@ To get the lip off again, push it up from the bottom.
 - No glue, no supports.
 - Four screw slots with 3 mm of up and down adjustment each, so you can set the height after the mount is on the wall.
 - The screw holes are counterbored for pan-head screws, the kind that come with drywall anchors. Heads up to 10 mm across and 3.3 mm tall sit below the surface. Flat heads work too.
+- No stud where you want it? I used E-Z Ancor self-drilling drywall and stud anchors (the 50 lb size, which come with #7 pan-head screws). They go in with a screwdriver and the screws fit the slots.
 - A wedge under the battery's back corner sets the height so the port lines up with the plug.
 
 **Which vacuums it fits**
 
-I designed and tested it on a Shark Cordless Pro UZ565HV5, which uses Shark's XBATR620SL battery. The mount only touches the battery, the charger plug, and the space around them, so it should fit other vacuums that use the same battery in the same handheld body.
+I designed and tested it on a Shark Cordless Pro UZ565HV5, which uses Shark's XBATR620SL battery. The mount only touches the battery, the charger plug, and the space around them, so it should fit other vacuums that use the same battery in the same handheld body. The UZ565HV5 is the version that was sold at Costco.
 
 | Model | Status |
 |---|---|
 | UZ565HV5 (UZ565H) | Tested, this is mine |
 | IZ540H, IZ560H, IZ562H | Shark lists the same XBATR620SL battery for these. Not tested. |
 | IZ531H, IZ541H, IZ562HC, IZ563H | Named by third-party battery sellers as using the same battery. Not tested. |
-| Stratos IZ840H, IZ862H, UZ865H | Different battery. Will not fit. |
+| Stratos IZ840H, IZ862H, UZ865H | Different battery. Most likely will not fit. |
 
 If you try it on one of the untested models, please leave a comment saying whether it fit. A quick check before printing: the battery should be 78 mm wide and 26.3 mm thick, with the charge port on its left end (as you face the wall), 13 mm from the back and 14.4 mm up from the bottom edge.
 
