@@ -38,6 +38,8 @@ Caliper readings, 2026-12-23:
 | Collar at the base of the barrel, diameter | 7.45 |
 | Collar length | 1.78 |
 | Metal barrel, diameter | 5.49 |
+| Battery alone, back face to front face, on the bare body | 26.30 |
+| Same at the rubber pad on its back near the top edge (above the mount) | 27.33 |
 | Battery's back face to the front of the housing it slots onto | 45.08 |
 | Width of that housing, battery off | 51.43 |
 | Dust cup's rim, in front of the battery's back face | 10.48 |
@@ -55,7 +57,7 @@ Estimated from photos, not measured, and marked as such in `cad/mount.py`:
 | Strain relief's centre from the plug body's rear face | 4.5 |
 | Metal barrel's length past the collar | 9.5 |
 
-Two things are assumed: the battery is 25.96 mm thick, twice the port's distance from its back, with the port on the centre line of its end face; and the housing is centred on the battery's width. The battery's top edge is about 50 mm above the top of the handle opening and about 90 mm above its bottom (by eye).
+One thing is assumed: the housing is centred on the battery's width. The battery's top edge is about 50 mm above the top of the handle opening and about 90 mm above its bottom (by eye).
 
 From Shark's IZ500 Series owner's guide: the battery slides into the back of the handheld, the charge port is on the battery and works with the battery in the vacuum, and the vacuum will not turn on while the charger is connected.
 

@@ -37,6 +37,8 @@ class P:
     collar_d: float = 7.45          # small collar at the base of the barrel
     collar_len: float = 1.78
     barrel_d: float = 5.49
+    battery_t: float = 26.30        # battery alone, back face to front face, on the bare body
+    battery_t_pad: float = 27.33    # same at the rubber pad on its back near the top edge, above the mount
     body_t: float = 45.08           # battery's back face to the front of the housing it slots onto
     housing_w: float = 51.43        # width of that housing, measured with the battery off
     rim_inset: float = 10.48        # dust cup's rim starts this far in front of the battery's back
@@ -50,8 +52,7 @@ class P:
     relief_d: float = 6.0           # cable strain relief where it leaves the plug body
     relief_x: float = 4.5           # its centre, from the body's rear face
     barrel_len: float = 9.5         # barrel past the collar
-    # Assumed: the port is on the centre line of the battery's end face, so the battery is
-    # 2 x port_y thick, and the housing is centred on the battery's width.
+    # Assumed: the housing is centred on the battery's width.
 
     # --- mount ---
     clr: float = 0.5                # play around the battery between the plate and the lip
@@ -88,12 +89,12 @@ class P:
         return self.body_d + self.fit
 
     @property
-    def cap_r(self):                # battery's end face is a stadium; the port sits on its centre line
-        return self.port_y
+    def cap_r(self):                # battery's end face is a stadium with full-round top and bottom
+        return self.battery_t / 2
 
     @property
     def cap_t(self):
-        return 2 * self.port_y
+        return self.battery_t
 
     @property
     def housing_x0(self):           # housing's left edge, from the battery's port end
