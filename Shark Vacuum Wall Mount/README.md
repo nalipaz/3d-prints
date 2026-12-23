@@ -29,7 +29,7 @@ The mount's bottom edge is 0.8 mm above the battery's bottom edge, so it stays a
 
 ## Fitting it to the wall
 
-Four countersunk screws, in vertical slots with 3 mm of travel each way. The left pair is in the plate beside the block, where the lip later sits in front of them; the right pair is 32 mm further right.
+Four screws, in vertical slots with 3 mm of travel each way. Each slot has a flat-bottomed counterbore 10 mm wide and 3.2 mm deep, so pan heads (the kind that come with drywall anchors, up to #10) and flat heads both end up below the face the battery rests on. The plate is 6 mm thick, which leaves 2.8 mm under the heads. The slots take shanks up to 4.5 mm (#8). Drive wall anchors flush with the wall so the plate sits flat. The left pair is in the plate beside the block, where the lip later sits in front of them; the right pair is 32 mm further right.
 
 1. With the lip off, put the plug in its seat and turn the cable down.
 2. Stand the vacuum where it will live, hold the base on the battery with the plug in the port and the wedge touching the battery's bottom corner, and mark the slots.
@@ -108,7 +108,7 @@ If it will not go in, or is loose, say which, and `dove_clr` and `ridge` in `cad
 
 - `cad/mount.py` builds the parts with manifold3d and writes `out/`. All sizes are in the `P` dataclass at the top.
 - `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the wedges, and is on the height wedge before the barrel's tip reaches the port; the lip stops short of the housing; the mount stays below the handle's neck and above the dust cup's rim; the plug slides into its seat from the front, turns a quarter turn, and is then held in every direction; the surround backs the plug's body; the lip cannot pull off, drop or shift on its dovetail and its ridge squeezes on the way in; neither part has an overhang; every screw can be reached.
-- `out/shark-wall-mount.3mf` holds both parts on one plate as they print. The base lies on its back, wall side on the bed: 66 x 99 mm, 31 mm tall, about 71 cm3 solid. The lip lies front face down, tongue up: 32 x 99 mm, 8 mm tall, about 18 cm3. PETG, no supports. `out/shark-wall-mount-base.stl` and `out/shark-wall-mount-lip.stl` are the same parts singly.
+- `out/shark-wall-mount.3mf` holds both parts on one plate as they print. The base lies on its back, wall side on the bed: 66 x 99 mm, 33 mm tall, about 82 cm3 solid. The lip lies front face down, tongue up: 32 x 99 mm, 8 mm tall, about 18 cm3. PETG, no supports. `out/shark-wall-mount-base.stl` and `out/shark-wall-mount-lip.stl` are the same parts singly.
 - `cad/preview.py` renders `out/previews/`.
 
 ```

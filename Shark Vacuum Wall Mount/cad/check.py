@@ -103,6 +103,8 @@ for x, z in p.screws():
     behind_lip = x - p.screw_head_d / 2 < p.lip_len + 3
     ok = (x - p.screw_head_d / 2 >= 1.0 and z - p.screw_adjust - p.screw_head_d / 2 > p.cap_r + 2) if behind_lip else True
     check(f"screw at x={x:.0f}, z={z:.0f} can be reached with a driver" + (", lip off" if behind_lip else ""), ok)
+check("a pan head sits below the face the battery rests on", p.screw_head_depth >= 2.8 + 0.3, f"counterbore {p.screw_head_depth} mm deep, {p.screw_head_d} mm wide")
+check("enough plate left under the screw heads", p.plate_t - p.screw_head_depth >= 2.5, f"{p.plate_t - p.screw_head_depth:.1f} mm")
 xs = sorted({x for x, _ in p.screws()})
 check("screws are spread across the plate", xs[-1] - xs[0] >= 30, f"{xs[-1] - xs[0]:.0f} mm apart, left to right")
 
