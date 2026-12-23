@@ -34,7 +34,7 @@ snap = (B ^ L.translate([0, 0, 2.0])).volume()
 check("ridge squeezes on the way in and is free once home", 0.05 < snap < 5 and p.ridge > p.dove_clr,
       f"overlap {snap:.2f} mm3 with 2 mm to go, squeeze {p.ridge - p.dove_clr:.2f} mm")
 check("above the ridge's travel the lip slides freely", (B ^ L.translate([0, 0, 12.0])).volume() < 0.01)
-check("lip's bottom edge is clear of the plug's way in", p.lip_z0 > p.port_z + (p.body_d + p.pocket_fit) / 2 + 2,
+check("groove's closed end is above the plug's way in", p.lip_z0 > p.port_z + (p.body_d + p.pocket_fit) / 2 + 2,
       f"{p.lip_z0 - p.port_z - (p.body_d + p.pocket_fit) / 2:.1f} mm above the flange's pocket")
 
 # --- the slide: battery moves left along the wall from clear of the arm to home ---
@@ -69,10 +69,12 @@ check("fork holds the plug when the vacuum pulls away", V(dx=1.0) > 5, f"overlap
 check("fork fits the groove", p.fork_t + 0.3 <= 1.62, f"fork {p.fork_t} mm, groove 1.62 mm at the least the readings allow")
 check("turned flange cannot come back out the front", V(dy=2.0) > 5, f"overlap {V(dy=2.0):.0f} mm3 if moved 2 mm")
 check("turned flange cannot ride up or down out of the pocket", min(V(dz=1.5), V(dz=-1.5), V(dy=1.5, dz=1.5)) > 1)
-worst = max(V(dy=t, turn=90) for t in np.linspace(26, 0, 50))
+VB = lambda **kw: (B ^ plug(p, **kw)).volume()      # the plug goes in before the lip is slid on
+worst = max(VB(dy=t, turn=90) for t in np.linspace(26, 0, 50))
 check("plug slides in level from the front, cable toward you, barrel and all", worst < 0.01, f"worst overlap {worst:.3f} mm3")
-worst = max(V(turn=a) for a in np.linspace(90, 0, 31))
+worst = max(VB(turn=a) for a in np.linspace(90, 0, 31))
 check("flange turns a quarter turn in its pocket", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("lip covers the plug's way in once it is on", min(V(dy=t, turn=90) for t in (8.0, 14.0)) > 20 and V() < 0.01)
 check("slot is wider than the flange's short side and narrower than its long side",
       p.flange_short < p.flange_short + p.slot_fit < p.body_d - 3, f"{p.flange_short + p.slot_fit:.1f} mm")
 check("barrel's tip stops short of the port's end with the battery home", p.flange_gap > 0, f"{p.flange_gap} mm")

@@ -33,7 +33,8 @@ its back, wall side down, so the trough and the fork's slot open upward. The lip
 bar that prints front face down. A dovetail tongue on its back slides down a groove in the
 block's front from the top, until it sits on the groove's closed end; a ridge near the top of
 the tongue snaps into a notch in the groove over the last few millimetres. The battery pushes
-the lip straight out from the wall, which the dovetail cannot give to.
+the lip straight out from the wall, which the dovetail cannot give to. The lip runs the
+mount's full height, so once it is on it covers the plug and closes the plug's way out.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -87,7 +88,7 @@ class P:
     screw_adjust: float = 3.0       # screw holes are slots: the mount moves up or down this much
 
     # --- joint between the lip and the block ---
-    lip_z0: float = 24.0            # lip's bottom edge, above the plug's way in
+    lip_z0: float = 24.0            # bottom end of the tongue and its groove, above the plug's way in
     dove_root: float = 7.0          # tongue's width where it leaves the lip
     dove_d: float = 3.0             # its depth; the sides flare at 45 degrees
     dove_clr: float = 0.15          # gap between tongue and groove, each face
@@ -289,7 +290,7 @@ def _base(p: P):
 def _lip(p: P):
     li = p.lead_in
     bar = prism_xy([(p.x_block_l, p.y_lip), (p.lip_len - li, p.y_lip), (p.lip_len, p.y_lip + li * 0.6),
-                    (p.lip_len, p.y_front), (p.x_block_l, p.y_front)], p.lip_z0, p.top)
+                    (p.lip_len, p.y_front), (p.x_block_l, p.y_front)], p.zb, p.top)   # full height: it covers the plug
     return bar + _dovetail(p, 0.0, p.lip_z0, p.top) + _ridge(p)
 
 

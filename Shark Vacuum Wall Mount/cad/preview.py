@@ -82,8 +82,8 @@ show(fig.add_subplot(gs[0, 1]), [(base(p), GREY), (lip(p).translate([0, 0, 45]),
      "From the front right, lip part way down its dovetail")
 show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
      "Battery home (battery and its housing only, cut off at the top)")
-show(fig.add_subplot(gs[1, 1]), [(m, GREY), (plug(p, dy=24, turn=90), DARK)], 22, 58,
-     "Plug on its way in from the front, cable toward you")
+show(fig.add_subplot(gs[1, 1]), [(base(p), GREY), (plug(p, dy=24, turn=90), DARK)], 22, 58,
+     "Lip off: plug on its way in from the front, cable toward you")
 
 start = p.lip_len + 2
 rows = ((p.port_z, start, "From above, cut at the port's height: battery against the wall, before the slide"),

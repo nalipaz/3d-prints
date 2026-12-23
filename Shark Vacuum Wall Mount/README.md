@@ -17,11 +17,11 @@ The vacuum stays fully assembled with the floor nozzle on the floor, battery bac
 
 The plug's flange is a disc with two flats: 12.4 mm along the cable's direction and 7.4 mm across it. The seat uses it as a quarter-turn lock.
 
-1. With the vacuum away, hold the plug with its cable pointing toward you. The flange is then on its narrow side.
+1. With the vacuum away and the lip off, hold the plug with its cable pointing toward you. The flange is then on its narrow side.
 2. Slide it into the block from the front. The body goes into a trough, the groove behind the flange rides on a fork 1.3 mm thick, and the flange passes along a channel 8 mm high in front of the fork.
 3. At the end of the slot the channel opens into a round pocket. Turn the cable down a quarter turn; it swings down through a slot in the trough's floor. The flange's long side now stands across the channel, so the plug cannot come back out, and across the fork's slot, so the vacuum's push cannot move it. The body's shoulder behind the fork holds it when the vacuum pulls away.
 
-The slot and channel have parallel sides and a closed top. The cable's weight keeps the plug turned. The lip starts 24 mm above the battery's bottom edge, above the plug's way in. The battery's end stops against the block's face, with the barrel's tip 0.15 mm short of the bottom of the port.
+The slot and channel have parallel sides and a closed top. The cable's weight keeps the plug turned. The lip runs the mount's full height. It goes on after the plug, covers the plug from the front, and closes the plug's way out; slide the lip up and off to change the plug. The battery's end stops against the block's face, with the barrel's tip 0.15 mm short of the bottom of the port.
 
 The mount's bottom edge is 0.8 mm above the battery's bottom edge, so it stays above the dust cup's rim.
 
@@ -102,7 +102,7 @@ If it will not go in, or is loose, say which, and `dove_clr` and `ridge` in `cad
 
 - `cad/mount.py` builds the parts with manifold3d and writes `out/`. All sizes are in the `P` dataclass at the top.
 - `cad/check.py` checks the mount: the battery clears it along the whole slide, cannot lift straight off the wall when home, rests on the wedges, and is on the height wedge before the barrel's tip reaches the port; the lip stops short of the housing; the mount stays below the handle's neck and above the dust cup's rim; the plug slides into its seat from the front, turns a quarter turn, and is then held in every direction; the surround backs the plug's body; the lip cannot pull off, drop or shift on its dovetail and its ridge squeezes on the way in; neither part has an overhang; every screw can be reached.
-- `out/shark-wall-mount.3mf` holds both parts on one plate as they print. The base lies on its back, wall side on the bed: 56 x 99 mm, 31 mm tall, about 68 cm3 solid. The lip lies front face down, tongue up: 32 x 76 mm, 8 mm tall, about 14 cm3. PETG, no supports. `out/shark-wall-mount-base.stl` and `out/shark-wall-mount-lip.stl` are the same parts singly.
+- `out/shark-wall-mount.3mf` holds both parts on one plate as they print. The base lies on its back, wall side on the bed: 56 x 99 mm, 31 mm tall, about 68 cm3 solid. The lip lies front face down, tongue up: 32 x 99 mm, 8 mm tall, about 18 cm3. PETG, no supports. `out/shark-wall-mount-base.stl` and `out/shark-wall-mount-lip.stl` are the same parts singly.
 - `cad/preview.py` renders `out/previews/`.
 
 ```
