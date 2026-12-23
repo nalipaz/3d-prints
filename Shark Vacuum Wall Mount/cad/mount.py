@@ -1,12 +1,22 @@
-"""Shark UZ565HV5 wall mount: parts that hold the charger plug so the vacuum
-slides onto it.
+"""Shark UZ565HV5 wall mount with the charger plug built in.
 
-Run:  .venv/bin/python cad/mount.py     (writes out/test-fit/)
+Run:  .venv/bin/python cad/mount.py     (writes out/)
 
-Frame used in this file (the print frame of the plug clip):
-  x  along the plug's barrel; +x is the direction the barrel points (into the battery)
-  y  across the clip; -y is the side the cable leaves on (down, on the wall)
-  z  away from the wall; z = 0 is the clip's back face, which is also the bed
+One printed part. A plate screws to the wall behind the battery. At its left end
+a block holds the charger plug, barrel pointing right. An arm runs from the block
+to the right, in front of the battery, through the handle opening. The vacuum
+stands on the floor to the right of its final place and moves left: the battery
+goes in between the plate and the arm, a trough under its left end lines it up,
+and the charge port in its left end face meets the plug.
+
+Frame used inside this file (as mounted, which is also how it prints, bottom face on the bed):
+  x  along the wall, measured from the battery's port end face when home; the plug is at
+     negative x, the battery at positive x
+  y  out from the wall. y = 0 is the plate's front face, where the battery's back rests
+  z  up. z = 0 is the battery's bottom edge when home
+Facing the wall, the port is on the battery's left, so +x is to the right. With y toward
+you and z up that is a left-handed frame, so every solid is mirrored in x on its way out
+(see HAND): in the files, the plug block is on the left as you face the wall.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,27 +37,44 @@ class P:
     grip_to_back: float = 45.73     # inside of the handle grip to the battery's back face
     handle_opening_h: float = 48.19
 
-    # --- estimated from photos, not measured: the test piece checks these ---
-    relief_d: float = 6.0           # cable strain relief where it leaves the body
+    # --- ESTIMATED from photos, not measured. Replace before printing the mount. ---
+    battery_t: float = 26.0         # battery thickness, back face to front face
+    battery_h: float = 95.0         # battery height
+    port_y: float = 13.0            # port centre from the battery's back face
+    port_z: float = 12.0            # port centre above the battery's bottom edge
+    under_gap: float = 3.0          # free space under the battery's left end
+    arm_top: float = 38.0           # arm's top edge above the battery's bottom edge; must stay under the neck
+    relief_d: float = 6.0           # cable strain relief where it leaves the plug body
     relief_x: float = 4.5           # its centre, from the body's rear face
     barrel_len: float = 9.5         # barrel past the collar
 
-    # --- clip ---
-    fit: float = 0.2                # bore is this much larger than the body
-    snap: float = 0.25              # each lip closes over the body by this much
-    arm_t: float = 2.0
-    spine_t: float = 3.0            # under the body; sets the barrel's height off the back
+    # --- mount ---
+    clr: float = 0.5                # play around the battery in the slot and the trough
+    plate_t: float = 4.0
+    plate_left: float = 46.0        # plate's reach left of the battery's end face
+    plate_right: float = 12.0       # and right of its other end
+    plate_top: float = 72.0
+    arm_t: float = 5.0
+    arm_len: float = 40.0           # how far the arm reaches across the battery's front
+    trough_len: float = 22.0
+    lead_in: float = 6.0            # length of the ramps at the arm's tip and the trough's end
+    screw_d: float = 4.5
+    screw_head_d: float = 9.0
+
+    # --- plug seat ---
+    fit: float = 0.2                # bore is this much larger than the plug body
+    lip: float = 0.15               # ring at the bore's mouth closes over the body by this much per side
     rear_t: float = 3.0             # wall behind the plug that takes the push
-    lip_h: float = 1.1              # lead-in above the snap point
-    relief_gap: float = 1.0         # slot is this much wider than the strain relief
-    front_setback: float = 0.5      # clip stops this far short of the body's front face
+    face_gap: float = 0.6           # block's face stops this far short of the battery
+    relief_gap: float = 1.0         # cable slot is this much wider than the strain relief
+    pinch: float = 0.3              # slot narrows by this much per side in front of the strain relief
 
     @property
     def stickout(self):             # plug's reach out of the battery's end face
         return self.plugged_w - self.battery_w
 
     @property
-    def body_len(self):             # derived: assumes the collar's face seats on the battery
+    def body_len(self):             # assumes the collar's face seats on the battery
         return self.stickout - self.collar_len
 
     @property
@@ -55,85 +82,150 @@ class P:
         return self.body_d + self.fit
 
     @property
-    def axis_z(self):               # barrel axis above the clip's back face
-        return self.spine_t + self.bore_d / 2
+    def zb(self):                   # bottom of the mount (the bed when printing)
+        return -(self.under_gap - 0.5)
 
     @property
-    def clip_w(self):
-        return self.bore_d + 2 * self.arm_t
+    def y_arm(self):                # arm's inner face
+        return self.battery_t + self.clr
 
     @property
-    def mouth_w(self):
-        return self.body_d - 2 * self.snap
+    def y_front(self):
+        return self.y_arm + self.arm_t
 
     @property
-    def snap_z(self):               # where the lips are narrowest
-        r, h = self.bore_d / 2, self.mouth_w / 2
-        return self.axis_z + (r * r - h * h) ** 0.5
+    def x_body_rear(self):
+        return -self.stickout
 
     @property
-    def clip_h(self):
-        return self.snap_z + self.lip_h
+    def x_block_l(self):
+        return self.x_body_rear - self.rear_t
 
     @property
-    def slot_x1(self):              # front edge of the strain-relief slot
-        return self.relief_x + (self.relief_d + self.relief_gap) / 2
+    def x_relief(self):
+        return self.x_body_rear + self.relief_x
 
+    def screws(self):               # (x, z) of the wall screws
+        z_hi = (self.arm_top + self.plate_top) / 2 + 2
+        return [(8.0, z_hi), (self.battery_w - 8.0, z_hi),
+                ((self.x_block_l - self.plate_left) / 2, (self.zb + self.arm_top) / 2)]
+
+
+# ---------- helpers ----------
 
 def box(x0, x1, y0, y1, z0, z1):
     return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
 
 
-def along_x(cs, x0, x1):
-    """Extrude a (y, z) cross-section from x0 to x1."""
-    m = cs.extrude(x1 - x0)                      # section (u, v), extruded along w
-    return m.transform(np.array([[0, 0, 1, x0],  # x = w
-                                 [1, 0, 0, 0],   # y = u
-                                 [0, 1, 0, 0.0]]))  # z = v
+def cyl_x(d, x0, x1, y, z, n=128):
+    m = CrossSection.circle(d / 2, n).translate([y, z]).extrude(x1 - x0)
+    return m.transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0.0]]))
 
 
-def cyl_x(d, x0, x1, y=0.0, z=0.0, n=96):
-    return along_x(CrossSection.circle(d / 2, n).translate([y, z]), x0, x1)
+def cone_y(d0, d1, y0, y1, x, z, n=64):
+    """Round hole along y, d0 at y0 and d1 at y1."""
+    m = Manifold.cylinder(y1 - y0, d0 / 2, d1 / 2, n)
+    return m.transform(np.array([[1, 0, 0, x], [0, 0, 1, y0], [0, -1, 0, z]]))
 
 
-def cyl_y(d, y0, y1, x, z, n=64):
-    m = Manifold.cylinder(y1 - y0, d / 2, d / 2, n)       # along z
-    return m.transform(np.array([[1, 0, 0, x],
-                                 [0, 0, 1, y0],
-                                 [0, -1, 0, z.real if isinstance(z, complex) else z]]))
+def prism_xz(pts, y0, y1):
+    """Polygon in (x, z), extruded from y0 to y1."""
+    m = CrossSection([[(x, -z) for x, z in pts]]).extrude(y1 - y0)
+    return m.transform(np.array([[1, 0, 0, 0], [0, 0, 1, y0], [0, -1, 0, 0.0]]))
 
 
-def clip_profile(p: P):
-    """(y, z) section of the clip: a C that opens away from the wall."""
-    w, h = p.clip_w, p.clip_h
-    body = CrossSection.square([w, h]).translate([-w / 2, 0])
-    bore = CrossSection.circle(p.bore_d / 2, 128).translate([0, p.axis_z])
-    m = p.mouth_w / 2
-    mouth = CrossSection([[(-m, p.axis_z), (m, p.axis_z), (m, p.snap_z),
-                           (m + p.lip_h, h + 0.01), (-m - p.lip_h, h + 0.01), (-m, p.snap_z)]])
-    return body - bore - mouth
+def prism_xy(pts, z0, z1):
+    return CrossSection([pts]).extrude(z1 - z0).translate([0, 0, z0])
 
 
-def plug_clip(p: P):
-    """Clip for the plug alone. x = 0 is the body's rear face."""
-    x_front = p.body_len - p.front_setback
-    clip = along_x(clip_profile(p), 0.0, x_front)
-    rear = box(-p.rear_t, 0.0, -p.clip_w / 2, p.clip_w / 2, 0.0, p.clip_h)
-    # slot for the strain relief: the cable leaves toward -y, and the plug drops in from +z
-    slot = box(0.0, p.slot_x1, -p.clip_w, 0.0,
-               p.axis_z - (p.relief_d + p.relief_gap) / 2, p.clip_h + 1)
-    return (clip + rear) - slot
+# ---------- the vacuum's parts, for checks and previews ----------
+
+def _battery(p: P, dx=0.0, grow=0.0):
+    """Battery as a slab with full-round top and bottom edges, as its end face looks."""
+    r = p.battery_t / 2
+    x0, x1 = dx - grow, dx + p.battery_w + grow
+    slab = box(x0, x1, -grow, p.battery_t + grow, r, p.battery_h - r)
+    return (slab + cyl_x(2 * (r + grow), x0, x1, r, r)
+            + cyl_x(2 * (r + grow), x0, x1, r, p.battery_h - r))
 
 
-def plug(p: P, dz=0.0):
-    """The charger plug, seated in the clip (dz lifts it out toward +z)."""
-    z = p.axis_z + dz
-    body = cyl_x(p.body_d, 0.0, p.body_len, 0, z)
-    collar = cyl_x(p.collar_d, p.body_len, p.body_len + p.collar_len, 0, z)
-    barrel = cyl_x(p.barrel_d, p.body_len, p.body_len + p.collar_len + p.barrel_len, 0, z)
-    relief = cyl_y(p.relief_d, -p.body_d / 2 - 12.0, 0.0, p.relief_x, z)
-    return body + collar + barrel + relief
+def _plug(p: P, dx=0.0, barrel=True):
+    """Charger plug in its seat (dx slides it along the barrel's axis)."""
+    y, z = p.port_y, p.port_z
+    x0 = p.x_body_rear + dx
+    m = cyl_x(p.body_d, x0, x0 + p.body_len, y, z)
+    m += cyl_x(p.collar_d, x0 + p.body_len, x0 + p.stickout, y, z)
+    if barrel:
+        m += cyl_x(p.barrel_d, x0 + p.body_len, x0 + p.stickout + p.barrel_len, y, z)
+    relief = Manifold.cylinder(14.0, p.relief_d / 2, p.relief_d / 2, 48)
+    return m + relief.translate([x0 + p.relief_x, y, z - 14.0 - p.body_d / 2 + 2])
 
+
+# ---------- the mount ----------
+
+def plug_seat_cuts(p: P):
+    """Bore the plug pushes into from the battery side, and the cable slot below it."""
+    y, z = p.port_y, p.port_z
+    x_face = -p.face_gap
+    x_lip = -p.collar_len + 0.2                     # just in front of the body's front face
+    bore = cyl_x(p.bore_d, p.x_body_rear - 0.2, x_lip, y, z)
+    mouth = cyl_x(p.body_d - 2 * p.lip, x_lip - 0.01, x_face + 1, y, z)
+    w = (p.relief_d + p.relief_gap) / 2
+    wn = p.relief_d / 2 - p.pinch
+    xs0 = p.x_relief - w                            # rear end of the slot
+    xn0 = p.x_relief + p.relief_d / 2 + 0.3         # pinch starts just in front of the strain relief
+    xn1 = xn0 + 1.5
+    slot = prism_xy([(xs0, y - w), (xn0, y - w), (xn0 + 0.6, y - wn), (xn1, y - wn), (xn1 + 0.6, y - w),
+                     (x_face + 1, y - w), (x_face + 1, y + w), (xn1 + 0.6, y + w), (xn1, y + wn),
+                     (xn0 + 0.6, y + wn), (xn0, y + w), (xs0, y + w)], p.zb - 1, z)
+    return bore + mouth + slot
+
+
+def _mount(p: P):
+    zb = p.zb
+    plate = box(-p.plate_left, p.battery_w + p.plate_right, -p.plate_t, 0, zb, p.plate_top)
+    block = box(p.x_block_l, -p.face_gap, 0, p.y_front, zb, p.arm_top)
+    li = p.lead_in
+    arm = prism_xy([(p.x_block_l, p.y_arm), (p.arm_len - li, p.y_arm), (p.arm_len, p.y_arm + p.arm_t - 1.6),
+                    (p.arm_len, p.y_front), (p.x_block_l, p.y_front)], zb, p.arm_top)
+    # trough under the battery's left end: fills in under the round bottom edge
+    trough = box(-p.face_gap, p.trough_len, 0, p.y_front, zb, p.battery_t / 2)
+    ramp = prism_xz([(p.trough_len - li, p.battery_t / 2 + 1), (p.trough_len + 1, p.battery_t / 2 + 1),
+                     (p.trough_len + 1, zb + 0.8)], -1, p.y_arm)
+    trough = trough - ramp
+    body = plate + block + arm + trough
+    body -= _battery(p, dx=p.clr - p.face_gap, grow=p.clr)   # the slot the battery sits in
+    body -= plug_seat_cuts(p)
+    for x, z in p.screws():
+        body -= cone_y(p.screw_d, p.screw_d, -p.plate_t - 1, 1, x, z)
+        body -= cone_y(p.screw_d, p.screw_head_d, -(p.screw_head_d - p.screw_d) / 2 - 0.4, 0.01, x, z)
+    return body
+
+
+def plug_seat_test(p: P):
+    """The plug seat alone, cut out of the mount, for a fit check."""
+    m = 9.0
+    return HAND(_mount(p) ^ box(p.x_block_l, -p.face_gap, p.port_y - m, p.port_y + m, p.zb, p.port_z + m))
+
+
+def HAND(mf):
+    """Design frame to the real, right-handed one: port and plug on the left as you face the wall."""
+    return mf.mirror([1, 0, 0])
+
+
+def mount(p: P):
+    return HAND(_mount(p))
+
+
+def battery(p: P, dx=0.0, grow=0.0):
+    return HAND(_battery(p, dx, grow))
+
+
+def plug(p: P, dx=0.0, barrel=True):
+    return HAND(_plug(p, dx, barrel))
+
+
+# ---------- output ----------
 
 def save_stl(mf, path):
     import trimesh
@@ -142,7 +234,6 @@ def save_stl(mf, path):
                          faces=np.asarray(mesh.tri_verts), process=False)
     path.parent.mkdir(parents=True, exist_ok=True)
     tm.export(path)
-    return tm
 
 
 def save_3mf(parts, path, bed=256.0):
@@ -150,9 +241,8 @@ def save_3mf(parts, path, bed=256.0):
     import trimesh
     scene = trimesh.Scene()
     for name, mf in parts:
-        lo, hi = np.array(mf.bounding_box()[:3]), np.array(mf.bounding_box()[3:])
-        c = (lo + hi) / 2
-        placed = mf.translate([bed / 2 - c[0], bed / 2 - c[1], -lo[2]])
+        b = mf.bounding_box()
+        placed = mf.translate([bed / 2 - (b[0] + b[3]) / 2, bed / 2 - (b[1] + b[4]) / 2, -b[2]])
         mesh = placed.to_mesh()
         scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
                                            np.asarray(mesh.tri_verts), process=False), geom_name=name)
@@ -160,13 +250,19 @@ def save_3mf(parts, path, bed=256.0):
     scene.export(path)
 
 
+def size(mf):
+    b = mf.bounding_box()
+    return [round(b[i + 3] - b[i], 1) for i in range(3)]
+
+
 if __name__ == "__main__":
     p = P()
     out = Path(__file__).resolve().parent.parent / "out"
-    clip = plug_clip(p)
-    save_stl(clip, out / "test-fit" / "plug-clip-test.stl")
-    save_3mf([("plug-clip-test", clip)], out / "test-fit" / "plug-clip-test.3mf")
-    lo, hi = clip.bounding_box()[:3], clip.bounding_box()[3:]
-    print("plug-clip-test size", [round(b - a, 2) for a, b in zip(lo, hi)], "mm,",
-          round(clip.volume() / 1000, 2), "cm3")
-    print("barrel axis above the clip's back face:", round(p.axis_z, 2), "mm")
+    test = plug_seat_test(p)
+    save_stl(test, out / "test-fit" / "plug-seat-test.stl")
+    save_3mf([("plug-seat-test", test)], out / "test-fit" / "plug-seat-test.3mf")
+    print("plug-seat-test", size(test), "mm,", round(test.volume() / 1000, 1), "cm3")
+    # The mount itself is written to out/draft/ until the estimated sizes are measured.
+    m = mount(p)
+    save_stl(m, out / "draft" / "mount-draft.stl")
+    print("mount (draft, estimated sizes)", size(m), "mm,", round(m.volume() / 1000, 1), "cm3")

@@ -1,12 +1,14 @@
-"""Checks on the plug clip. Run: .venv/bin/python cad/check.py"""
+"""Checks on the mount. Run: .venv/bin/python cad/check.py"""
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mount import P, plug_clip, plug  # noqa: E402
+from mount import P, mount, battery, plug, plug_seat_test  # noqa: E402
 
 p = P()
-clip = plug_clip(p)
+m = mount(p)
 fails = []
 
 
@@ -16,33 +18,46 @@ def check(name, ok, detail=""):
         fails.append(name)
 
 
-check("clip is one solid", clip.num_vert() > 0 and len(clip.decompose()) == 1)
+check("mount is one solid", len(m.decompose()) == 1)
+b = m.bounding_box()
+check("fits the bed with margin", max(b[3] - b[0], b[4] - b[1]) < 220, f"{b[3] - b[0]:.0f} x {b[4] - b[1]:.0f} mm footprint")
 
-# Seated, the plug must not overlap the clip anywhere.
-seated = (clip ^ plug(p)).volume()
-check("seated plug clears the clip", seated < 0.01, f"overlap {seated:.3f} mm3")
+# --- the slide: battery moves left along the wall from clear of the arm to home ---
+start = p.arm_len + 2.0
+worst = max((m ^ battery(p, dx)).volume() for dx in np.linspace(0, start, 60))
+check("battery clears the mount along the whole slide", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("battery cannot come straight off the wall when home",
+      (m ^ battery(p).translate([0, 3.0, 0])).volume() > 50)
+check("battery can reach the wall at the start of the slide",
+      (m ^ battery(p, start).translate([0, 3.0, 0])).volume() < 0.01, f"start {start:.0f} mm right of home")
 
-# Half-way out, the body must be pinched by the lips: that is the snap.
-dz = p.snap_z - p.axis_z
-mid = (clip ^ plug(p, dz)).volume()
-check("lips grip the body on the way in", mid > 1.0, f"overlap {mid:.1f} mm3 at {dz:.2f} mm lift")
-check("snap per side", 0.2 <= p.snap <= 0.5, f"{p.snap} mm")
+# --- the plug meets the port squarely ---
+# The battery's port is at (port_y, port_z) from its back face and bottom edge; the seat's bore is
+# cut at the same y and z in the mount's frame, whose y = 0 and z = 0 are where the slot holds those faces.
+reach = p.collar_len + p.barrel_len                 # barrel tip, right of the battery's home end face
+check("battery is guided before the barrel tip reaches the port",
+      min(p.arm_len, p.trough_len) - p.lead_in >= reach + 3,
+      f"full guiding from {min(p.arm_len, p.trough_len) - p.lead_in:.0f} mm out, tip at {reach:.1f} mm")
+check("sideways play in the slot is within what the barrel's tip can take up", p.clr <= 0.5, f"{p.clr} mm")
+check("arm fits between the battery and the grip", p.y_front + 3 <= p.grip_to_back,
+      f"arm front at {p.y_front:.1f} mm, grip at {p.grip_to_back} mm")
+check("arm is lower than the handle opening is tall", p.arm_top - p.zb <= p.handle_opening_h - 3,
+      f"{p.arm_top - p.zb:.1f} of {p.handle_opening_h} mm")
 
-# Strain the lips see when the body passes: arm as a cantilever from the bore's widest point.
-arm_len = p.snap_z - p.axis_z + p.lip_h
-strain = 1.5 * p.arm_t * p.snap / max(arm_len, p.bore_d / 2) ** 2
-check("arm strain under 2 % (bends across layers)", strain < 0.02, f"{strain * 100:.1f} %")
+# --- the plug seat ---
+check("seated plug clears the mount", (m ^ plug(p, barrel=False)).volume() < 0.01)
+ins = (m ^ plug(p, dx=p.collar_len + 0.5, barrel=False)).volume()
+check("lip and pinch grip the plug on its way in", ins > 0.3, f"overlap {ins:.2f} mm3")
+check("plug cannot be pushed back through the block", (m ^ plug(p, dx=-1.0, barrel=False)).volume() > 20)
+check("collar stands proud of the block", p.face_gap > 0 and p.face_gap < p.collar_len)
+wall = min(p.port_y, p.y_front - p.port_y, p.port_z - p.zb) - p.bore_d / 2
+check("at least 2 mm of plastic around the bore", wall >= 2.0, f"{wall:.1f} mm")
 
-# Push from the vacuum goes into the rear wall; pull goes into the slot's front edge.
-check("rear wall behind the body", p.rear_t >= 2.4, f"{p.rear_t} mm")
-gap = p.slot_x1 - (p.relief_x + p.relief_d / 2)
-check("pull-out play at the strain relief", 0.2 <= gap <= 0.8, f"{gap:.2f} mm")
+# --- screws ---
+for x, z in p.screws():
+    reachable = z > p.arm_top + p.screw_head_d / 2 or x < p.x_block_l - p.screw_head_d / 2
+    check(f"screw at x={x:.0f}, z={z:.0f} can be reached with a driver", reachable)
 
-check("collar and barrel stand clear of the clip", p.body_len - p.front_setback < p.body_len)
-check("plug reach matches the measurement", abs((p.body_len + p.collar_len) - 16.50) < 0.01,
-      f"{p.body_len + p.collar_len:.2f} mm")
-
-b = clip.bounding_box()
-check("fits the bed", max(b[3] - b[0], b[4] - b[1]) < 250)
+check("test piece is one solid", len(plug_seat_test(p).decompose()) == 1)
 print("\n%d failed" % len(fails) if fails else "\nall checks passed")
 sys.exit(1 if fails else 0)
