@@ -2,7 +2,7 @@
 
 Draft, not published. Waiting on the first full print: photos, both covers, and the sliced time and weight for the print profile are still to come. Fields that depend on them are marked "to fill in".
 
-## Title (49 characters, limit is 50)
+## Title (48 characters, limit is 50)
 
 Shark Cordless Pro Wall Mount with Charging Dock
 
