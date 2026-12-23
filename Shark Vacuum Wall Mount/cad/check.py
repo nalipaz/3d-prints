@@ -35,7 +35,7 @@ check("battery can reach the wall at the start of the slide",
 # --- the plug meets the port squarely ---
 # The battery's port is at (port_y, port_z) from its back face and bottom edge; the seat's bore is
 # cut at the same y and z in the mount's frame, whose y = 0 and z = 0 are where the slot holds those faces.
-reach = p.collar_len + p.barrel_len                 # barrel tip, right of the battery's home end face
+reach = p.reach                                     # barrel tip, right of the battery's home end face
 check("battery is on the height wedge before the barrel tip reaches the port",
       p.ledge_len - 2 * p.lead_in >= reach + 2, f"on the wedge from {p.ledge_len - 2 * p.lead_in:.0f} mm out, tip at {reach:.1f} mm")
 early = reach - p.lip_len
@@ -48,13 +48,29 @@ check("mount's top is below the handle's neck", p.top + p.screw_adjust < p.neck_
 check("mount's bottom is above the dust cup's rim", p.zb > 0, f"{p.zb} mm above the battery's bottom edge")
 
 # --- the plug seat ---
-check("seated plug clears the mount", (m ^ plug(p, barrel=False)).volume() < 0.01)
-ins = (m ^ plug(p, dx=p.collar_len + 0.5, barrel=False)).volume()
-check("lip and pinch grip the plug on its way in", ins > 0.3, f"overlap {ins:.2f} mm3")
-check("plug cannot be pushed back through the block", (m ^ plug(p, dx=-1.0, barrel=False)).volume() > 20)
-check("collar stands proud of the block", p.face_gap > 0 and p.face_gap < p.collar_len)
-wall = min(p.port_y, p.y_front - p.port_y, p.port_z - p.zb) - p.bore_d / 2
-check("at least 2 mm of plastic around the bore", wall >= 2.0, f"{wall:.1f} mm")
+V = lambda **kw: (m ^ plug(p, **kw)).volume()
+check("seated plug clears the mount", V() < 0.01, f"{V():.3f} mm3")
+check("fork holds the plug against the vacuum's push", V(dx=-0.5) > 5, f"overlap {V(dx=-0.5):.0f} mm3 if moved 0.5 mm")
+check("fork holds the plug when the vacuum pulls away", V(dx=1.0) > 5, f"overlap {V(dx=1.0):.0f} mm3 if moved 1 mm")
+check("fork fits the groove", p.fork_t + 0.3 <= 1.62, f"fork {p.fork_t} mm, groove 1.62 mm at the least the readings allow")
+check("sill stops the plug sliding straight out the front", V(dy=3.0) > 5, f"overlap {V(dy=3.0):.0f} mm3 if moved 3 mm")
+L = p.sill + 0.3
+path = [dict(dy=t, dz=L, turn=90) for t in np.linspace(26, L, 40)] + [dict(dy=t, dz=t, turn=90) for t in np.linspace(L, 0, 12)]
+worst = max(V(**k) for k in path)
+check("plug goes in from the front, cable toward you, barrel and all", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+worst = max(V(turn=a) for a in np.linspace(90, 0, 31))
+check("cable turns down a quarter turn once the plug is seated", worst < 0.01, f"worst overlap {worst:.3f} mm3")
+check("barrel's tip stops short of the port's end with the battery home", p.flange_gap > 0, f"{p.flange_gap} mm")
+
+# --- printing upright without supports ---
+mesh = m.to_mesh()
+v, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
+tri = v[t]
+n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+area = np.linalg.norm(n, axis=1) / 2
+steep = (n[:, 2] / (2 * area + 1e-12) < -0.75) & (tri[:, :, 2].mean(axis=1) > p.zb + 0.2) & (area > 1e-9)
+check("no overhang flatter than 45 degrees, apart from the screw holes' tops", area[steep].sum() < 60,
+      f"{area[steep].sum():.0f} mm2")
 
 # --- screws ---
 for x, z in p.screws():

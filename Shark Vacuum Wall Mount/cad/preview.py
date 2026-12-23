@@ -81,7 +81,8 @@ show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the 
 show(fig.add_subplot(gs[0, 1]), [(m, GREY), (plug(p), DARK)], 22, 122, "From the front right")
 show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
      "Battery home (battery and its housing only, cut off at the top)")
-show(fig.add_subplot(gs[1, 1]), [(print_pose(m), GREY)], 28, -60, "As printed: standing on the plug block's outer face")
+show(fig.add_subplot(gs[1, 1]), [(m, GREY), (plug(p, dy=24, dz=p.sill + 0.3, turn=90), DARK)], 22, 58,
+     "Plug on its way in from the front, cable toward you")
 
 start = p.lip_len + 2
 rows = ((p.port_z, start, "From above, cut at the port's height: battery against the wall, before the slide"),
@@ -104,9 +105,10 @@ for k, (z, dx, title) in enumerate(rows):
         ax.legend(loc="upper right", fontsize=8, frameon=False)
 fig.savefig(out / "mount.png", dpi=110, bbox_inches="tight")
 
-fig = plt.figure(figsize=(9, 4.5))
+fig = plt.figure(figsize=(12, 4.8))
 t = plug_seat_test(p)
-show(fig.add_subplot(1, 2, 1), [(print_pose(t), GREY)], 30, -55, "Plug seat test piece, as printed", px=12.0)
-show(fig.add_subplot(1, 2, 2), [(print_pose(t), GREY), (print_pose(plug(p)), DARK)], 30, -55,
-     "With the plug pushed in from above", px=12.0)
+show(fig.add_subplot(1, 3, 1), [(t, GREY)], 25, 125, "Plug seat test piece, as printed", px=12.0)
+show(fig.add_subplot(1, 3, 2), [(t, GREY), (plug(p, dy=12, dz=p.sill + 0.3, turn=90), DARK)], 25, 125,
+     "Plug going in, groove on the fork", px=12.0)
+show(fig.add_subplot(1, 3, 3), [(t, GREY), (plug(p), DARK)], 25, 125, "Seated, cable turned down", px=12.0)
 fig.savefig(out / "plug-seat-test.png", dpi=120, bbox_inches="tight")
