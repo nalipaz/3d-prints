@@ -85,9 +85,9 @@ Household > Other House Models (to confirm when publishing)
 
 ## License
 
-CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike). Original model, not a remix.
+CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike). Original model, not a remix. Chosen by the user on 2026-12-23.
 
-Why this one: the designer keeps the copyright and can sell prints or files himself, because a license only limits what other people may do. NonCommercial stops others from selling prints or the files. Others may still print it for themselves, share it and remix it, with credit and under the same license. It is also the license this repository already publishes the files under. Leave MakerWorld's commercial license option off, since that would let paying members sell prints.
+Others may print, share and remix it with credit and under the same license, but not sell prints or files. The designer keeps the copyright and may sell it himself. Leave MakerWorld's commercial license option off.
 
 ## Model files
 
