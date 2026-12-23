@@ -24,6 +24,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Ult Enclosure Clips](Ult%20Enclosure%20Clips/) | Clips that close the gaps between the clamps of a filament spool enclosure, by GreenHaro on MakerWorld (model files not included) |
 | [Ult Enclosure TPU Bands](Ult%20Enclosure%20TPU%20Bands/) | Build script that trims MattT's TPU lid-clip bands from MakerWorld so they print flat on the plate (model files not included) |
 | [Ult Enclosure TPU Gaskets](Ult%20Enclosure%20TPU%20Gaskets/) | TPU gaskets that seal the joint between the halves of a filament spool enclosure, by Gaske3d on MakerWorld (model files not included) |
+| [Shark Vacuum Wall Mount](Shark%20Vacuum%20Wall%20Mount/) | Wall mount for a Shark Cordless Pro stick vacuum (UZ565HV5) that holds the charger plug so the vacuum slides onto it (in progress) |
 
 ## Layout
 
