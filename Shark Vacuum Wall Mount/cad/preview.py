@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mount import P, mount, battery, plug, plug_seat_test  # noqa: E402
+from mount import P, mount, battery, plug, plug_seat_test, print_pose  # noqa: E402
 
 np.seterr(all="ignore")   # numpy on macOS warns spuriously in matmul
 LIGHT = np.array([-0.55, 0.35, 0.75]) / np.linalg.norm([0.55, 0.35, 0.75])
@@ -75,31 +75,38 @@ m = mount(p)
 out = Path(__file__).resolve().parent.parent / "out" / "previews"
 out.mkdir(parents=True, exist_ok=True)
 
-fig = plt.figure(figsize=(12, 9))
-show(fig.add_subplot(2, 2, 1), [(m, GREY), (plug(p), DARK)], 26, 122, "Mount with the plug seated, from the front right")
-show(fig.add_subplot(2, 2, 2), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 26, 122, "Battery home (battery shown alone, without the vacuum)")
+fig = plt.figure(figsize=(11, 17))
+gs = fig.add_gridspec(5, 2, height_ratios=[3, 3, 1.5, 1.5, 1.5])
+show(fig.add_subplot(gs[0, 0]), [(m, GREY), (plug(p), DARK)], 22, 58, "From the front left: plug in its seat, arm above")
+show(fig.add_subplot(gs[0, 1]), [(m, GREY), (plug(p), DARK)], 22, 122, "From the front right")
+show(fig.add_subplot(gs[1, 0]), [(m, GREY), (plug(p), DARK), (battery(p), BLUE)], 22, 58,
+     "Battery home (battery and its housing only, cut off at the top)")
+show(fig.add_subplot(gs[1, 1]), [(print_pose(m), GREY)], 28, -60, "As printed: standing on the plug block's outer face")
 
 start = p.arm_len + 2
-for k, (dx, title) in enumerate(((start, "Seen from above, cut at the port's height: battery against the wall, before the slide"),
-                                 (0.0, "Battery home: the port is on the plug"))):
-    ax = fig.add_subplot(4, 1, 3 + k)
-    plan(ax, m, p.port_z, GREY, label="mount")
-    plan(ax, battery(p, dx), p.port_z, BLUE, 0.55, "battery")
-    plan(ax, plug(p), p.port_z, DARK, label="plug")
+rows = ((p.port_z, start, "From above, cut at the port's height: battery against the wall, before the slide"),
+        (p.port_z, 0.0, "Battery home: the port is on the plug"),
+        ((p.arm_z0 + p.arm_z1) / 2, 0.0, "Battery home, cut at the arm's height: the arm passes through the handle opening"))
+for k, (z, dx, title) in enumerate(rows):
+    ax = fig.add_subplot(gs[2 + k, :])
+    plan(ax, m, z, GREY, label="mount")
+    plan(ax, battery(p, dx), z, BLUE, 0.55, "battery and housing")
+    if z == p.port_z:
+        plan(ax, plug(p), z, DARK, label="plug")
     ax.axhline(-p.plate_t, color="k", lw=2)
-    ax.text(p.battery_w + p.plate_right + 4, -p.plate_t - 0.5, "wall", va="top", fontsize=8)
+    ax.text(118, -p.plate_t - 0.5, "wall", va="top", fontsize=8)
     if dx:
-        ax.annotate("", xy=(dx - 22, p.battery_t + 10), xytext=(dx + 8, p.battery_t + 10),
+        ax.annotate("", xy=(dx + p.battery_w - 2, p.body_t + 9), xytext=(dx + p.battery_w + 28, p.body_t + 9),
                     arrowprops=dict(arrowstyle="->", lw=1.5))
-    ax.set_xlim(-55, 135); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-30, 125); ax.set_ylim(p.y_front + 14, -p.plate_t - 6); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title(title, fontsize=10)
     if k == 0:
         ax.legend(loc="upper right", fontsize=8, frameon=False)
-fig.suptitle("Draft: battery thickness, height and port position are estimates", fontsize=11)
-fig.savefig(out / "mount-draft.png", dpi=120, bbox_inches="tight")
+fig.savefig(out / "mount.png", dpi=110, bbox_inches="tight")
 
 fig = plt.figure(figsize=(9, 4.5))
-for i, (parts, title) in enumerate((([(plug_seat_test(p), GREY)], "Plug seat test piece, as printed"),
-                                    ([(plug_seat_test(p), GREY), (plug(p), DARK)], "With the plug pushed in from the battery side"))):
-    show(fig.add_subplot(1, 2, i + 1), parts, 25, 140, title, px=12.0)
+t = plug_seat_test(p)
+show(fig.add_subplot(1, 2, 1), [(print_pose(t), GREY)], 30, -55, "Plug seat test piece, as printed", px=12.0)
+show(fig.add_subplot(1, 2, 2), [(print_pose(t), GREY), (print_pose(plug(p)), DARK)], 30, -55,
+     "With the plug pushed in from above", px=12.0)
 fig.savefig(out / "plug-seat-test.png", dpi=120, bbox_inches="tight")
