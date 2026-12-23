@@ -300,6 +300,20 @@ def overhang_reach(m, lh=0.2, tol=0.25):
     return worst
 
 
+def _bend_i(m, y):
+    """Second moment of area of a part's cross-section at Y = y, about its own horizontal axis (mm4)."""
+    cs = m.rotate([-90.0, 0.0, 0.0]).slice(-y)          # (x, y, z) -> (x, z, -y)
+    A = C = I = 0.0
+    for poly in cs.to_polygons():
+        q = np.array(poly); x, z = q[:, 0], q[:, 1]; x1, z1 = np.roll(x, -1), np.roll(z, -1); c = x * z1 - x1 * z
+        A += c.sum() / 2; C += ((z + z1) * c).sum() / 6; I += ((z * z + z * z1 + z1 * z1) * c).sum() / 12
+    return abs(I - C * C / A)
+_bw = p.foot_x[0] - p.channel_clear - p.channel_t
+_tw = (2 * _bw - (p.sk_core_n + 1) * p.sk_core_wall) / p.sk_core_n
+print("  shelf's hollow box: %.1f mm wide, %.1f tall, %d tunnels %.1f wide with %.2f mm walls and %.1f mm skins, top skin bridges %.1f mm; "
+      "bending stiffness of the section (mm4) at Y 10: %.0f, 30: %.0f, 60: %.0f, 100: %.0f, 190: %.0f"
+      % (2 * _bw, sk_joint(p)[2] - sk_joint(p)[0], p.sk_core_n, _tw, p.sk_core_wall, p.sk_core_skin, _tw - 2 * p.sk_core_chamfer,
+         *[_bend_i(sk_sh, y) for y in (10.0, 30.0, 60.0, 100.0, 190.0)]))
 _bk_print = to_print_sleeve(sk_bk, sk_geom(p)[2])
 print("  as printed: shelf %s mm, longest unsupported start %.1f mm; back plate %s mm, longest %.1f mm"
       % (size(sk_sh), overhang_reach(sk_sh), size(_bk_print), overhang_reach(_bk_print)))
@@ -576,6 +590,8 @@ render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 45, 400, -100, 200), grey), (sk_
        out / "skadis-base-key.png", 28, -118, "Assembled: the key is wedged in the pocket above the tongues, just below the plate's face")
 render([(sk_sh ^ box(-200, 200, sk_geom(p)[1] - 40, 400, -100, 200), grey)], out / "skadis-base-tongues.png", 24, 118,
        "Rear end of the shelf: two dovetail tongues that slide down into the back plate")
+render([(sk_sh ^ box(-200, 200, 110.0, 400, -100, 200), grey)], out / "skadis-base-core.png", 28, -62,
+       "Skadis shelf cut across: the hollow box between the feet, low at the front under the mouth")
 _shp = sk_sh.translate([70 - sk_sh.bounding_box()[0] + 8, 0, -_z0])
 _bkp = _bk_print.translate([-50 - _bk_print.bounding_box()[0], 60 - _bk_print.bounding_box()[1], -_bk_print.bounding_box()[2]])
 render([(box(-60, 196, -10, 246, -1.0, 0.0), amber), (_shp, grey), (_bkp, teal)], out / "skadis-base-on-bed.png", 38, -62,

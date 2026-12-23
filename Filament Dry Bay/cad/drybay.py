@@ -245,8 +245,17 @@ class P:
     sk_fit: float = 0.15            # clip to socket, each side
     sk_grip: float = 0.5            # a ramp on one side of the clip's stem, rising to this at the head: the clip
                                     # wedges in the socket over its last millimetres, so it stays in the plate
-    sk_web_x: float = 10.0          # two webs under the bay's floor, between the feet
-    sk_web_t: float = 4.0
+    # A hollow box runs under the bay's floor between its feet, from the front edge back to the plate: deck, top
+    # skin and thin walls around tunnels, like corrugated board. A closed box resists twisting and swaying far
+    # better than open webs. It is as tall as the bay allows: 1.5 mm under the floor, and low at the front where
+    # the mouth flange and the hinge pass over it.
+    sk_core_front: float = 3.5      # the box stands this far above the deck at the front, under the mouth
+    sk_core_ramp: tuple = (21.0, 42.0)  # where it climbs from that height to full height
+    sk_core_n: int = 4              # tunnels side by side
+    sk_core_wall: float = 0.86      # walls between tunnels: two lines of a 0.4 mm nozzle
+    sk_core_skin: float = 1.0       # under the tunnels and over them: five layers
+    sk_core_chamfer: float = 3.0    # the tunnels' top corners, so the top skin bridges only the middle
+    sk_core_end: float = 8.0        # solid at the rear end, behind the tunnels, for the tongues
     # The Skadis base is two pieces, so that neither stands tall on the bed: the shelf the bay sits on, and the back
     # plate. Two dovetail tongues on the shelf's rear end go into pockets in the plate's front face and slide down
     # into slots that taper, so the joint tightens as it reaches home and the bay's weight keeps it there.
@@ -676,19 +685,27 @@ def _sk_whole(p: P):
     for y in (front + 9.0, 90.0, 160.0):
         parts.append(box(-half, half, y - 9.0, y + 9.0, z0, top))
     parts += seat(p, top, y0 + 0.2, p.base_back)
-    # webs and the strip of floor under them
-    wx, wt = p.sk_web_x, p.sk_web_t
-    parts.append(box(-wx - wt / 2 - 4.0, wx + wt / 2 + 4.0, 30.0, yb0 + 0.01, z0, top))
+    # the hollow box under the bay's floor
+    bw = p.foot_x[0] - p.channel_clear - p.channel_t      # out to the inner seat ribs
     web_top = -p.wall - 1.5                           # 1.5 mm under the bay's floor
-    web = [(40.0, top - 0.01), (40.0, top + 4.0), (yb0 - 60.0, web_top), (yb0 + 0.01, web_top), (yb0 + 0.01, top - 0.01)]
-    for sx in (-1, 1):
-        parts.append(prism_yz(web, sx * wx - wt / 2, sx * wx + wt / 2))
+    zf = top + p.sk_core_front
+    ya, yb = p.sk_core_ramp
+    core = [(front, z0), (front, zf), (ya, zf), (yb, web_top), (yb0 + 0.01, web_top), (yb0 + 0.01, z0)]
+    parts.append(prism_yz(core, -bw, bw))
     # back plate: thick up to the bay's floor, then thinning to the sockets
     ztop = zt + 8.0
     yf = yb1 - p.sk_t1
     plate_poly = [(yb0, z0), (yb1, z0), (yb1, ztop), (yf, ztop), (yf, zt - 24.0), (yb0, -p.wall + 6.0)]
     parts.append(prism_yz(plate_poly, -half, half))
     m = union(parts)
+    # tunnels: straight sides, 45 degree corners under the top skin, and a short bridge between them
+    n, tw, sk_ = p.sk_core_n, p.sk_core_wall, p.sk_core_skin
+    w = (2 * bw - (n + 1) * tw) / max(n, 1)
+    zb_, zp, c = z0 + sk_, web_top - sk_, min(p.sk_core_chamfer, w / 2)
+    for i in range(n):
+        xa = -bw + tw + i * (w + tw)
+        house = [(xa, zb_), (xa + w, zb_), (xa + w, zp - c), (xa + w - c, zp), (xa + c, zp), (xa, zp - c)]
+        m -= prism_xz(CrossSection([house]), yb + 2.0, yb0 - p.sk_core_end)
     hw = p.sk_clip_w / 2 + p.sk_fit
     hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
     for x in p.sk_x:
