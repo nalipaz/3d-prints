@@ -37,6 +37,7 @@ class P:
     collar_d: float = 7.45          # small collar at the base of the barrel
     collar_len: float = 1.78
     barrel_d: float = 5.49
+    barrel_len: float = 11.0        # metal barrel past the collar, "right around 11"
     battery_t: float = 26.30        # battery alone, back face to front face, on the bare body
     battery_t_pad: float = 27.33    # same at the rubber pad on its back near the top edge, above the mount
     body_t: float = 45.08           # battery's back face to the front of the housing it slots onto
@@ -51,7 +52,6 @@ class P:
     # --- ESTIMATED or assumed, not measured ---
     relief_d: float = 6.0           # cable strain relief where it leaves the plug body
     relief_x: float = 4.5           # its centre, from the body's rear face
-    barrel_len: float = 9.5         # barrel past the collar
     # Assumed: the housing is centred on the battery's width.
 
     # --- mount ---
@@ -61,7 +61,7 @@ class P:
     top: float = 100.0              # top of the mount, above the battery's bottom edge
     lip_t: float = 5.0
     lip_len: float = 11.5           # lip's reach across the battery's front; the housing starts at 13.26
-    ledge_len: float = 20.0
+    ledge_len: float = 22.0
     lead_in: float = 3.0            # length of the ramps at the lip's tip and the ledge's end
     above_rim: float = 0.8          # mount's bottom edge, above the battery's bottom edge and so above the rim
     screw_d: float = 4.5

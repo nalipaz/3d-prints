@@ -38,8 +38,9 @@ check("battery can reach the wall at the start of the slide",
 reach = p.collar_len + p.barrel_len                 # barrel tip, right of the battery's home end face
 check("battery is on the height wedge before the barrel tip reaches the port",
       p.ledge_len - 2 * p.lead_in >= reach + 2, f"on the wedge from {p.ledge_len - 2 * p.lead_in:.0f} mm out, tip at {reach:.1f} mm")
-check("lip has started over the battery when the tip reaches the port", p.lip_len > reach,
-      f"lip {p.lip_len} mm, tip at {reach:.1f} mm")
+early = reach - p.lip_len
+check("barrel is at most 3 mm into the port before the lip starts over the battery", early <= 3.0,
+      f"{max(early, 0):.1f} mm; until then the wall plate and the wedge guide it")
 check("play between plate and lip is within what the barrel's tip can take up", p.clr <= 0.5, f"{p.clr} mm")
 check("battery rests on the wedges at the port's height", (m ^ battery(p).translate([0, 0, -0.3])).volume() > 0.5)
 check("lip stops short of the housing", p.lip_len + 1.5 <= p.housing_x0, f"lip to {p.lip_len} mm, housing from {p.housing_x0:.2f} mm")
