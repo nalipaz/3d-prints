@@ -2,7 +2,7 @@
 
 A wall mount for the Shark Cordless Pro stick vacuum (UZ565HV5) that holds the charger's plug in a fixed place, so setting the vacuum in the mount pushes the battery's charge port onto the plug. Our own design.
 
-Status: in progress. The plug seat test piece has been printed and fits: the plug slides in, turns and locks, and the cable passes through its slot. With the plug in the battery's port, the test piece's front face measured 31.66 mm from the battery's back face, against 31.80 mm in the model, so the plug's distance from the wall is right to 0.14 mm. The full mount, now two parts joined by a dovetail, has not been printed; print the joint test piece first.
+Status: printed, not yet tried on the wall. The full mount was printed in white SUNLU PETG with the profile in `makerworld-listing.md` and came out well; the test with the vacuum on the wall is still to do. The plug seat test piece has been printed and fits: the plug slides in, turns and locks, and the cable passes through its slot. With the plug in the battery's port, the test piece's front face measured 31.66 mm from the battery's back face, against 31.80 mm in the model, so the plug's distance from the wall is right to 0.14 mm. The lip joint test piece was skipped in favor of printing the full mount.
 
 ## How it works
 

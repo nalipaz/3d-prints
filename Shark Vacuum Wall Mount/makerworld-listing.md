@@ -1,6 +1,6 @@
 # MakerWorld listing: Shark Vacuum Wall Mount
 
-Draft, not published. Waiting on the first full print: photos and both covers are still to come. Fields that depend on them are marked "to fill in".
+Not published. The text, print profile, tags and license are settled. The full mount has been printed (white SUNLU PETG, the profile below) and came out well. Still to do before publishing: try it on the wall with the vacuum, take the photos and make both covers, and confirm the category on the publish page.
 
 ## Title (48 characters, limit is 50)
 
@@ -91,7 +91,7 @@ Settings as saved in `out/shark-wall-mount.3mf` from Bambu Studio 2.9.2 on 2026-
 | Print time | 1 h 50 min |
 | Filament | 47 g |
 
-Print time 1 h 50 min, 47 g of filament for both parts (from the user's slice, 2026-12-23).
+Print time and weight are for both parts, from the user's slice.
 
 ## Tags
 
@@ -117,7 +117,7 @@ Not uploaded: the test pieces in `out/test-fit/`.
 
 ## Covers and pictures
 
-To fill in after the first print. MakerWorld takes a 4:3 cover (required) and a 3:4 cover; both go in `pictures/` and get named here. Photos wanted:
+To fill in: the mount is printed but not photographed yet. MakerWorld takes a 4:3 cover (required) and a 3:4 cover; both go in `pictures/` and get named here. Photos wanted:
 
 - the vacuum parked on the mount (for the covers)
 - the mount on the wall with the lip off, plug in its slot
