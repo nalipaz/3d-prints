@@ -29,10 +29,16 @@ class P:
     r_in: float = 2.4            # interior corner radius
 
     # ---- sleeve
-    wall: float = 1.26           # side, top and floor wall (three 0.42 mm lines)
+    wall: float = 4.0            # side, top and floor wall. Drawn solid and printed hollow: with 2 wall loops and
+                                 # sparse infill the slicer makes it two 0.84 mm skins with infill between them,
+                                 # which is many times stiffer than the same plastic in one solid wall.
     back: float = 1.6            # back wall (first layers of the print)
-    flange: float = 5.44         # how far the mouth flange stands out from the wall (wall + flange = 6.7 sealing face)
+    flange: float = 3.85         # how far the mouth flange stands out from the wall (wall + flange = 7.85 sealing face).
+                                 # Sized so that bays side by side sit 100 mm apart, which suits IKEA Skadis boards.
     flange_d: float = 5.0        # straight depth of the flange before its 45 degree chamfer
+    lug_slope_deg: float = 60.0  # back faces of the hinge lugs and magnet ears, measured from the bed when the sleeve
+                                 # prints mouth-up. At 45 the first lines of each lug, which start from nothing on
+                                 # the wall, came out as loose strings on the first full sleeve.
 
     # ---- door
     door_t: float = 4.0          # door thickness round its edge: gasket groove, hinge and magnets
@@ -52,24 +58,37 @@ class P:
     lip_root: float = -0.9       # lip centre at the base, across the groove (- = bay side); it leans 45 degrees outward
 
     # ---- hinge (a length of 1.75 mm filament is the pin)
-    pin_hole: float = 2.2
+    pin_hole: float = 2.1        # 2.2 left 0.45 mm of play and the open door could be swung side to side at its far end;
+                                 # 2.0 ran well but the pin was hard to feed through a full sleeve and door
+    pin_lead: float = 0.35       # funnel at each end of every pin hole: this deep, and this much wider all round
     knuckle: float = 4.6         # height of the hinge knuckles
     hinge_drop: float = 1.2      # gap between flange underside and top of the sleeve lugs
     heel: float = 8.0            # door extends this far below the pin; it is the open stop
     heel_pad: float = 1.3        # raises the heel's stop face; sets the open angle
-    hinge_x_clear: float = 0.4
+    hinge_x_clear: float = 0.25  # knuckle to lug, each side. At 0.4 the door slid 0.8 mm along the pin
+    hinge_bias: float = 0.35     # the sleeve's pin hole sits this far deeper than the door's. The pin has 0.35 mm
+                                 # of play in its holes and the gasket lip pushes the door out through all of it,
+                                 # so without this the bottom lip is barely pressed.
     tab_w: float = 14.2          # width of each of the three door knuckles
     lug_end_w: float = 11.7      # width of the sleeve lugs at the two outer ends
 
-    # ---- magnets (6 x 2 mm discs), two at the top
+    # ---- magnets (6 x 2 mm discs), two at the top, inside the bay behind the seal.
+    # The sleeve's pair sit in two tabs that hang from the roof just inside the mouth. The door's pair
+    # sit in the top of the spool stop, which reaches into the bay and meets the tabs face to face.
+    # A spool rolling in or out passes under the tabs: they hang between its flanges, where the
+    # filament is at least spool_recess below the rims.
     mag_d: float = 6.2
     mag_depth: float = 2.3       # door pocket: a 2 mm magnet sits 0.3 below the door's face
     mag_t: float = 2.0           # magnet thickness
-    mag_pad: float = 0.55        # pad on each sleeve ear that the closed door lands on (door_gap less a hair)
-    mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the pad, into the door's pocket
-    mag_x: float = 14.0
-    mag_ear_w: float = 9.0
-    mag_ear_h: float = 6.3       # how far the magnet ears rise above the flange
+    mag_hair: float = 0.05       # the closed door lands on the tabs this much before the nominal door_gap
+    mag_proud: float = 0.2       # the sleeve's magnets stand this far out of the tab, into the door's pocket
+    mag_x: float = 14.0          # as far apart as lets the flanges of a 60 mm wide spool pass outside the tabs
+    mag_tab_w: float = 9.0
+    mag_tab_h: float = 9.5       # how far the tabs hang below the roof
+    mag_tab_t: float = 4.0       # tab thickness before its sloped back face
+    mag_y: float = 12.0          # the meeting faces: this far inside the sealing face
+    mag_wall: float = 0.9        # plastic under the sleeve's pocket and over the door's
+    mag_notch_clear: float = 0.6 # the door's stop is cut away round each tab by this much
 
     # ---- door inside features
     rib_h: float = 12.0          # side ribs: stiffen the door and act as side rails
@@ -133,6 +152,14 @@ class P:
     door_pin_press: float = 1.7  # tight hole in the door's rib and tab: only 2.9 mm of grip in all, so it is undersize
     arm_pin_depth: float = 8.0
     wedge_pin_y: float = 193.0   # wedge pivot with the door closed
+    # The open door is held by the yoke, not by the hinge. Two bumps inside the sleeve stop the wedge
+    # at the end of its travel, and the arms then hang the door from the wedge: their line of pull
+    # passes 26 mm from the hinge pin. The heel stop under the hinge works on about 5 mm, so a 1 kg
+    # spool put some 300 N through it and the first printed door sagged 17 degrees under the spool.
+    open_stop_deg: float = 88.5  # door angle at which the wedge meets the bumps (the heel stop comes 3 degrees later)
+    stop_z: tuple = (8.0, 23.0)  # height of the bumps' sloped face on the side walls
+    stop_w: float = 2.4          # how far the bumps stand in from the wall: outboard of the arms
+    skid_nose_z: float = 21.0    # top of the skid's nose, the part of the wedge that meets the bumps
     wedge_pin_z: float = 36.0
     wedge_h: float = 45.0
     wedge_wall: float = 0.84
@@ -145,6 +172,8 @@ class P:
     lid_snap_gap: float = 0.85   # room between the lid's skirt and the back wall for that ridge
     lid_snap_w: float = 30.0     # the catch runs this far along the middle of the back wall
     arm_neck: float = 1.4        # the arm's wedge end is an open hook; its mouth is narrower than the 1.75 mm pin, so it snaps on
+    hook_strap: float = 3.0      # extra height above the hook: the arm now hangs the open door, about 33 N of pull each
+    door_hook_strap: float = 8.0 # the same at the door end, which is only 1 mm thick and so needs far more of it
     hook_finger: float = 1.0     # the door-side jaw of that hook is a spring finger this thick beside the hole
     keeper_gap: float = 0.6      # room between the arm's outer face and the keeper wall on the wedge
     hook_slit: float = 0.6       # relief slit behind the finger
@@ -180,9 +209,6 @@ class P:
     side_rail_z: tuple = (60.0, 160.0)
     side_lip: float = 3.0
     side_rail_len: float = 60.0  # hook rails only run this far forward from the back wall
-    side_rib_h: float = 4.0      # stiffening ribs outside the side walls; two facing neighbours' ribs fit in the column gap
-    side_rib_t: float = 1.68     # four lines
-    side_band_y: tuple = (55.0, 105.0)   # cross ribs running floor to roof, at these depths
     foot_web: float = 0.84       # feet are hollow box ribs with walls this thick
     foot_sole: float = 1.4
     # drop-and-slide lock: dovetail lugs on the outer side of each foot slide forward under
@@ -201,6 +227,94 @@ class P:
     base_back: float = 146.0        # rear edge (Y)
     base_reach: float = 100.0       # how far the free-standing base reaches in front of the mouth
     base_screw: float = 4.5         # clearance for a 4 mm / #8 countersunk screw
+    # Skadis base: a base with a back plate that hangs on an IKEA Skadis board. Bays are 100 mm apart
+    # and the board's slots are 40 mm apart in a row, with alternate rows shifted 20 mm, so the slots
+    # land either at -40, 0 and +40 mm from a bay's centre or at -20 and +20. The plate has a socket
+    # at each of the five places and loose hook clips go in the ones that line up. The hook's sizes
+    # are those of a printed mount that fits the user's board.
+    sk_x: tuple = (-40.0, -20.0, 0.0, 20.0, 40.0)
+    sk_t0: float = 12.0             # back plate thickness below the bay's floor, where it bends most
+    sk_t1: float = 6.0              # and at the sockets
+    sk_hook_z: float = 105.0        # top of the sockets, above the base's top surface
+    sk_clip_w: float = 4.5          # hook clip width, for a 5 mm slot
+    sk_stem: float = 6.0            # height of the part that sits in the slot
+    sk_tab: float = 7.0             # the tab hangs this far below the slot behind the board (slot is 15 tall: 6 + 7 goes through)
+    sk_board: float = 5.5           # room for the 5 mm board between plate and tab
+    sk_tab_t: float = 6.0
+    sk_head: float = 3.0            # the clip's head: this thick, and this far past the socket above and below
+    sk_fit: float = 0.15            # clip to socket, each side
+    sk_grip: float = 0.5            # a ramp on one side of the clip's stem, rising to this at the head: the clip
+                                    # wedges in the socket over its last millimetres, so it stays in the plate
+    # A hollow box runs under the bay's floor between its feet, from the front edge back to the plate: deck, top
+    # skin and thin walls around tunnels, like corrugated board. A closed box resists twisting and swaying far
+    # better than open webs. It is as tall as the bay allows: 1.5 mm under the floor, and low at the front where
+    # the mouth flange and the hinge pass over it.
+    sk_core_front: float = 3.5      # the box stands this far above the deck at the front, under the mouth
+    sk_core_ramp: tuple = (21.0, 42.0)  # where it climbs from that height to full height
+    sk_core_n: int = 4              # tunnels side by side
+    sk_core_wall: float = 0.86      # walls between tunnels: two lines of a 0.4 mm nozzle
+    sk_core_skin: float = 1.0       # under the tunnels and over them: five layers
+    sk_core_chamfer: float = 3.0    # the tunnels' top corners, so the top skin bridges only the middle
+    sk_core_end: float = 8.0        # solid at the rear end, behind the tunnels, for the tongues
+    # The Skadis base is two pieces, so that neither stands tall on the bed: the shelf the bay sits on, and the back
+    # plate. Two dovetail tongues on the shelf's rear end go into pockets in the plate's front face and slide down
+    # into slots that taper, so the joint tightens as it reaches home and the bay's weight keeps it there.
+    sk_j_x: float = 12.0            # tongues at +-this
+    sk_j_neck: float = 6.0          # half width of a tongue where it leaves the shelf
+    sk_j_d: float = 5.0             # how far it reaches into the plate, widening 45 degrees each side
+    sk_j_taper: float = 0.8         # each face of a tongue is this much smaller at its bottom than at its top
+    sk_j_fit: float = 0.05          # tongue to slot at home, each face. Printed a little tight it wedges just short
+                                    # of home and is tapped down the rest of the way
+    sk_j_floor: float = 2.0         # plate left under the slots: the stop
+    sk_j_wall: float = 6.0          # cross wall on the shelf's rear end that carries the tongues
+    sk_j_wall_x: float = 23.5       # its half width: between the bay's feet
+    sk_j_entry: float = 0.3         # tongue to entry pocket, each side
+    # The lock is a printed key: a flat block tapped into the entry pocket above the tongues once they are down, so
+    # they cannot come back up. Nothing has to line up for it to go in. Its two sides taper from front to back and
+    # so do the pocket's, so it wedges tight as it goes in, like the tongues do.
+    sk_key_short: float = 1.0       # the key is this much shorter than the space above the tongues, so it still goes in
+                                    # with the shelf a little short of home
+    sk_key_t: float = 4.0           # key thickness, front to back
+    sk_key_taper: float = 0.6       # each side of the key comes in this much from its front face to its rear face
+    sk_key_sink: float = 1.0        # at nominal size the key wedges with its front this far below the plate's face.
+                                    # 0.1 mm of printing error each side moves that by 0.7 mm, so it stays below the face
+    sk_key_pocket: float = 6.0      # depth of the pocket, with room behind the key for one that prints small
+    sk_key_notch: tuple = (14.0, 2.5, 3.0)   # slot in the key's top front edge for a fingernail or screwdriver: width, depth, height
+    sk_row: float = 260.0           # rows of bays on the board are this far apart
+    # the same base screws straight to a wall: four countersunk holes, two each side. One side's pair
+    # can go into a stud; the other side then takes wall anchors.
+    sk_screw_x: float = 30.0        # either side of centre: between the sockets at 20 and 40, clear of the webs
+    sk_screw_d: float = 4.6         # clearance for a #8 (4.2 mm) or M4 wood screw
+    sk_screw_head: float = 9.0      # countersink, for a flat head up to 8.5 mm
+    sk_screw_sink: float = 0.4      # the head sits this far below the face, clear of the bay's back wall
+    # swatch tray: a slotted box for filament sample plates that are not on a door. It locks onto the
+    # roof of the top bay the way a bay does, or onto its own small base on a Skadis board or a wall.
+    sw_floor: float = 5.0           # top of the floor above the roof: over the roof's ribs
+    sw_wall_h: float = 18.0         # side walls above the floor; a 28 mm plate stands 10 mm proud
+    sw_pitch: float = 3.5           # slot to slot
+    sw_rib: float = 1.3             # rib between slots; the 2.2 mm slot takes a plate with raised letters
+    sw_rib_in: float = 2.5          # how far the ribs stand in from the side walls
+    sw_side: float = 0.4            # plate to side wall, each side
+    sw_front: float = 2.0           # front wall
+    sw_plate_h: float = 29.3        # a sample plate standing on its lower edge, catches included
+    sw_lid_t: float = 1.6           # lid: top and skirt thickness
+    sw_lid_gap: float = 0.3         # lid skirt to the tray's walls, each side
+    sw_lid_skirt: float = 6.0       # how far the skirt comes down outside the walls
+    sw_lid_catch: float = 0.8       # ridge inside each long side of the skirt, snapping into a groove in the wall
+    sw_lid_catch_len: float = 40.0
+    # swatch housing: a low sleeve the tray slides into like a drawer, as wide and deep as a bay. It
+    # locks onto a base or a roof as a bay does and has a bay's roof on top, so bays stack on it.
+    swh_wall: float = 2.4           # floor, roof and back
+    swh_side: float = 0.8           # tray's lugs to the side walls, each side
+    swh_head: float = 0.8           # tray's lid to the ceiling
+    swh_front: float = 1.0          # the lid's front edge sits this far inside the mouth
+    swh_notch: tuple = (30.0, 14.0) # finger notch in the front edge of roof and floor: width, depth
+    swb_sock_z: float = 3.5         # swatch base: bottom of the sockets above the shelf, a clip's head clear of it
+    swb_cheek: float = 3.0          # thickness of the two cheeks beside the tray
+    swb_cheek_len: float = 110.0    # how far forward they run from the back plate
+    swb_screw_x: float = 30.0       # wall screws, either side of centre, between the sockets at 20 and 40
+    swb_plate_half: float = 46.0    # half width of the back plate, wide enough for the five sockets at sk_x
+    sk_screw_z0: float = 16.0       # lower hole: high enough that a drill chuck (40 mm) clears the webs below it
 
     # ---- derived
     @property
@@ -244,9 +358,7 @@ class P:
 
     @property
     def row_gap(self):           # clear space needed between one bay's bottom flange and the next bay's top flange
-        need_heel = -self.heel_bottom - self.land + 0.5
-        need_ear = -self.lug_bottom - self.land + self.mag_ear_h + 0.3
-        return max(need_heel, need_ear)
+        return -self.heel_bottom - self.land + 0.5      # room for the door's heel to swing
 
     @property
     def pitch_z(self):
@@ -337,6 +449,16 @@ def cyl_x(d, x0, x1, y, z):
     return _tf(Manifold.cylinder(x1 - x0, d / 2), [[0, 0, 1, x0], [1, 0, 0, y], [0, 1, 0, z]])
 
 
+def pin_leads(p, ranges, y, z):
+    """Funnels at both ends of the pin hole in each lug or knuckle (X ranges), so the pin finds the next hole."""
+    r, e = p.pin_hole / 2, p.pin_lead
+    out = []
+    for x0, x1 in ranges:
+        out.append(_tf(Manifold.cylinder(e + 0.01, r + e + 0.01, r), [[0, 0, 1, x0 - 0.01], [1, 0, 0, y], [0, 1, 0, z]]))
+        out.append(_tf(Manifold.cylinder(e + 0.01, r, r + e + 0.01), [[0, 0, 1, x1 - e], [1, 0, 0, y], [0, 1, 0, z]]))
+    return union(out)
+
+
 def cyl_y(d, y0, y1, x, z):
     return _tf(Manifold.cylinder(y1 - y0, d / 2), [[1, 0, 0, x], [0, 0, -1, y1], [0, 1, 0, z]])
 
@@ -369,81 +491,53 @@ def sleeve(p: P, depth=None):
     # hinge lugs hanging below the bottom flange
     front = -(p.door_gap + p.door_t)
     lb, lt = p.lug_bottom, p.lug_bottom + p.knuckle
-    back_y = p.flange_d + (-t - lb)       # where the 45 degree back face meets the wall
+    run = math.tan(math.radians(p.lug_slope_deg))   # how far back (up, in the print) a sloped face runs per mm it stands out
+    back_y = p.flange_d + (-t - lb) * run  # where the lug's sloped back face meets the wall
     # the part in front of the sealing face is a round knuckle so the door edge can swing past it
     r = p.knuckle / 2
-    arc = [(p.hinge_y + r * math.cos(a), p.hinge_z + r * math.sin(a))
+    hy = p.hinge_y + p.hinge_bias
+    arc = [(hy + r * math.cos(a), p.hinge_z + r * math.sin(a))
            for a in np.linspace(math.pi / 2, 3 * math.pi / 2, 25)]
     lug_poly = [(p.flange_d, lb), (back_y, -t), (0, -t), (0, lt)] + arc
     for x0, x1 in p.sleeve_lugs:
         parts.append(prism_yz(lug_poly, x0, x1))
-
-    # magnet ears above the top flange
-    top = H + p.land
-    ear_poly = [(0, H + t), (0, top + p.mag_ear_h), (p.flange_d, top + p.mag_ear_h),
-                (p.flange_d + p.mag_ear_h + f, H + t)]
-    for sx in (-1, 1):
-        parts.append(prism_yz(ear_poly, sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2))
-        # raised pad round the magnet: a hard stop for the door, which brings the two magnets
-        # to within 0.15 mm of each other. It starts above the gasket lip's reach.
-        parts.append(box(sx * p.mag_x - p.mag_ear_w / 2, sx * p.mag_x + p.mag_ear_w / 2,
-                         -p.mag_pad, 0.01, top - 0.5, top + p.mag_ear_h))
+    # The two end lugs reach past the side wall and round the wall's corner, so with the sleeve mouth-up their
+    # outer part started over nothing and printed as loose strings, whatever the slope of the back face. A ramp
+    # under each grows out of the wall, corner and side included, at the same slope: at every height it is the
+    # wall's outline offset by a growing amount, cut to the lug's width, so each layer rests on the one before.
+    cx, cz = W / 2 - p.r_in, p.r_in
+    # The hardest point to reach is the outer end of the line where the lug's back face leaves the wall: the ramp
+    # has to be this far out already at that height, and stays that much ahead of the lug's face all the way up.
+    lead = math.hypot(p.flange_half - cx, cz + t) - (p.r_in + t) + 0.2
+    grow_y = back_y + lead * run
+    need = (grow_y - p.flange_d) / run
+    grown_cs = rrect(-W / 2 - t - need, W / 2 + t + need, -t - need, H + t + need, p.r_in + t + need)
+    env = Manifold.batch_hull([prism_xz(wall_cs, grow_y - 0.01, grow_y),
+                               prism_xz(grown_cs, p.flange_d - 0.01, p.flange_d)])
+    for x0, x1 in (p.sleeve_lugs[0], p.sleeve_lugs[-1]):
+        parts.append(env ^ box(x0, x1, p.flange_d - 0.01, grow_y, lb, cz))
 
     cuts = []
     if depth is None:
         stack_parts, cuts = stacking(p, y_end)
         parts += stack_parts
-        parts += side_ribs(p, y_end)
 
     s = union(parts)
     for c in cuts:
         s -= c
     s -= prism_xz(cavity_cs, -30, p.inner_d)
+    s += union(mag_tabs(p))                # inside the cavity, so they go in after it is cut
     if depth is None:
-        s += union(bin_ledges(p, y_end))   # inside the cavity, so they go in after it is cut
-    s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+        s += union(bin_ledges(p, y_end))
+        s += union(wedge_stops(p))
+    s -= cyl_x(p.pin_hole, -80, 80, p.hinge_y + p.hinge_bias, p.hinge_z)
+    s -= pin_leads(p, p.sleeve_lugs, p.hinge_y + p.hinge_bias, p.hinge_z)
+    yt = p.mag_y + p.mag_hair
     for sx in (-1, 1):
-        s -= cyl_y(p.mag_d, -p.mag_pad - 0.01, p.mag_t - p.mag_pad - p.mag_proud, sx * p.mag_x, mag_z(p))
+        s -= cyl_y(p.mag_d, yt - 0.01, yt + p.mag_t - p.mag_proud, sx * p.mag_x, mag_z(p))
     if depth is not None:
         s = s ^ box(-200, 200, -50, depth, -200, 500)
     return s
-
-
-def side_ribs(p: P, y_end):
-    """A grid of ribs outside each side wall. Without them the tall thin side walls are pulled
-    inward as the print cools (7 mm a side on the first full sleeve). Two ribs on each side line
-    up with the hook rails and run into them, so rib and rail together stiffen the wall from the
-    mouth to the back. The others sit halfway between and also run to the back. A neighbour's
-    hook only passes the strip of wall just above each rail (it is brought in from the side a
-    few mm high, then set down), and no rib is in that strip. The cross ribs' bed-facing sides
-    are 45 degree ramps, so everything prints mouth-up without supports."""
-    W, H, t = p.inner_w, p.inner_h, p.wall
-    h, w = p.side_rib_h, p.side_rib_t
-    xw = W / 2 + t
-    r0 = max(p.flange_d + p.flange + 0.3, y_end - p.side_rail_len)    # front end of the hook rails
-    ya = p.flange_d                       # the front end is buried in the flange chamfer
-    parts = []
-
-    def ramped(sx, y0, y1, z0, z1):
-        x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
-        e0, e1 = sorted((sx * (xw - 0.01), sx * (xw + 0.01)))
-        return Manifold.batch_hull([box(x0, x1, y0, y1, z0, z1), box(e0, e1, y1 + h - 0.01, y1 + h, z0, z1)])
-
-    for sx in (-1, 1):
-        # centre of each rail's web: under the rail on the right, above the hook on the left
-        on_rail = [z - 1.0 if sx > 0 else z + p.side_lip + 1.4 for z in p.side_rail_z]
-        edges = [0.0] + on_rail + [H]
-        between = [(a + b) / 2 for a, b in zip(edges, edges[1:])]
-        for z in on_rail:
-            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
-            parts.append(box(x0, x1, ya, r0 + 1.0, z - w / 2, z + w / 2))
-        for z in between:
-            x0, x1 = sorted((sx * (xw - 0.01), sx * (xw + h)))
-            parts.append(box(x0, x1, ya, y_end, z - w / 2, z + w / 2))
-        for yc in p.side_band_y:
-            assert yc + w + h <= r0
-            parts.append(ramped(sx, yc, yc + w, 2.0, H - 2.0))
-    return parts
 
 
 def stacking(p: P, y_end):
@@ -564,9 +658,467 @@ def base(p: P, reach=None):
     return m
 
 
+def sk_geom(p: P):
+    """Shared positions for the Skadis base: front and rear faces of its back plate, top of the sockets."""
+    top = -p.wall - p.foot_h
+    yb0 = p.inner_d + p.back + p.lock_slide + 0.5     # a bay is set down lock_slide behind its place
+    return top, yb0, yb0 + p.sk_t0, top + p.sk_hook_z
+
+
+def _sk_whole(p: P):
+    """The Skadis base as one solid, before it is cut into shelf and back plate. The bay locks onto it
+    as onto any base. Two webs run under the bay's floor, in the space between its feet, and carry
+    the load back to a plate that stands against the board behind the bay."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0 = top - p.base_t
+    y0 = p.flange_d + p.flange + 0.3
+    front = -6.0
+    half = p.inner_w / 2 + p.land
+    f = p.flange
+    parts = []
+    rail = (p.foot_x[0] - p.channel_clear - p.channel_t - 3.0, p.foot_x[1] + p.lock_gap + p.channel_t + 3.0)
+    stop = [(0.0, top - 0.01), (0.0, top + f), (p.flange_d, top + f), (p.flange_d + f, top - 0.01)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * rail[0], sx * rail[1]))
+        parts.append(box(a, b, front, yb0 + 0.01, z0, top))
+        parts.append(prism_yz(stop, a, b))
+    for y in (front + 9.0, 90.0, 160.0):
+        parts.append(box(-half, half, y - 9.0, y + 9.0, z0, top))
+    parts += seat(p, top, y0 + 0.2, p.base_back)
+    # the hollow box under the bay's floor
+    bw = p.foot_x[0] - p.channel_clear - p.channel_t      # out to the inner seat ribs
+    web_top = -p.wall - 1.5                           # 1.5 mm under the bay's floor
+    zf = top + p.sk_core_front
+    ya, yb = p.sk_core_ramp
+    core = [(front, z0), (front, zf), (ya, zf), (yb, web_top), (yb0 + 0.01, web_top), (yb0 + 0.01, z0)]
+    parts.append(prism_yz(core, -bw, bw))
+    # back plate: thick up to the bay's floor, then thinning to the sockets
+    ztop = zt + 8.0
+    yf = yb1 - p.sk_t1
+    plate_poly = [(yb0, z0), (yb1, z0), (yb1, ztop), (yf, ztop), (yf, zt - 24.0), (yb0, -p.wall + 6.0)]
+    parts.append(prism_yz(plate_poly, -half, half))
+    m = union(parts)
+    # tunnels: straight sides, 45 degree corners under the top skin, and a short bridge between them
+    n, tw, sk_ = p.sk_core_n, p.sk_core_wall, p.sk_core_skin
+    w = (2 * bw - (n + 1) * tw) / max(n, 1)
+    zb_, zp, c = z0 + sk_, web_top - sk_, min(p.sk_core_chamfer, w / 2)
+    for i in range(n):
+        xa = -bw + tw + i * (w + tw)
+        house = [(xa, zb_), (xa + w, zb_), (xa + w, zp - c), (xa + w - c, zp), (xa + c, zp), (xa, zp - c)]
+        m -= prism_xz(CrossSection([house]), yb + 2.0, yb0 - p.sk_core_end)
+    hw = p.sk_clip_w / 2 + p.sk_fit
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    for x in p.sk_x:
+        m -= box(x - hw, x + hw, yf - 1.0, yb1 + 1.0, zt - hh, zt)
+    for z in sk_screw_z(p):
+        for sx in (-1, 1):
+            m -= sk_screw_cut(p, z, sx * p.sk_screw_x)
+    return m
+
+
+def prism_xy(poly, z0, z1):
+    """Extrude an (X, Y) polygon along Z from z0 to z1."""
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))
+    if area < 0:
+        poly = poly[::-1]
+    return Manifold.extrude(CrossSection([poly]), z1 - z0).translate([0, 0, z0])
+
+
+def sk_joint(p: P):
+    """Heights of the Skadis base's joint: underside, bottom of the slots, top of the tongues, top of the entry pockets."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0 = top - p.base_t
+    zb, ztop = z0 + p.sk_j_floor, -p.wall - 1.5
+    return z0, zb, ztop, ztop + (ztop - zb) + 1.5
+
+
+def _sk_tongue(p: P, xc, grow=0.0, z_from=None):
+    """One dovetail tongue (grow = 0) or the slot for it (grow = fit), tapering toward the bottom. In plan it is
+    sk_j_neck either side of xc at the plate's front face and widens at 45 degrees to its rear face."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, _ = sk_joint(p)
+    za = z0 if z_from is None else z_from
+
+    def cut(z):
+        g = grow - p.sk_j_taper * (ztop - z) / (ztop - z0)
+        n, dd = p.sk_j_neck + g, p.sk_j_d + g
+        return prism_xy([(xc - n, yb0 - 0.01), (xc + n, yb0 - 0.01), (xc + n + dd, yb0 + dd), (xc - n - dd, yb0 + dd)], z - 0.005, z + 0.005)
+    return Manifold.batch_hull([cut(za), cut(ztop)])
+
+
+def _arrow_down(xc, z_tip, length=16.0, head=8.0, shaft=3.0):
+    """(X, Z) outline of an arrow pointing down, its tip at (xc, z_tip)."""
+    zh = z_tip + head * 0.75
+    return [(xc, z_tip), (xc + head / 2, zh), (xc + shaft / 2, zh), (xc + shaft / 2, z_tip + length),
+            (xc - shaft / 2, z_tip + length), (xc - shaft / 2, zh), (xc - head / 2, zh)]
+
+
+def skadis_shelf(p: P):
+    """Front piece of the Skadis base: the shelf the bay locks onto, with the two webs under the bay's floor.
+    A cross wall on its rear end carries two dovetail tongues that slide down into the back plate. Prints as
+    modelled, underside on the bed, without supports: the tongues' undersides rise at 45 degrees from the wall.
+    An arrow on the front of the cross wall points the way the shelf goes into the plate."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, _ = sk_joint(p)
+    m = _sk_whole(p) ^ box(-200, 200, -100, yb0, -200, 400)
+    m += box(-p.sk_j_wall_x, p.sk_j_wall_x, yb0 - p.sk_j_wall, yb0, z0, ztop)
+    under = prism_yz([(yb0 - 0.02, zb), (yb0 + 20.0, zb + 20.02), (yb0 + 20.0, ztop + 1.0), (yb0 - 0.02, ztop + 1.0)], -100, 100)
+    for sx in (-1, 1):
+        m += _sk_tongue(p, sx * p.sk_j_x) ^ under
+    yw = yb0 - p.sk_j_wall
+    m -= prism_xz(CrossSection([_arrow_down(0.0, top + 1.5, ztop - top - 3.5, 7.0, 2.6)]), yw - 0.01, yw + 0.5)
+    return m
+
+
+def skadis_back(p: P):
+    """Rear piece of the Skadis base: the plate that stands against the board, with the hook sockets and the
+    wall-screw holes. Each of the shelf's tongues goes straight into a pocket in the front face and then slides
+    down into a tapered dovetail slot that is closed at the bottom. Prints lying on its rear face. Two arrows on
+    the front face point the way the shelf slides. The printed key, tapped into the tapered pocket above the tongues,
+    keeps the shelf from sliding back up."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, z_entry = sk_joint(p)
+    m = _sk_whole(p) ^ box(-200, 200, yb0, 400, -200, 400)
+    e = p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry
+    for sx in (-1, 1):
+        xc = sx * p.sk_j_x
+        m -= _sk_tongue(p, xc, p.sk_j_fit, zb)
+        m -= prism_xz(CrossSection([_arrow_down(sx * 37.0, z0 + 5.0)]), yb0 - 0.01, yb0 + 0.5)
+    # one entry pocket for both tongues; the key fills it afterwards
+    hr, k = sk_key_half(p)
+    m -= prism_xy([(-hr - k * (p.sk_key_pocket + 0.01), yb0 - 0.01), (hr + k * (p.sk_key_pocket + 0.01), yb0 - 0.01),
+                   (hr, yb0 + p.sk_key_pocket), (-hr, yb0 + p.sk_key_pocket)], ztop - 0.01, z_entry)
+    return m
+
+
+def sk_key_half(p: P):
+    """Half width of the key's pocket at its floor (the tongues still pass), and how much it widens per mm toward the front."""
+    return p.sk_j_x + p.sk_j_neck + p.sk_j_d + p.sk_j_fit + p.sk_j_entry, p.sk_key_taper / p.sk_key_t
+
+
+def skadis_key(p: P, deeper=0.0):
+    """The Skadis base's lock, in place: a flat block tapped into the entry pocket above the tongues. Its sides taper
+    front to back like the pocket's, so it wedges; at nominal size it stops sk_key_sink below the plate's front
+    face. A slot in its top front edge takes a small screwdriver to lever it out. Prints lying on its rear face."""
+    top, yb0, yb1, zt = sk_geom(p)
+    z0, zb, ztop, z_entry = sk_joint(p)
+    hr, k = sk_key_half(p)
+    yf = yb0 + p.sk_key_sink
+    yr = yf + p.sk_key_t
+    half = lambda y: hr + k * (yb0 + p.sk_key_pocket - y)
+    zk = z_entry - p.sk_key_short
+    m = prism_xy([(-half(yf), yf), (half(yf), yf), (half(yr), yr), (-half(yr), yr)], ztop + 0.02, zk)
+    nw, nd, nh = p.sk_key_notch
+    m -= box(-nw / 2, nw / 2, yf - 1.0, yf + nd, zk - nh, zk + 1.0)
+    return m.translate([0, deeper, 0])
+
+
+def base_skadis(p: P):
+    """The Skadis base assembled: shelf and back plate, for the checks and previews."""
+    return skadis_shelf(p) + skadis_back(p)
+
+
+def sk_screw_z(p: P):
+    """Heights of the two rows of wall-screw holes. The upper row sits just under the sockets, below
+    the heads of the hook clips."""
+    top, yb0, yb1, zt = sk_geom(p)
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    return p.sk_screw_z0, zt - hh - p.sk_head - p.sk_screw_head / 2 - 2.5
+
+
+def sk_front_y(p: P, z):
+    """Front face of the Skadis base's back plate at height z (it thins toward the top)."""
+    top, yb0, yb1, zt = sk_geom(p)
+    yf = yb1 - p.sk_t1
+    za, zb = -p.wall + 6.0, zt - 24.0
+    return yb0 if z <= za else yf if z >= zb else yb0 + (yf - yb0) * (z - za) / (zb - za)
+
+
+def sk_screw_cut(p: P, z, x=0.0):
+    """A wall-screw hole through the back plate at height z: shank, 90 degree countersink, and room
+    in front of it for the head."""
+    top, yb0, yb1, zt = sk_geom(p)
+    y = sk_front_y(p, z + p.sk_screw_head / 2) + p.sk_screw_sink     # deepest point of the face across the head
+    r0, r1 = p.sk_screw_d / 2, p.sk_screw_head / 2
+    cone = _tf(Manifold.cylinder(r1 - r0, r0, r1, 48), [[1, 0, 0, x], [0, 0, -1, y + (r1 - r0)], [0, 1, 0, z]])
+    return cyl_y(p.sk_screw_d, yb0 - 1.0, yb1 + 1.0, x, z) + cone + cyl_y(p.sk_screw_head, yb0 - 1.0, y + 0.01, x, z)
+
+
+def skadis_clip(p: P, x=0.0, grip=True):
+    """Hook clip in place in a socket at X = x. It goes in from the front: the tab and stem pass
+    through the socket and the head stops against the plate. Prints lying on its side. A ramp on the
+    side that prints upward makes the stem wider than the socket next to the head, so the clip is
+    pressed home and stays there; grip=False leaves it off, for the clearance checks."""
+    top, yb0, yb1, zt = sk_geom(p)
+    yf = yb1 - p.sk_t1
+    zs = zt - p.sk_fit                                # top of the stem, just under the socket's ceiling
+    h, st, tb = p.sk_head, p.sk_stem, p.sk_tab
+    yt0 = yb1 + p.sk_board
+    yt1 = yt0 + p.sk_tab_t
+    c = 1.5
+    prof = [(yf - h, zs + h), (yf, zs + h), (yf, zs), (yt1 - c, zs), (yt1, zs - c), (yt1, zs - st - tb + c),
+            (yt1 - c, zs - st - tb), (yt0, zs - st - tb), (yt0, zs - st), (yf, zs - st),
+            (yf, zs - st - tb - h), (yf - h, zs - st - tb - h)]
+    clip = prism_yz(prof, x - p.sk_clip_w / 2, x + p.sk_clip_w / 2)
+    if grip and p.sk_grip > 0:
+        xs = x + p.sk_clip_w / 2
+        clip += prism_xy([(xs - 0.01, yf), (xs + p.sk_grip, yf), (xs - 0.01, yb1)], zs - st + 0.6, zs - 0.6)
+    return clip
+
+
+def skadis_board(p: P, pattern=0, width=320.0, rows=(-2, 6)):
+    """A piece of Skadis board behind a base, for the checks and previews: 5 mm thick with 5 x 15 mm
+    slots. pattern 0 puts the hook row's slots at 0 and +-40 mm, pattern 1 at +-20 mm."""
+    top, yb0, yb1, zt = sk_geom(p)
+    zs0 = zt - p.sk_fit - p.sk_stem                   # the stem rests on the bottom of its slot
+    b = box(-width / 2, width / 2, yb1, yb1 + 5.0, zs0 + rows[0] * 20.0 - 30.0, zs0 + rows[1] * 20.0 + 30.0)
+    cuts = []
+    for r in range(rows[0], rows[1] + 1):
+        off = 20.0 * ((pattern + r) % 2)
+        x = off - 40.0 * round(width / 80.0)
+        while x < width / 2 - 5:
+            if x > -width / 2 + 5:
+                cuts.append(box(x - 2.5, x + 2.5, yb1 - 1, yb1 + 6, zs0 + r * 20.0, zs0 + r * 20.0 + 15.0))
+            x += 40.0
+    return b - union(cuts)
+
+
+def sw_geom(p: P):
+    """Shared positions for the swatch tray as it sits locked on a bay's roof: roof level, front and
+    rear (Y) and half width."""
+    # the tray is as long as fits inside a swatch housing, which is as deep as a sleeve
+    yb = p.inner_d + p.back - p.swh_wall - 1.5 - p.sw_lid_gap - p.sw_lid_t - swh_shift(p)
+    return p.inner_h + p.wall, p.flange_d + p.flange + 0.3, yb, p.foot_x[1]
+
+
+def swh_shift(p: P):
+    """How far forward the tray sits in a swatch housing compared with a tray locked on a roof."""
+    return p.swh_front - (p.flange_d + p.flange + 0.3 - p.sw_lid_gap - p.sw_lid_t)
+
+
+def sw_slots(p: P):
+    """Y of the front face of each slot's leading rib."""
+    R, y0, yb, hw = sw_geom(p)
+    a, b = y0 + p.sw_front, yb - p.sw_front
+    n = int((b - a - p.sw_rib) / p.sw_pitch)
+    return [a + i * p.sw_pitch for i in range(n + 1)]       # n slots lie between n + 1 ribs
+
+
+def swatch_tray(p: P):
+    """Slotted tray for filament sample plates, modelled locked onto a bay's roof. Underneath it has
+    a bay's feet, cut down to the height of the roof's ribs: two runners with the same lugs and the
+    same snap pocket. It locks onto a roof or onto its own Skadis base. Prints as modelled,
+    underside on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    fi, fo = p.foot_x
+    zf = R + p.sw_floor
+    ztop = zf + p.sw_wall_h
+    body = box(-hw, hw, y0, yb, R, ztop)
+    # underside: grooves for the roof's inner ribs, and the lugs that slide under its lips
+    gi = fi - p.channel_clear - p.channel_t - 0.4
+    dy, e = p.detent_y, 0.7
+    relief = [(dy - p.lock_slide - 1.4, R - 0.01), (dy - p.lock_slide - 0.7, R + e), (dy - 2.7, R + e), (dy - 2.0, R - 0.01)]
+    pocket = [(dy - 0.4, R - 0.01), (dy + 0.3, R + e), (dy + 2.7, R + e), (dy + 3.4, R - 0.01)]
+    cuts, lugs = [], []
+    for sx in (-1, 1):
+        a, b = sorted((sx * gi, sx * fi))
+        cuts.append(box(a, b, y0 - 1, yb + 1, R - 1, R + p.channel_h + 0.4))
+        a, b = sorted((sx * fi, sx * fo))
+        for cut in (relief, pocket):
+            cuts.append(prism_yz(cut, a - 0.01, b + 0.01))
+        for yl in p.lock_y:
+            lug = [(-0.01, 0.0), (p.lock_w, 0.0), (p.lock_w, 0.6), (-0.01, p.lock_lug_h)]
+            lugs.append(_tapered(lug, sx * fo, sx, R, yl, p.lock_len, p.lock_w, (-0.01, 0.0)))
+    # the inside, then the ribs back in
+    xi = 30.0 + p.sw_side
+    assert hw - xi >= 2.0, "side walls too thin"
+    cuts.append(box(-xi, xi, y0 + p.sw_front, yb - p.sw_front, zf, ztop + 1))
+    m = union([body] + lugs) - union(cuts)
+    ribs = []
+    c = 0.8                                                   # lead-in at the top of each rib
+    for y in sw_slots(p):
+        prof = [(y, zf - 0.01), (y + p.sw_rib, zf - 0.01), (y + p.sw_rib, ztop - c), (y + p.sw_rib / 2 + 0.2, ztop),
+                (y + p.sw_rib / 2 - 0.2, ztop), (y, ztop - c)]
+        for sx in (-1, 1):
+            a, b = sorted((sx * (xi + 0.01), sx * (xi - p.sw_rib_in)))
+            ribs.append(prism_yz(prof, a, b))
+    m += union(ribs)
+    return m - union(sw_catch(p, 0.15))
+
+
+def sw_catch(p: P, grow=0.0):
+    """The lid's two snap ridges, in place on a closed lid. With `grow` they are the grooves they
+    snap into, in the outside of the tray's long walls."""
+    R, y0, yb, hw = sw_geom(p)
+    zc = R + p.sw_floor + p.sw_wall_h - p.sw_lid_skirt + 2.0
+    c, g = p.sw_lid_catch + grow, p.sw_lid_gap
+    ym = (y0 + yb) / 2
+    out = []
+    for sx in (-1, 1):
+        x = sx * (hw + g)
+        pts = [(x + sx * 0.01, zc - c - grow), (x - sx * c, zc), (x + sx * 0.01, zc + c + grow)]
+        out.append(_xz(pts, ym - p.sw_lid_catch_len / 2 - grow, ym + p.sw_lid_catch_len / 2 + grow))
+    return out
+
+
+def swatch_lid(p: P):
+    """Optional lid for the swatch tray, modelled closed. It rests on top of the walls, a skirt comes
+    down outside them, and a ridge inside each long side snaps into a groove in the wall. Prints
+    upside down, its top on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    g, t = p.sw_lid_gap, p.sw_lid_t
+    ztop = R + p.sw_floor + p.sw_wall_h
+    zl = R + p.sw_floor + p.sw_plate_h + 1.0                  # underside of the lid's top, 1 mm over the plates
+    m = box(-hw - g - t, hw + g + t, y0 - g - t, yb + g + t, ztop - p.sw_lid_skirt, zl + t)
+    m -= box(-hw - g, hw + g, y0 - g, yb + g, ztop - p.sw_lid_skirt - 1, ztop)
+    m -= box(-hw + 1.2, hw - 1.2, y0 + 1.2, yb - 1.2, ztop - 0.01, zl)
+    return m + union(sw_catch(p))
+
+
+def swh_geom(p: P):
+    """Shared positions for the swatch housing standing on a roof at the tray's roof level: half
+    width of its body, underside of the body, level of its inside floor, level of its roof (where
+    a bay's feet stand), and how far forward the tray sits inside it compared with a tray locked
+    on that roof."""
+    R, y0, yb, hw = sw_geom(p)
+    half = p.inner_w / 2 + p.wall                            # a sleeve's body; the flange stands out from it
+    zb = R + p.foot_h
+    zi = zb + p.swh_wall
+    lid_top = p.sw_floor + p.sw_plate_h + 1.0 + p.sw_lid_t
+    zt = zi + lid_top + p.swh_head + p.swh_wall
+    return half, zb, zi, zt, swh_shift(p)
+
+
+def swatch_housing(p: P):
+    """Open-fronted housing for the swatch tray: a low sleeve, as wide and as deep as a bay's, with
+    the same flange round its mouth, the same feet below and the same roof on top. It locks onto
+    whatever a bay locks onto and a bay locks onto it. The tray, with or without its lid, slides in
+    from the front on its flat underside and snaps over a bump in the floor. Prints standing on its
+    back, mouth up, like a sleeve, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    half, zb, zi, zt, shift = swh_geom(p)
+    fi, fo = p.foot_x
+    w, f = p.swh_wall, p.flange
+    y_end = p.inner_d + p.back
+    cw = fo + p.lock_w + p.swh_side                           # half width of the inside
+    parts = [box(-half, half, 0.0, y_end, zb, zt), box(-half - f, half + f, 0.0, p.flange_d, zb - f, zt + f)]
+    # 45 degree chamfer behind the flange, as on a sleeve
+    parts.append(Manifold.batch_hull([box(-half - f, half + f, p.flange_d - 0.01, p.flange_d, zb - f, zt + f),
+                                      box(-half, half, p.flange_d + f - 0.01, p.flange_d + f, zb, zt)]))
+    # a bay's feet
+    toe = y0 - p.foot_front
+    foot_poly = [(p.foot_front, zb), (p.foot_front, R + toe), (y0, R), (y_end, R), (y_end, zb)]
+    dy, e = p.detent_y, 0.7
+    relief = [(dy - p.lock_slide - 1.4, R - 0.01), (dy - p.lock_slide - 0.7, R + e), (dy - 2.7, R + e), (dy - 2.0, R - 0.01)]
+    pocket = [(dy - 0.4, R - 0.01), (dy + 0.3, R + e), (dy + 2.7, R + e), (dy + 3.4, R - 0.01)]
+    cuts = []
+    for sx in (-1, 1):
+        a, b = sorted((sx * fi, sx * fo))
+        parts.append(prism_yz(foot_poly, a, b))
+        for cut in (relief, pocket):
+            cuts.append(prism_yz(cut, a - 0.01, b + 0.01))
+        cuts.append(box(a + p.foot_web, b - p.foot_web, y0 + 1.0, y_end + 1, R + p.foot_sole, zb))
+        for yl in p.lock_y:
+            lug = [(-0.01, 0.0), (p.lock_w, 0.0), (p.lock_w, 0.6), (-0.01, p.lock_lug_h)]
+            parts.append(_tapered(lug, sx * fo, sx, R, yl, p.lock_len, p.lock_w, (-0.01, 0.0)))
+    parts += seat(p, zt, y0 + 0.2, y_end)
+    cuts.append(box(-cw, cw, -1.0, y_end - w, zi, zt - w))
+    nw, nd = p.swh_notch
+    cuts.append(Manifold.cylinder(zt - zb + 2 * f + 2, nw / 2, nw / 2, 64).scale([1, nd / (nw / 2), 1]).translate([0, 0, zb - f - 1]))
+    m = union(parts) - union(cuts)
+    # bumps the tray's own snap pockets drop over when it is home
+    td = dy + shift
+    bump = [(td, zi - 0.01), (td + p.bump_h, zi + p.bump_h), (td + 3.0 - p.bump_h, zi + p.bump_h), (td + 3.0, zi - 0.01)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * (fi + 0.5), sx * (fo - 0.5)))
+        m += prism_yz(bump, a, b)
+    return m
+
+
+
+def swb_geom(p: P):
+    """Shared positions for the swatch tray's Skadis base, in the tray's coordinates: half width,
+    front and rear faces of its back plate, the bottom of its sockets, socket height."""
+    R, y0, yb, hw = sw_geom(p)
+    half = p.swb_plate_half                                   # the cheeks stand outside the hooks at +-40
+    assert half - p.swb_cheek >= max(p.sk_x) + p.sk_clip_w / 2 + 0.7
+    # the tray is set down lock_slide behind its place, in front of the heads of the hook clips
+    yf = yb + p.lock_slide + p.sk_head + 1.0 + p.sw_lid_gap + p.sw_lid_t
+    hh = p.sk_stem + p.sk_tab + 2 * p.sk_fit
+    return half, yf, yf + p.sk_t1, R + p.swb_sock_z, hh
+
+
+def swatch_base(p: P):
+    """A small shelf for the swatch tray that hangs on a Skadis board or screws to a wall. The tray
+    locks onto it as onto a bay's roof. A low back plate stands against the board behind the tray,
+    with the same five hook sockets as the bay's Skadis base, so it hangs on either row of slots:
+    three hooks at 0 and +-40 mm, or two at +-20. Two cheeks beside the tray carry the shelf back to the plate.
+    Prints as modelled, underside on the bed, without supports."""
+    R, y0, yb, hw = sw_geom(p)
+    half, yf, yr, zs, hh = swb_geom(p)
+    z0 = R - p.base_t
+    f = p.flange
+    front = -6.0
+    ztop = zs + hh + p.sk_head + 2.5
+    parts = []
+    rail = p.foot_x[0] - p.channel_clear - p.channel_t - 3.0
+    stop = [(0.0, R - 0.01), (0.0, R + f), (p.flange_d, R + f), (p.flange_d + f, R - 0.01)]
+    cheek = [(yf - p.swb_cheek_len, R - 0.01), (yf + 0.01, R - 0.01), (yf + 0.01, ztop), (yf - 6.0, ztop)]
+    for sx in (-1, 1):
+        a, b = sorted((sx * rail, sx * half))
+        parts.append(box(a, b, front, yf + 0.01, z0, R))
+        parts.append(prism_yz(stop, a, b))                    # stands in for the flange of a bay
+        a, b = sorted((sx * (half - p.swb_cheek), sx * half))
+        parts.append(prism_yz(cheek, a, b))
+    for y in (front + 9.0, 75.0, 150.0, yf - 9.0):
+        parts.append(box(-half, half, y - 9.0, y + 9.0, z0, R))
+    parts += seat(p, R, y0 + 0.2, yb)
+    parts.append(box(-p.swb_plate_half, p.swb_plate_half, yf, yr, z0, ztop))
+    m = union(parts)
+    hwk = p.sk_clip_w / 2 + p.sk_fit
+    for x in p.sk_x:
+        m -= box(x - hwk, x + hwk, yf - 1.0, yr + 1.0, zs, zs + hh)
+    # two wall screws, outside the sockets
+    r0, r1 = p.sk_screw_d / 2, p.sk_screw_head / 2
+    for sx in (-1, 1):
+        x, z, y = sx * p.swb_screw_x, zs + hh / 2, yf + p.sk_screw_sink
+        m -= cyl_y(p.sk_screw_d, yf - 1.0, yr + 1.0, x, z)
+        m -= _tf(Manifold.cylinder(r1 - r0, r0, r1, 48), [[1, 0, 0, x], [0, 0, -1, y + (r1 - r0)], [0, 1, 0, z]])
+        m -= cyl_y(p.sk_screw_head, yf - 1.0, y + 0.01, x, z)
+    return m
+
+
+def swatch_clip(p: P, x, grip=False):
+    """A Skadis hook clip in one of the swatch base's sockets."""
+    top, yb0, yb1, zt = sk_geom(p)
+    half, yf, yr, zs, hh = swb_geom(p)
+    return skadis_clip(p, x, grip).translate([0, yr - yb1, zs + hh - zt])
+
+
+def swatch_board(p: P, pattern=0):
+    """A piece of Skadis board behind the swatch base, placed so that the sockets meet a row of
+    slots. pattern 0 puts that row's slots at 0 and +-40 mm, pattern 1 at +-20 mm."""
+    top, yb0, yb1, zt = sk_geom(p)
+    half, yf, yr, zs, hh = swb_geom(p)
+    return skadis_board(p, pattern, 200.0, (-3, 3)).translate([0, yr - yb1, zs + hh - zt])
+
+
+
 def mag_z(p: P):
-    # lowest position that keeps a 0.5 mm wall between the pocket and the gasket groove
-    return p.inner_h + p.gasket_offset + p.groove_w / 2 + 0.5 + p.mag_d / 2
+    # magnet centre: mag_wall above the bottom of the sleeve's tab, and the same below the top of the door's stop
+    return p.inner_h - p.mag_tab_h + p.mag_wall + p.mag_d / 2
+
+
+def mag_tabs(p: P):
+    """Two tabs hanging from the roof inside the mouth, each with a magnet pocket in the face that
+    looks out at the door. That face is the stop the closed door lands on. The back of each tab
+    slopes at lug_slope_deg, so it prints mouth-up without supports."""
+    H = p.inner_h
+    y0 = p.mag_y + p.mag_hair
+    run = math.tan(math.radians(p.lug_slope_deg))
+    poly = [(y0, H + 0.01), (y0, H - p.mag_tab_h), (y0 + p.mag_tab_t, H - p.mag_tab_h),
+            (y0 + p.mag_tab_t + p.mag_tab_h * run, H + 0.01)]
+    return [prism_yz(poly, sx * p.mag_x - p.mag_tab_w / 2, sx * p.mag_x + p.mag_tab_w / 2) for sx in (-1, 1)]
 
 
 # ------------------------------------------------------------------ door
@@ -591,9 +1143,6 @@ def door(p: P):
     outline = rrect(-half, half, plate_bottom, top, p.r_in + p.land)
     for x0, x1 in p.door_tabs:            # hinge knuckles with the stop heel below
         outline += CrossSection.square([x1 - x0, plate_bottom + 1 - p.heel_bottom]).translate([x0, p.heel_bottom])
-    for sx in (-1, 1):                    # magnet ears
-        outline += CrossSection.square([p.mag_ear_w, p.mag_ear_h + 1]).translate(
-            [sx * p.mag_x - p.mag_ear_w / 2, top - 1])
     d = prism_xz(outline, yo, yi)
     # Inside the edge band the door is a thin panel. A thick slab curls off the bed as its upper
     # layers shrink; a thin one bends with the bed and stays stuck, and the ribs added below make
@@ -683,10 +1232,19 @@ def door(p: P):
         d += prism_yz([(yp - 0.01, pz - 6.0), (py + 1.5, pz - 6.0), (py + 4.0, pz - 3.5), (py + 4.0, pz + 3.5),
                        (py + 1.5, pz + 6.0), (yp - 0.01, pz + 6.0)], a, b)
         d -= cyl_x(p.door_pin_press, a - 0.1, b + 0.1, py, pz)
-    # pin hole and magnet pockets
-    d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    # Magnets, in the top of the spool stop. Each sits in a flat face that looks into the bay and
+    # meets one of the sleeve's roof tabs. The stop's sloping top is filled in up to that face and
+    # cut away beyond it, down to the level of the stop's crest, so the door swings clear of the tab.
+    assert p.mag_y - p.mag_depth >= cav_back + 1.5, "magnet pocket too close to the finger pull"
+    assert mag_z(p) + p.mag_d / 2 + 0.8 <= pz1 + 0.01, "magnet pocket too close to the top of the stop"
+    hw = p.mag_tab_w / 2 + p.mag_notch_clear
     for sx in (-1, 1):
-        d -= cyl_y(p.mag_d, yi - p.mag_depth, yi + 1, sx * p.mag_x, mag_z(p))
+        x0, x1 = sx * p.mag_x - hw, sx * p.mag_x + hw
+        d += box(x0, x1, yp + p.stop_h - 0.5, p.mag_y, z_top, pz1)
+        d -= box(x0, x1, p.mag_y, yp + p.stop_rise + 5.0, z_top + p.stop_flat + 0.2, H + 5.0)
+        d -= cyl_y(p.mag_d, p.mag_y - p.mag_depth, p.mag_y + 1, sx * p.mag_x, mag_z(p))
+    d -= cyl_x(p.pin_hole, -80, 80, p.hinge_y, p.hinge_z)
+    d -= pin_leads(p, p.door_tabs, p.hinge_y, p.hinge_z)
     return d
 
 
@@ -732,17 +1290,24 @@ def arm(p: P, a, b, side=1):
     pts += [(y0 + r * math.cos(t), z0 + r * math.sin(t)) for t in np.linspace(ang + math.pi / 2, ang + 3 * math.pi / 2, 19)]
     x0, x1 = sorted((side * p.arm_x0, side * p.arm_x1))
     m = prism_yz(pts, x0, x1)
+    # Both ends are open hooks: a mouth runs from the hole out through the arm's lower edge, so the
+    # arm lifts off its two pins. The wedge comes out for refilling, and a broken arm can be swapped
+    # without touching the pins (which are glued into the door). With the door open the arms carry
+    # its weight and the spool's, pulling along their length. A hook opens under that pull, because
+    # the load has to go round the hole through the strip above it, so that strip is made taller at
+    # both ends: a little at the wedge, much more at the door, where the arm is only 1 mm thick.
+    # The straps are on the upper edge, which faces away from the door all through the swing.
+    dy, dz = math.sin(ang), -math.cos(ang)            # square to the arm, towards its lower edge
+    for (yc, zc), sgn, hs in ((b, 1.0, p.hook_strap), (a, -1.0, p.door_hook_strap)):
+        strap = [(-12.0 - hs, -r + 0.01), (-9.0, -r - hs), (1.5, -r - hs), (r - 0.2, -1.5), (r - 0.2, 0.0), (-12.0 - hs, 0.0)]
+        pts2 = [(yc + sgn * math.cos(ang) * u + dy * v, zc + sgn * math.sin(ang) * u + dz * v) for u, v in strap]
+        m += prism_yz(pts2 if sgn > 0 else pts2[::-1], x0, x1)
     for y, z in (a, b):
         m -= cyl_x(p.arm_hole, x0 - 1, x1 + 1, y, z)
     # the door end is thinner on its inboard face, to pass between the side rib and the door's pivot tab
     ring = [(y0 + p.arm_end_r * math.cos(t), z0 + p.arm_end_r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 49)[:-1]]
     c0, c1 = sorted((side * (p.arm_x0 - 0.5), side * (p.arm_x1 - p.arm_end_t)))
     m -= prism_yz(ring, c0, c1)
-    # Both ends are open hooks: a mouth runs from the hole out through the arm's lower edge, so the
-    # arm lifts off its two pins. The wedge comes out for refilling, and a broken arm can be swapped
-    # without touching the pins (which may be glued into the door). Push and pull act along the arm,
-    # across the mouths, so they cannot unhook it.
-    dy, dz = math.sin(ang), -math.cos(ang)            # square to the arm, towards its lower edge
     n = p.arm_neck / 2
     far = r + 1.0
     for (yc, zc), sgn in ((b, 1.0), (a, -1.0)):       # sgn: +1 at the wedge end, -1 at the door end
@@ -762,6 +1327,18 @@ def arm(p: P, a, b, side=1):
         u1 = -(p.arm_hole / 2 + p.hook_finger)
         m -= prism_yz(local([(u1 - p.hook_slit, -2.5), (u1, -2.5), (u1, far), (u1 - p.hook_slit, far)]), x0 - 1, x1 + 1)
     return m
+
+
+def wedge_stops(p: P):
+    """Bumps on the side walls that stop the wedge when the door is open. Their rear face is the
+    45 degree plane Z = Y - k - 1, parallel to the wedge's own face and 1 mm under it, so it prints
+    mouth-up without supports and presses the wedge down onto the floor as well as back."""
+    _, k = wedge_profile(p)
+    kf = k + yoke_at(p, p.open_stop_deg)[2] + 1.0
+    z0, z1 = p.stop_z
+    tri = [(kf + z0, z0), (kf + z1, z1), (kf + z0, z1)]
+    xw = p.inner_w / 2
+    return [prism_yz(tri, *sorted((sx * (xw - p.stop_w), sx * (xw + 0.01)))) for sx in (-1, 1)]
 
 
 def wedge_profile(p: P):
@@ -806,6 +1383,15 @@ def wedge(p: P):
         if sx < 0:
             pts = pts[::-1]
         m += prism_xz(CrossSection([pts]), k + 17.0 + 1.0, back)
+        # nose: the front of the skid runs forward and up to a face on the plane Z = Y - k - 1, which
+        # is what lands on the sleeve's stop bumps when the door is open
+        nose = [(bx - 0.01, zf), (xo, zf + xo - bx), (xo, p.skid_nose_z), (bx - 0.01, p.skid_nose_z)]
+        nose = [(sx * x, z) for x, z in nose]
+        if sx < 0:
+            nose = nose[::-1]
+        a, b = sorted((sx * (bx - 0.02), sx * (xo + 0.01)))
+        under = prism_yz([(k + 1.0, 0.0), (k + 1.0 + p.skid_nose_z + 1.0, p.skid_nose_z + 1.0), (k + 40.0, p.skid_nose_z + 1.0), (k + 40.0, 0.0)], a, b)
+        m += prism_xz(CrossSection([nose]), k + 1.0, k + 30.0) ^ under
         # keeper: a wall standing on the skid outboard of the arm, so the arm's hook sits in a slot
         # and cannot slide off the end of the pin. The pin goes in from outside, through the keeper,
         # across the slot and into the boss, so it is held at both ends. The slot is open at the top:
@@ -1048,10 +1634,12 @@ def size(mf):
     return tuple(round(b[i + 3] - b[i], 1) for i in range(3))
 
 
-def plate(columns, path, gap=8.0, bed=256.0):
+def plate(columns, path, gap=8.0, bed=256.0, inside=()):
     """Lay parts out on one plate and save as 3MF. `columns` is a list of columns, left to right;
     each column is a list of (name, part) stacked front to back. The layout is centred on a
-    square bed of side `bed` whose origin is its front left corner, as Bambu Studio expects."""
+    square bed of side `bed` whose origin is its front left corner, as Bambu Studio expects.
+    `inside` is a list of (name, part, column) or (name, part, column, dy): small flat parts placed
+    at the centre of that column, dy further back, for a column that is an open ring or frame."""
     import trimesh
     scene = trimesh.Scene()
     widths = [max(m.bounding_box()[3] - m.bounding_box()[0] for _, m in col) for col in columns]
@@ -1069,6 +1657,13 @@ def plate(columns, path, gap=8.0, bed=256.0):
             scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
                                                np.asarray(mesh.tri_verts), process=False), geom_name=name)
             y += (b[4] - b[1]) + gap
+        for name, mf, ci, *off in inside:
+            if columns[ci] is col:
+                b = mf.bounding_box()
+                placed = mf.translate([x + w / 2 - (b[0] + b[3]) / 2, bed / 2 - (b[1] + b[4]) / 2 + (off[0] if off else 0.0), -b[2]])
+                mesh = placed.to_mesh()
+                scene.add_geometry(trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3],
+                                                   np.asarray(mesh.tri_verts), process=False), geom_name=name)
         x += w + gap
     path.parent.mkdir(parents=True, exist_ok=True)
     scene.export(path)
@@ -1101,7 +1696,6 @@ if __name__ == "__main__":
     # lid-catch test: just the top 7 mm of the wedge, to try the lid's toe and click before printing a whole wedge
     cut = p.wedge_h - 7.0
     test["test-wedge-top"] = (wedge(p) ^ box(-60, 60, 0, p.inner_d, cut, p.wedge_h + 2)).translate([0, 0, -cut])
-    test["hygrometer-seal-tpu"] = hygro_seal(p)
     # sample pocket test: the patch of door round the pocket, 3 mm thick, to try a sample plate's fit
     # and click without printing a door
     yo = -(p.door_gap + p.door_t)
@@ -1111,12 +1705,18 @@ if __name__ == "__main__":
         save_stl(mf, root / "test-fit" / f"{name}.stl")
     plate([[("test-sample-pocket", test["test-sample-pocket"])]], root / "test-fit" / "test-sample-pocket-plate.3mf")
     print("sample pocket test piece:", size(test["test-sample-pocket"]), "mm")
-    plate([[("hygrometer-seal-tpu", test["hygrometer-seal-tpu"])]], root / "test-fit" / "test-hygrometer-seal-tpu-plate.3mf")
-    print("hygrometer seal:", size(test["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
-          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     plate([[("test-wedge-top", test["test-wedge-top"]), ("wedge-lid", to_print_lid(p, wedge_lid(p)))]],
           root / "test-fit" / "test-lid-catch-plate.3mf", 10.0)
-    plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0)
+    # the test plate also carries a filament sample plate, lying in the middle of the open ring.
+    # It is the customizer script's default plate, built by cad/build_sample_plate.py.
+    import trimesh
+    from manifold3d import Mesh
+    tm = trimesh.load(root / "bay" / "filament-sample-plate.stl", process=True)
+    label = Manifold(Mesh(vert_properties=np.asarray(tm.vertices, dtype=np.float32),
+                          tri_verts=np.asarray(tm.faces, dtype=np.uint32)))
+    assert label.status().name == "NoError" and label.volume() > 0
+    plate([[(n, test[n])] for n in ("test-sleeve-mouth", "test-door")], root / "test-fit" / "test-fit-petg-plate.3mf", 10.0,
+          inside=[("filament-sample-plate", label, 0)])
 
     # --- full bay
     bay = {
@@ -1130,8 +1730,19 @@ if __name__ == "__main__":
     }
     bay["roof-bin"] = to_print_bin(p, roof_bin(p))
     bay["roof-bin-lid"] = to_print_bin_lid(p, bin_lid(p))
+    bay["hygrometer-seal-tpu"] = hygro_seal(p)
     bay["base-freestanding"] = base(p, p.base_reach)
     bay["base-fixed"] = base(p)
+    top_, yb0_, yb1_, _ = sk_geom(p)
+    bay["base-skadis-shelf"] = skadis_shelf(p)
+    bay["base-skadis-back"] = to_print_sleeve(skadis_back(p), yb1_)     # lying on its rear face, front up
+    bay["base-skadis-key"] = to_print_sleeve(skadis_key(p), yb0_ + p.sk_key_sink + p.sk_key_t)
+    bay["skadis-clip"] = _tf(skadis_clip(p), [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]])    # on its side
+    R, sy0, syb, shw = sw_geom(p)
+    bay["swatch-tray"] = swatch_tray(p).translate([0, -sy0, -R])
+    bay["swatch-base"] = swatch_base(p).translate([0, 0, -R + p.base_t])
+    bay["swatch-housing"] = to_print_sleeve(swatch_housing(p), y_end)
+    bay["swatch-lid"] = _tf(swatch_lid(p), [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0]])       # top on the bed
     for name, mf in bay.items():
         save_stl(mf, root / "bay" / f"{name}.stl")
         print(f"{name}: {size(mf)} mm, solid volume {mf.volume() / 1000:.1f} cm3, status {mf.status()}")
@@ -1142,7 +1753,11 @@ if __name__ == "__main__":
         [[("yoke-arm-right", bay["yoke-arm-right"])], [("yoke-arm-left", bay["yoke-arm-left"])],
          [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])]],
         root / "bay" / "plate-4-yoke-and-wedge.3mf"))
-    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])]], root / "bay" / "plate-5-gasket-tpu.3mf"))
+    # both TPU parts on one plate: the door gasket and the seal ring for the hygrometer
+    print("plate 5 footprint", plate([[("gasket-tpu", bay["gasket-tpu"])], [("hygrometer-seal-tpu", bay["hygrometer-seal-tpu"])]],
+                                     root / "bay" / "plate-5-gasket-tpu.3mf"))
+    print("hygrometer seal:", size(bay["hygrometer-seal-tpu"]), "mm; sleeve outer diameter %.2f in a %.1f bore"
+          % (p.hygro_body_d - p.hseal_grip + 2 * p.hseal_wall, p.hygro_bore))
     print("plate 7 footprint", plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])]], root / "bay" / "plate-7-roof-bin.3mf"))
     prof, k = bin_profile(p)
     w = p.wedge_wall
@@ -1153,4 +1768,32 @@ if __name__ == "__main__":
     print("plate 3 footprint", plate([[("base-freestanding", bay["base-freestanding"])]],
                                      root / "bay" / "plate-3-base-freestanding.3mf"))
     plate([[("base-fixed", bay["base-fixed"])]], root / "bay" / "plate-3-base-fixed.3mf")
+    print("Skadis base plate footprint", plate(
+        [[(f"skadis-clip-{i + 1}", bay["skadis-clip"]) for i in range(4)] + [("base-skadis-back", bay["base-skadis-back"])],
+         [("base-skadis-shelf", bay["base-skadis-shelf"])]],
+        root / "bay" / "plate-3-base-skadis.3mf", inside=[("base-skadis-key", bay["base-skadis-key"], 0, -68.0)]))
+    # combined plates, for fewer print starts: the door beside each base (PETG), and the roof bin
+    # beside the arms and wedge (PLA). The single plates above stay, for printing one part again.
+    # The Skadis base has no combined plate: its shelf, back plate and clips fill a plate of their own.
+    for kind in ("freestanding", "fixed"):
+        fp = plate([[("door", bay["door"])], [(f"base-{kind}", bay[f"base-{kind}"])]],
+                   root / "bay" / f"combo-door-and-base-{kind}.3mf")
+        assert fp[0] <= 240 and fp[1] <= 250, (kind, fp)
+        print(f"combined door and {kind} base footprint", fp)
+    # the long arms go on the right, away from the purge corner
+    fp = plate([[("roof-bin", bay["roof-bin"]), ("roof-bin-lid", bay["roof-bin-lid"])],
+                [("wedge", bay["wedge"]), ("wedge-lid", bay["wedge-lid"])],
+                [("yoke-arm-left", bay["yoke-arm-left"])], [("yoke-arm-right", bay["yoke-arm-right"])]],
+               root / "bay" / "combo-yoke-wedge-and-roof-bin.3mf")
+    assert fp[0] <= 240 and fp[1] <= 250, fp
+    print("combined arms, wedge and roof bin footprint", fp)
+    fp = plate([[("swatch-lid", bay["swatch-lid"])], [("swatch-tray", bay["swatch-tray"])]], root / "bay" / "plate-8-swatch-tray.3mf")
+    print("plate 8 footprint", fp, "; slots:", len(sw_slots(p)) - 1)
+    # the base is a frame: its two hook clips lie in one of its openings
+    fp = plate([[("swatch-base", bay["swatch-base"])]], root / "bay" / "plate-10-swatch-base.3mf",
+               inside=[("skadis-clip-1", bay["skadis-clip"], 0, -17.2), ("skadis-clip-2", bay["skadis-clip"], 0, 8.2),
+                       ("skadis-clip-3", bay["skadis-clip"], 0, 62.0)])
+    assert fp[1] <= 250, fp
+    print("plate 10 footprint", fp)
+    print("plate 9 footprint", plate([[("swatch-housing", bay["swatch-housing"])]], root / "bay" / "plate-9-swatch-housing.3mf"))
     print(f"row pitch {p.pitch_z:.1f} mm, column pitch {p.pitch_x:.1f} mm, arm pin-to-pin {p.arm_len:.1f} mm")
