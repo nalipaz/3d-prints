@@ -4,6 +4,12 @@
 // wrap dispenser, whose own end holders are too small for that roll's wide core.
 // Curved spring arms press outward against the inside of the cardboard core.
 // Modeled in print orientation: flange on the bed, hub pointing up. No supports needed.
+// It also makes rod stops: blocks that fill the box's rod channel so the rod cannot roll forward
+// when the dispenser hangs on a wall.
+
+/* [Part] */
+// What to make. Rod stops are optional: they fill the box's rod channel so the rod stays put when the dispenser hangs on a wall.
+part = "holders"; // [holders:Roll holders, stops:Rod stops]
 
 /* [Roll] */
 // Inside diameter of the cardboard core (mm). Kirkland cling wrap measured 35.28.
@@ -48,6 +54,22 @@ total_length = 28.36; // [15:0.01:50]
 /* [Plate] */
 // How many holders to make. The dispenser takes two, one for each end of the roll.
 copies = 2; // [1:1:4]
+
+/* [Rod stop] */
+// Depth of the channel in the box end that the rod sits in, from the box's top edge to the bottom of the channel (mm). Jonakee measured 35.82.
+channel_depth = 35.82; // [12:0.01:80]
+// Depth of the notch in the lid that closes over the channel (mm). Jonakee measured 9.76. 0 if the lid has none.
+lid_notch_depth = 9.76; // [0:0.01:30]
+// Width of the channel (mm). It has to be wider than the rod.
+channel_width = 10.4; // [6.2:0.05:20]
+// Thickness of the stop, along the rod (mm). Match how far the channel is cut into the wall.
+stop_thickness = 8; // [3:0.5:20]
+// How far each sprung side is pressed in by the channel (mm). More holds the stop harder.
+stop_squeeze = 0.4; // [0:0.1:1]
+// Room left for the rod along the channel (mm)
+stop_play = 0.3; // [0:0.05:1.5]
+// How many stops to make. The box has a channel at each end.
+stop_copies = 2; // [1:1:4]
 
 /* [Color] */
 // Preview color
@@ -157,16 +179,77 @@ module holder() {
     if (rod_grip > 0) rod_grip_sleeve();
 }
 
+// ---- Rod stop ----
+// Lies flat on the bed. The curved end sits against the rod, the two bowed sides press on the
+// channel walls, and the narrow tip reaches into the lid's notch so the closed lid holds it in.
+stop_body_w = channel_width - 0.3;
+stop_body_l = channel_depth - rod_diameter - stop_play;   // from the rod to the box's top edge
+stop_tip_w = stop_body_w - 0.6;
+stop_wall = 1.1;
+stop_end = 3;                                             // solid length at each end of the sprung part
+stop_horn = min(2, rod_diameter / 5);                     // how far the curved end wraps the rod
+stop_fits = channel_width >= rod_diameter + 0.1 && stop_body_l >= 2 * stop_end + 8;
+
+module stop_side_2d(sx) {
+    steps = 32;
+    y0 = stop_end - 1;
+    y1 = stop_body_l - stop_end + 1;
+    bulge = channel_width / 2 + stop_squeeze - stop_body_w / 2;
+    function p(t) = [sx * (stop_body_w / 2 - stop_wall / 2 + bulge * 4 * t * (1 - t)), y0 + (y1 - y0) * t];
+    for (i = [0 : steps - 1])
+        hull() {
+            translate(p(i / steps)) circle(d = stop_wall, $fn = 16);
+            translate(p((i + 1) / steps)) circle(d = stop_wall, $fn = 16);
+        }
+}
+
+module stop_2d() {
+    // end against the rod, curved to the rod
+    difference() {
+        translate([-stop_body_w / 2, -stop_horn]) square([stop_body_w, stop_end + stop_horn]);
+        translate([0, -rod_diameter / 2 - 0.05]) circle(d = rod_diameter + 0.1);
+    }
+    // end at the box's top edge
+    translate([-stop_body_w / 2, stop_body_l - stop_end]) square([stop_body_w, stop_end]);
+    for (sx = [-1, 1]) stop_side_2d(sx);
+    // tip that goes into the lid's notch, with tapered corners so the lid closes over it
+    if (lid_notch_depth > 0) {
+        c = min(1.5, lid_notch_depth / 3);
+        translate([0, stop_body_l - eps])
+            polygon([[-stop_tip_w / 2, 0], [stop_tip_w / 2, 0], [stop_tip_w / 2, lid_notch_depth - c],
+                     [stop_tip_w / 2 - c, lid_notch_depth], [-stop_tip_w / 2 + c, lid_notch_depth], [-stop_tip_w / 2, lid_notch_depth - c]]);
+    }
+}
+
+module rod_stop() {
+    linear_extrude(stop_thickness) stop_2d();
+}
+
+module message(a, b) {
+    color("red") linear_extrude(1) {
+        text(a, size = 6, halign = "center", valign = "bottom");
+        translate([0, -4]) text(b, size = 6, halign = "center", valign = "top");
+    }
+}
+
 pitch = 2 * ring_out + 4;
-if (fits)
+if (part == "stops") {
+    stop_pitch = channel_width + 2 * stop_squeeze + 6;
+    if (stop_fits)
+        color(holder_color)
+            for (i = [0 : stop_copies - 1])
+                translate([(i - (stop_copies - 1) / 2) * stop_pitch, -(stop_body_l + lid_notch_depth) / 2, 0]) rod_stop();
+    else {
+        echo("Channel too small for a rod stop.");
+        message("Channel too small for a stop", str("Width over ", rod_diameter + 0.1, ", depth over ", rod_diameter + stop_play + 2 * stop_end + 8, " mm"));
+    }
+}
+else if (fits)
     color(holder_color)
         for (i = [0 : copies - 1]) translate([(i - (copies - 1) / 2) * pitch, 0, 0]) holder();
 else {
     // The core is too small to fit a hub and arms around this rod. Show that instead of a broken part.
     need = ceil(10 * (2 * (hub_in_min / 2 + hub_wall + arm_room - squeeze))) / 10;
     echo(str("Core too small for this rod. Smallest core at these settings: ", need, " mm."));
-    color("red") linear_extrude(1) {
-        text("Core too small for this rod", size = 6, halign = "center", valign = "bottom");
-        translate([0, -4]) text(str("Smallest core: ", need, " mm"), size = 6, halign = "center", valign = "top");
-    }
+    message("Core too small for this rod", str("Smallest core: ", need, " mm"));
 }

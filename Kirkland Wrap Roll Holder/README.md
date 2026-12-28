@@ -7,11 +7,12 @@ MakerWorld: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
-- `out/previews/` renders, and `how-it-works.png`, a drawing of the roll and holders in the box
+- `out/rod-stop.3mf`, `out/rod-stop.stl` a pair of rod stops, made by the same script with `part` set to "Rod stops"
+- `out/previews/` renders, `rod-stop.png` among them, and `how-it-works.png`, a drawing of the roll and holders in the box
 - `pictures/` photos of the printed holders in the dispenser, and the two MakerWorld covers cut from one of them
 - `cad/how-it-works.svg` the source of that drawing. To make the picture, open it in Chrome at 1664 x 1248 and take a screenshot.
 - `makerworld-listing.md` the text of the MakerWorld listing
-- `cad/build_3mf.py` rebuilds the `.3mf` and `.stl` from the `.scad` (needs OpenSCAD)
+- `cad/build_3mf.py` rebuilds every `.3mf` and `.stl` in `out/` from the `.scad` (needs OpenSCAD)
 - `cad/project_settings.config` the print settings the build puts in the `.3mf`
 
 ![A printed holder on the rod, pushed into the end of the roll](pictures/cover-4x3.jpeg)
@@ -25,6 +26,21 @@ The arms are spirals in the flat plane, so each layer runs the full length of an
 Inside the hub a split sleeve grips the rod. The hole at the flange end is 10.3 mm, a sliding fit on the 10 mm rod. The sleeve narrows to 9.4 mm at its top, 12 mm further in, so its four fingers spring open by 0.3 mm each when the rod goes through. Push the rod in from the flange side. `out/previews/section.png` shows the sleeve in a cutaway.
 
 Print it in PETG. The arms stay squeezed for as long as a roll is on, and PLA relaxes under a steady load.
+
+## Rod stop
+
+The rod rests in a channel cut into each end of the box, open toward the lid. With the box flat on a counter the rod sits at the bottom of the channel. Hung on a wall, the channel points forward and the rod can roll along it toward the lid. A rod stop fills the channel between the rod and the lid. It is optional and the holders work without it.
+
+The stop lies flat when printed. One end is curved to the rod, two bowed sides press on the channel walls, and a narrower tip reaches into the notch in the lid, so the closed lid keeps the stop in. Its length is the channel depth less the rod, plus the lid notch, less 0.3 mm of play: 35.28 mm at the defaults.
+
+| | |
+|---|---|
+| Channel depth, box top edge to channel bottom | 35.82 mm, measured |
+| Lid notch depth | 9.76 mm, measured |
+| Channel width | 10.4 mm, an estimate, not measured. The sprung sides are 11.2 mm across when relaxed and the solid ends are 10.1 mm. |
+| How far the channel is cut into the wall | not measured. The stop is 8 mm thick, an estimate. |
+
+Not printed yet. Slicing `out/rod-stop.3mf` with Bambu Studio 2.9.2 gives 17 min 19 s and 2.59 g for the pair, no supports.
 
 ## Measurements
 

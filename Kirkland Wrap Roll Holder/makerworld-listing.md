@@ -6,6 +6,8 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
+The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. The stop has not been printed, and its width and thickness are estimates.
+
 ## Title (48 characters, limit is 50)
 
 Parametric Wrap Roll Holder for Any Core and Rod
@@ -48,6 +50,10 @@ A thick rod leaves no room for the arms in a small core. If that happens the cus
 
 The Jonakee holder has two key slots beside the rod hole. They are left out here because a round rod does not use them. Set the key slot width to 5.2 to bring them back.
 
+**Rod stop (optional)**
+
+In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter your channel's depth and width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size.
+
 **Printing**
 
 Print flange down with no supports. Use PETG. The arms stay squeezed for as long as a roll is on, and PLA slowly relaxes under a steady load.
@@ -69,6 +75,16 @@ The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/K
 **Profile description**
 
 Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.
+
+**Second profile name (not uploaded yet)**
+
+0.2mm layer, 2 walls, PETG, rod stops, pair
+
+**Second profile description**
+
+Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm deep, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
+
+Sliced with Bambu Studio 2.9.2: 17 min 19 s, 2.59 g of Sunlu PETG for the pair.
 
 ## Print settings
 
@@ -101,6 +117,7 @@ CC BY-NC-SA 4.0
 - `out/roll-holder-35mm.3mf` the print profile
 - `cad/roll_holder.scad` for the Parametric Model Maker
 - `out/roll-holder-35mm.stl`
+- `out/rod-stop.3mf` the rod stop print profile, and `out/rod-stop.stl` (not uploaded yet)
 
 ## Covers and pictures
 
@@ -120,6 +137,6 @@ Photos in `pictures/`, in the order they are on the page, after the cover. The p
 
 `out/previews/how-it-works.png` has not been uploaded. It would go after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
 
-Other renders in `out/previews/`: `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
+Other renders in `out/previews/`: `rod-stop.png` (the pair of rod stops), `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.
 
 The photos are stored sideways with a rotation tag, the way the phone saved them. If MakerWorld shows one on its side, rotate it there. The covers have the rotation applied.

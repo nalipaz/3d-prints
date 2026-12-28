@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build out/roll-holder-35mm.3mf and out/roll-holder-35mm.stl from roll_holder.scad.
+"""Build the printable files in out/ from roll_holder.scad: roll-holder-35mm (.3mf, .stl), the
+pair of holders, and rod-stop (.3mf, .stl), the pair of rod stops.
 
-Renders the pair of holders with OpenSCAD at the script's default settings and wraps the mesh in a
-Bambu Studio project: one plate, flanges down in the middle of the bed. Print settings
+Renders each part with OpenSCAD at the script's default settings and wraps the mesh in a
+Bambu Studio project: one plate, the part in the middle of the bed. Print settings
 come from project_settings.config next to this script (saved from Bambu Studio: A1,
 0.20 mm Standard, Sunlu PETG, textured PEI plate).
 Needs `openscad` on the PATH. Standard library only.
@@ -22,12 +23,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCAD = os.path.join(HERE, "roll_holder.scad")
 PRINT_SETTINGS = os.path.join(HERE, "project_settings.config")
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "out"))
-NAME = "roll-holder-35mm"
 TITLE = "Parametric Wrap Roll Holder for Any Core and Rod"
-PROFILE_TITLE = "0.2mm layer, 2 walls, PETG, no supports, pair"
-PROFILE_DESCRIPTION = ("Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a "
-                       "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. "
-                       "Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.")
+# name, OpenSCAD arguments, object name, profile title, profile description
+PARTS = [
+    ("roll-holder-35mm", [], "Roll holders", "0.2mm layer, 2 walls, PETG, no supports, pair",
+     "Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a "
+     "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. "
+     "Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time."),
+    ("rod-stop", ["-D", 'part="stops"'], "Rod stops", "0.2mm layer, 2 walls, PETG, rod stops, pair",
+     "Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm deep, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. "
+     "They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a "
+     "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed."),
+]
 BED_CENTER = (128, 128)
 STUDIO = "02.09.02.65"  # Bambu Studio version the settings file was saved from
 
@@ -83,13 +90,13 @@ def read_mesh(path):
     return verts, tris
 
 
-def main():
+def build(NAME, ARGS, OBJECT, PROFILE_TITLE, PROFILE_DESCRIPTION):
     os.makedirs(OUT_DIR, exist_ok=True)
     tmp = tempfile.mkdtemp()
     try:
-        openscad(os.path.join(OUT_DIR, NAME + ".stl"))
+        openscad(os.path.join(OUT_DIR, NAME + ".stl"), *ARGS)
         raw = os.path.join(tmp, "raw.3mf")
-        openscad(raw)
+        openscad(raw, *ARGS)
         verts, tris = read_mesh(raw)
         lo = [min(c) for c in zip(*verts)]
         hi = [max(c) for c in zip(*verts)]
@@ -118,9 +125,9 @@ def main():
                    ' </build>\n</model>\n' % (uuid.uuid4(), uuid.uuid4(), BED_CENTER[0], BED_CENTER[1], z))
 
         settings = ('<?xml version="1.0" encoding="UTF-8"?>\n<config>\n  <object id="2">\n'
-                    '    <metadata key="name" value="Roll holders"/>\n    <metadata key="extruder" value="1"/>\n'
+                    '    <metadata key="name" value="%s"/>\n    <metadata key="extruder" value="1"/>\n'
                     '    <metadata face_count="%d"/>\n'
-                    '    <part id="1" subtype="normal_part">\n      <metadata key="name" value="roll holders"/>\n'
+                    '    <part id="1" subtype="normal_part">\n      <metadata key="name" value="%s"/>\n'
                     '      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n'
                     '      <metadata key="source_file" value="%s.stl"/>\n'
                     '      <metadata key="source_object_id" value="0"/>\n      <metadata key="source_volume_id" value="0"/>\n'
@@ -128,18 +135,18 @@ def main():
                     '      <metadata key="source_offset_z" value="%.6f"/>\n      <metadata key="extruder" value="1"/>\n'
                     '      <mesh_stat face_count="%d" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n'
                     '    </part>\n  </object>\n'
-                    '  <plate>\n    <metadata key="plater_id" value="1"/>\n    <metadata key="plater_name" value="Roll holders"/>\n'
+                    '  <plate>\n    <metadata key="plater_id" value="1"/>\n    <metadata key="plater_name" value="%s"/>\n'
                     '    <metadata key="locked" value="false"/>\n'
                     '    <metadata key="thumbnail_file" value="Metadata/plate_1.png"/>\n'
                     '    <model_instance>\n      <metadata key="object_id" value="2"/>\n      <metadata key="instance_id" value="0"/>\n'
                     '      <metadata key="identify_id" value="1002"/>\n    </model_instance>\n  </plate>\n'
                     '  <assemble>\n   <assemble_item object_id="2" instance_id="0" transform="1 0 0 0 1 0 0 0 1 0 0 %.6f" offset="0 0 0" />\n'
                     '  </assemble>\n</config>\n'
-                    % (len(tris), NAME, centre[0], centre[1], centre[2], len(tris), z))
+                    % (OBJECT, len(tris), OBJECT.lower(), NAME, centre[0], centre[1], centre[2], len(tris), OBJECT, z))
 
         thumb = os.path.join(tmp, "plate_1.png")
         small = os.path.join(tmp, "plate_1_small.png")
-        openscad(thumb, "--render", "--viewall", "--autocenter", "--camera=0,0,0,60,0,30,0", "--imgsize=512,512")
+        openscad(thumb, *ARGS, "--render", "--viewall", "--autocenter", "--camera=0,0,0,60,0,30,0", "--imgsize=512,512")
         shutil.copyfile(thumb, small)
         if shutil.which("sips"):
             subprocess.run(["sips", "-z", "128", "128", thumb, "--out", small], check=True, capture_output=True)
@@ -160,6 +167,11 @@ def main():
         print("wrote", out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main():
+    for part in PARTS:
+        build(*part)
 
 
 if __name__ == "__main__":
