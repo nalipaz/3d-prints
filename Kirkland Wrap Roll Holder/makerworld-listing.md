@@ -6,7 +6,7 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and to the page on 2026-12-29, in two steps. The first edit went live within the hour: the customizer script with an either-or "What to make" menu, `out/rod-stop.stl` in the model files, the "Rod stop" paragraph, and a second print profile, "0.2mm layer, 2 walls, PETG, rod stops, pair". The second edit, submitted the same day, replaces that with what this file describes: the script whose "What to make" offers both parts on one plate (the default), the holders only or the stops only; one print profile, `out/roll-holder-35mm.3mf`, with both parts on one plate, under the profile name and description below; the reworded "Rod stop" paragraph; and no separate rod stop profile. MakerWorld reviews an edit before it goes live, usually within 24 hours; when checked right after submitting, the page still showed the first edit. Check the page against this file once the review is done.
+The rod stop was added to the repo on 2026-12-28 and to the page on 2026-12-29, in two steps. The first edit went live within the hour: the customizer script with an either-or "What to make" menu, `out/rod-stop.stl` in the model files, the "Rod stop" paragraph, and a second print profile, "0.2mm layer, 2 walls, PETG, rod stops, pair". The second edit, submitted the same day, replaces that with what this file describes: the script whose "What to make" offers both parts on one plate (the default), the holders only or the stops only; one print profile, `out/roll-holder-35mm.3mf`, with both parts on one plate, under the profile name and description below; the reworded "Rod stop" paragraph; and no separate rod stop profile. It was live within the hour too: checked that afternoon, the page had the one profile under its new name and the reworded paragraph.
 
 A first version of the stop was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
 
@@ -131,7 +131,7 @@ Photos in `pictures/`, in the order they are on the page, after the cover. The p
 5. `IMG_2392.jpeg` the closed dispenser from the front
 6. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
 
-Photos of the rod stops in place, taken 2026-12-29. They are in `pictures/` and **not on the page yet**; add them after the six above, in this order:
+Photos of the rod stops in place, taken 2026-12-29 and submitted to the page the same day, after the six above, in this order. The submission was in review when this was written:
 
 7. `IMG_2528.jpeg` close view of a rod stop in the channel, its curved end on the rod and its tip above the box's top edge
 8. `IMG_2529.jpeg` the lid coming down, with the stop's tip standing above the rim under the notch in the lid
