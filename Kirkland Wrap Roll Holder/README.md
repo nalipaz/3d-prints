@@ -40,7 +40,7 @@ The stop lies flat when printed. One end is curved to the rod, two bowed sides p
 | Channel width | 10.96 mm, measured. It varies a little along the channel, since it is cut in wood. The sprung sides are 12.56 mm across when relaxed and the solid ends are 10.66 mm. |
 | How far the channel is cut into the wall | 4.5 mm, measured. The stop is that thick. |
 
-The first print, on 2026-12-29, was made before the width and the cut depth were measured, at guesses of 10.4 mm and 8 mm, and was wrong in two ways. It took 35.82 mm as the depth of the whole channel and subtracted the rod, so it ended level with the box's top edge and never reached the lid notch. And its sides, 1.1 mm thick and bowed 0.4 mm past the channel, were too weak to hold it in: at 11.2 mm across they were only 0.24 mm wider than the channel. The current version is 10 mm longer, with sides 1.8 mm thick bowed 0.8 mm past the channel on each side. It has not been printed.
+The first print, on 2026-12-29, was made before the width and the cut depth were measured, at guesses of 10.4 mm and 8 mm, and was wrong in two ways. It took 35.82 mm as the depth of the whole channel and subtracted the rod, so it ended level with the box's top edge and never reached the lid notch. And its sides, 1.1 mm thick and bowed 0.4 mm past the channel, were too weak to hold it in: at 11.2 mm across they were only 0.24 mm wider than the channel. The current version is 10 mm longer, with sides 1.8 mm thick bowed 0.8 mm past the channel on each side. It was printed the same day and fits tight in the channel.
 
 Slicing `out/rod-stop.3mf` with Bambu Studio 2.9.2 gives 13 min 46 s and 2.36 g for the pair, no supports.
 

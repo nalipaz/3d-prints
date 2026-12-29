@@ -6,7 +6,7 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version has not been printed. Its width (10.96 mm) and thickness (4.5 mm) are measured.
+The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
 
 ## Title (48 characters, limit is 50)
 
@@ -52,7 +52,7 @@ The Jonakee holder has two key slots beside the rod hole. They are left out here
 
 **Rod stop (optional)**
 
-In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter the gap from the rod to the box's top edge, the channel's width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size.
+In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter the gap from the rod to the box's top edge, the channel's width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size, which I printed and which fit tight in my box.
 
 **Printing**
 
