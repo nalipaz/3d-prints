@@ -6,7 +6,7 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. The stop has not been printed, and its width and thickness are estimates.
+The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version has not been printed, and its width and thickness are estimates.
 
 ## Title (48 characters, limit is 50)
 
@@ -52,7 +52,7 @@ The Jonakee holder has two key slots beside the rod hole. They are left out here
 
 **Rod stop (optional)**
 
-In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter your channel's depth and width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size.
+In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter the gap from the rod to the box's top edge, the channel's width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size.
 
 **Printing**
 
@@ -82,9 +82,9 @@ Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm 
 
 **Second profile description**
 
-Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm deep, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
+Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
 
-Sliced with Bambu Studio 2.9.2: 17 min 19 s, 2.59 g of Sunlu PETG for the pair.
+Sliced with Bambu Studio 2.9.2: 18 min 18 s, 3.85 g of Sunlu PETG for the pair.
 
 ## Print settings
 

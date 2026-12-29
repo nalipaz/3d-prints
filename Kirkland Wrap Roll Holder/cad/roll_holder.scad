@@ -56,8 +56,8 @@ total_length = 28.36; // [15:0.01:50]
 copies = 2; // [1:1:4]
 
 /* [Rod stop] */
-// Depth of the channel in the box end that the rod sits in, from the box's top edge to the bottom of the channel (mm). Jonakee measured 35.82.
-channel_depth = 35.82; // [12:0.01:80]
+// Gap in the channel from the rod up to the box's top edge, measured with the rod in place (mm). Jonakee measured 35.82.
+rod_to_rim = 35.82; // [12:0.01:80]
 // Depth of the notch in the lid that closes over the channel (mm). Jonakee measured 9.76. 0 if the lid has none.
 lid_notch_depth = 9.76; // [0:0.01:30]
 // Width of the channel (mm). It has to be wider than the rod.
@@ -65,7 +65,7 @@ channel_width = 10.4; // [6.2:0.05:20]
 // Thickness of the stop, along the rod (mm). Match how far the channel is cut into the wall.
 stop_thickness = 8; // [3:0.5:20]
 // How far each sprung side is pressed in by the channel (mm). More holds the stop harder.
-stop_squeeze = 0.4; // [0:0.1:1]
+stop_squeeze = 0.8; // [0:0.1:1.2]
 // Room left for the rod along the channel (mm)
 stop_play = 0.3; // [0:0.05:1.5]
 // How many stops to make. The box has a channel at each end.
@@ -183,9 +183,9 @@ module holder() {
 // Lies flat on the bed. The curved end sits against the rod, the two bowed sides press on the
 // channel walls, and the narrow tip reaches into the lid's notch so the closed lid holds it in.
 stop_body_w = channel_width - 0.3;
-stop_body_l = channel_depth - rod_diameter - stop_play;   // from the rod to the box's top edge
+stop_body_l = rod_to_rim - stop_play;                      // from the rod to the box's top edge
 stop_tip_w = stop_body_w - 0.6;
-stop_wall = 1.1;
+stop_wall = 1.8;
 stop_end = 3;                                             // solid length at each end of the sprung part
 stop_horn = min(2, rod_diameter / 5);                     // how far the curved end wraps the rod
 stop_fits = channel_width >= rod_diameter + 0.1 && stop_body_l >= 2 * stop_end + 8;
@@ -241,7 +241,7 @@ if (part == "stops") {
                 translate([(i - (stop_copies - 1) / 2) * stop_pitch, -(stop_body_l + lid_notch_depth) / 2, 0]) rod_stop();
     else {
         echo("Channel too small for a rod stop.");
-        message("Channel too small for a stop", str("Width over ", rod_diameter + 0.1, ", depth over ", rod_diameter + stop_play + 2 * stop_end + 8, " mm"));
+        message("Channel too small for a stop", str("Width over ", rod_diameter + 0.1, ", gap over ", stop_play + 2 * stop_end + 8, " mm"));
     }
 }
 else if (fits)

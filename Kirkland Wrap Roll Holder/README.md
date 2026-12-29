@@ -31,16 +31,18 @@ Print it in PETG. The arms stay squeezed for as long as a roll is on, and PLA re
 
 The rod rests in a channel cut into each end of the box, open toward the lid. With the box flat on a counter the rod sits at the bottom of the channel. Hung on a wall, the channel points forward and the rod can roll along it toward the lid. A rod stop fills the channel between the rod and the lid. It is optional and the holders work without it.
 
-The stop lies flat when printed. One end is curved to the rod, two bowed sides press on the channel walls, and a narrower tip reaches into the notch in the lid, so the closed lid keeps the stop in. Its length is the channel depth less the rod, plus the lid notch, less 0.3 mm of play: 35.28 mm at the defaults.
+The stop lies flat when printed. One end is curved to the rod, two bowed sides press on the channel walls, and a narrower tip reaches into the notch in the lid, so the closed lid keeps the stop in. Its length is the gap from the rod to the box's top edge, plus the lid notch, less 0.3 mm of play: 45.28 mm at the defaults.
 
 | | |
 |---|---|
-| Channel depth, box top edge to channel bottom | 35.82 mm, measured |
+| Gap from the rod to the box's top edge, rod in place | 35.82 mm, measured |
 | Lid notch depth | 9.76 mm, measured |
-| Channel width | 10.4 mm, an estimate, not measured. The sprung sides are 11.2 mm across when relaxed and the solid ends are 10.1 mm. |
-| How far the channel is cut into the wall | not measured. The stop is 8 mm thick, an estimate. |
+| Channel width | 10.4 mm, an estimate, not measured. The sprung sides are 12.0 mm across when relaxed and the solid ends are 10.1 mm. |
+| How far the channel is cut into the wall | not measured. The stop is 8 mm thick, an estimate, and the first print stood out of the channel into the box by about half of that. |
 
-Not printed yet. Slicing `out/rod-stop.3mf` with Bambu Studio 2.9.2 gives 17 min 19 s and 2.59 g for the pair, no supports.
+The first print, on 2026-12-29, was wrong in two ways. It took 35.82 mm as the depth of the whole channel and subtracted the rod, so it ended level with the box's top edge and never reached the lid notch. And its sides, 1.1 mm thick and bowed 0.4 mm past the channel, were too weak to hold it in. The current version is 10 mm longer, with sides 1.8 mm thick bowed 0.8 mm past the channel. It has not been printed.
+
+Slicing `out/rod-stop.3mf` with Bambu Studio 2.9.2 gives 18 min 18 s and 3.85 g for the pair, no supports.
 
 ## Measurements
 
