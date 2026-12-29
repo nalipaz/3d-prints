@@ -5,12 +5,14 @@ pair of holders, and rod-stop (.3mf, .stl), the pair of rod stops.
 Renders each part with OpenSCAD at the script's default settings and wraps the mesh in a
 Bambu Studio project: one plate, the part in the middle of the bed. Print settings
 come from project_settings.config next to this script (saved from Bambu Studio: A1,
-0.20 mm Standard, Sunlu PETG, textured PEI plate).
+0.20 mm Standard, Sunlu PETG, textured PEI plate), with the PETG settings in PETG_SETTINGS
+written over them: nozzle and plate temperatures and a slower first layer.
 Needs `openscad` on the PATH. Standard library only.
 
     python3 build_3mf.py
 """
 import collections
+import json
 import os
 import re
 import shutil
@@ -35,6 +37,18 @@ PARTS = [
      "They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a "
      "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed."),
 ]
+# The repo's PETG settings (see CLAUDE.md), written into every project file this script builds.
+PETG_SETTINGS = {
+    "nozzle_temperature_initial_layer": ["250"],
+    "nozzle_temperature": ["245"],
+    "textured_plate_temp_initial_layer": ["80"],
+    "textured_plate_temp": ["80"],
+    "initial_layer_speed": ["30"],
+    "initial_layer_infill_speed": ["50"],
+}
+# Which of those differ from Bambu's own presets: process settings first, then filament settings.
+CHANGED_PROCESS = "initial_layer_infill_speed;initial_layer_speed"
+CHANGED_FILAMENT = "textured_plate_temp;textured_plate_temp_initial_layer"
 BED_CENTER = (128, 128)
 STUDIO = "02.09.02.65"  # Bambu Studio version the settings file was saved from
 
@@ -73,6 +87,17 @@ SLICE_INFO = """<?xml version="1.0" encoding="UTF-8"?>
 def openscad(out, *extra):
     subprocess.run(["openscad", "--backend=manifold", *extra, "-o", out, SCAD],
                    check=True, cwd=HERE, capture_output=True)
+
+
+def print_settings():
+    with open(PRINT_SETTINGS) as f:
+        cfg = json.load(f)
+    for key, value in PETG_SETTINGS.items():
+        if key not in cfg:
+            raise SystemExit("%s has no setting named %s" % (PRINT_SETTINGS, key))
+        cfg[key] = value
+    cfg["different_settings_to_system"] = [CHANGED_PROCESS, CHANGED_FILAMENT, ""]
+    return json.dumps(cfg, indent=4)
 
 
 def read_mesh(path):
@@ -160,7 +185,7 @@ def build(NAME, ARGS, OBJECT, PROFILE_TITLE, PROFILE_DESCRIPTION):
             zf.writestr("Metadata/model_settings.config", settings)
             zf.write(thumb, "Metadata/plate_1.png")
             zf.write(small, "Metadata/plate_1_small.png")
-            zf.write(PRINT_SETTINGS, "Metadata/project_settings.config")
+            zf.writestr("Metadata/project_settings.config", print_settings())
             zf.writestr("Metadata/slice_info.config", SLICE_INFO)
             zf.writestr("_rels/.rels", RELS)
         print("%d faces, %.1f x %.1f x %.1f mm" % (len(tris), *size))

@@ -20,6 +20,7 @@
 - Photos, and images made from photos such as MakerWorld covers, go in `pictures/`. Computer renders go in `out/previews/`, not loose in `out/` or beside the printable files.
 - Do not keep old versions of generated files in the tree. Folders named `archive/` are ignored; git history is the archive.
 - Files saved from Bambu Studio can overwrite generated `.3mf` files in `out/`. Where a project has a build script, rebuild from `cad/` instead of editing the `.3mf` by hand.
+- A `.3mf` for PETG carries these print settings, written by the project's build script so that a rebuild keeps them: nozzle 250 °C on the first layer and 245 °C after, textured PEI plate at 80 °C (the filament preset "SUNLU PETG @BBL A1 - Proper Temps"), first layer speed 30 mm/s and first layer infill 50 mm/s. Give them in the listing file's print settings. Slice the file after building and check the values are in the result.
 - `.venv/` folders are ignored. Keep `requirements.txt` current when a project's Python dependencies change.
 - A whole project that is not public (our own design, not ready to share) lives in its own private GitHub repo and is linked here as a git submodule at its project folder (`Barber Pole/` is `nalipaz/barber-pole`, `Shark Vacuum Wall Mount/` is `nalipaz/shark-vacuum-wall-mount`). Commit its files in that repo, never in this one, and keep its description out of this repo's README beyond the folder name. Run `git submodule update --init "<Project>"` to fetch it.
 

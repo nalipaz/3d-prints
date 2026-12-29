@@ -84,21 +84,25 @@ Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm 
 
 Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm, 10.96 mm wide, cut 4.5 mm into the wall) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
 
-Sliced with Bambu Studio 2.9.2: 13 min 40 s, 2.36 g of Sunlu PETG for the pair.
+Sliced with Bambu Studio 2.9.2: 13 min 46 s, 2.36 g of Sunlu PETG for the pair.
 
 ## Print settings
 
 - Printer: Bambu Lab A1, 0.4 mm nozzle
-- Plate: Textured PEI
+- Plate: Textured PEI, 80 °C
+- Nozzle: 250 °C first layer, 245 °C after
+- First layer speed: 30 mm/s, infill 50 mm/s
 - Filament: Sunlu PETG, 14.78 g for the pair
-- Print time: 56 min 35 s
+- Print time: 57 min 1 s
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
 - Supports: none
 - Orientation: flange down
 
-Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed from this profile on the A1 in gray Sunlu PETG, with the squeeze at 1 mm.
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. The temperatures are those of the filament preset "SUNLU PETG @BBL A1 - Proper Temps". The first layer is slowed from the profile's 50 mm/s (105 mm/s for its infill); `cad/build_3mf.py` writes these settings into both profiles. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed on the A1 in gray Sunlu PETG with the squeeze at 1 mm, before the first layer was slowed.
+
+The profile on the page was uploaded on 2026-12-16 with the faster first layer and reads 56 min 35 s. Upload `out/roll-holder-35mm.3mf` again to replace it.
 
 ## Tags
 
