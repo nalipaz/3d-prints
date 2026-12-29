@@ -7,7 +7,7 @@ MakerWorld: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder
 - `cad/roll_holder.scad` the model, written for OpenSCAD and for MakerWorld's Parametric Model Maker
 - `out/roll-holder-35mm.3mf` Bambu Studio project with a pair of holders (A1, 0.20 mm, PETG)
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
-- `out/rod-stop.3mf`, `out/rod-stop.stl` a pair of rod stops, made by the same script with `part` set to "Rod stops"
+- `out/rod-stop.stl` a pair of rod stops. In `out/roll-holder-35mm.3mf` the holders are plate 1 and the rod stops are plate 2, and the script gives the customizer the same two plates (`mw_plate_1`, `mw_plate_2`)
 - `out/previews/` renders, `rod-stop.png` among them, and `how-it-works.png`, a drawing of the roll and holders in the box
 - `pictures/` photos of the printed holders in the dispenser, and the two MakerWorld covers cut from one of them
 - `cad/how-it-works.svg` the source of that drawing. To make the picture, open it in Chrome at 1664 x 1248 and take a screenshot.
@@ -42,7 +42,7 @@ The stop lies flat when printed. One end is curved to the rod, two bowed sides p
 
 The first print, on 2026-12-29, was made before the width and the cut depth were measured, at guesses of 10.4 mm and 8 mm, and was wrong in two ways. It took 35.82 mm as the depth of the whole channel and subtracted the rod, so it ended level with the box's top edge and never reached the lid notch. And its sides, 1.1 mm thick and bowed 0.4 mm past the channel, were too weak to hold it in: at 11.2 mm across they were only 0.24 mm wider than the channel. The current version is 10 mm longer, with sides 1.8 mm thick bowed 0.8 mm past the channel on each side. It was printed the same day and fits tight in the channel.
 
-Slicing `out/rod-stop.3mf` with Bambu Studio 2.9.2 gives 13 min 46 s and 2.36 g for the pair, no supports.
+Slicing plate 2 of `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2 gives 13 min 46 s and 2.36 g for the pair, no supports.
 
 ## Measurements
 

@@ -5,11 +5,8 @@
 // Curved spring arms press outward against the inside of the cardboard core.
 // Modeled in print orientation: flange on the bed, hub pointing up. No supports needed.
 // It also makes rod stops: blocks that fill the box's rod channel so the rod cannot roll forward
-// when the dispenser hangs on a wall.
-
-/* [Part] */
-// What to make. Rod stops are optional: they fill the box's rod channel so the rod stays put when the dispenser hangs on a wall.
-part = "holders"; // [holders:Roll holders, stops:Rod stops]
+// when the dispenser hangs on a wall. The holders are plate 1 and the rod stops are plate 2;
+// the stops are optional, so print plate 2 only if you want them.
 
 /* [Roll] */
 // Inside diameter of the cardboard core (mm). Kirkland cling wrap measured 35.28.
@@ -77,6 +74,7 @@ holder_color = "#f1ecd9"; // color
 
 /* [Hidden] */
 $fn = 128;
+check = "";   // local builds only: plate1, plate2
 eps = 0.01;
 
 free_r = core_diameter / 2 + squeeze;    // arm tips before the roll goes on
@@ -232,9 +230,27 @@ module message(a, b) {
     }
 }
 
+// ---------------------------------------------------------------- plates
+// The customizer builds one plate per mw_plate_N() module, with the origin at the middle of
+// the build plate.
+//   Plate 1: the roll holders.
+//   Plate 2: the rod stops. Optional; skip the plate if you do not need them.
 pitch = 2 * ring_out + 4;
-if (part == "stops") {
-    stop_pitch = channel_width + 2 * stop_squeeze + 6;
+stop_pitch = channel_width + 2 * stop_squeeze + 6;
+
+module holders_plate() {
+    if (fits)
+        color(holder_color)
+            for (i = [0 : copies - 1]) translate([(i - (copies - 1) / 2) * pitch, 0, 0]) holder();
+    else {
+        // The core is too small to fit a hub and arms around this rod. Show that instead of a broken part.
+        need = ceil(10 * (2 * (hub_in_min / 2 + hub_wall + arm_room - squeeze))) / 10;
+        echo(str("Core too small for this rod. Smallest core at these settings: ", need, " mm."));
+        message("Core too small for this rod", str("Smallest core: ", need, " mm"));
+    }
+}
+
+module stops_plate() {
     if (stop_fits)
         color(holder_color)
             for (i = [0 : stop_copies - 1])
@@ -244,12 +260,10 @@ if (part == "stops") {
         message("Channel too small for a stop", str("Width over ", rod_diameter + 0.1, ", gap over ", stop_play + 2 * stop_end + 8, " mm"));
     }
 }
-else if (fits)
-    color(holder_color)
-        for (i = [0 : copies - 1]) translate([(i - (copies - 1) / 2) * pitch, 0, 0]) holder();
-else {
-    // The core is too small to fit a hub and arms around this rod. Show that instead of a broken part.
-    need = ceil(10 * (2 * (hub_in_min / 2 + hub_wall + arm_room - squeeze))) / 10;
-    echo(str("Core too small for this rod. Smallest core at these settings: ", need, " mm."));
-    message("Core too small for this rod", str("Smallest core: ", need, " mm"));
-}
+
+module mw_plate_1() { holders_plate(); }
+module mw_plate_2() { stops_plate(); }
+
+// Local builds only (the customizer uses the modules above; check is not in the menu).
+if (check == "plate1") holders_plate();
+if (check == "plate2") stops_plate();

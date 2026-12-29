@@ -6,7 +6,9 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and submitted to the page on 2026-12-29: `cad/roll_holder.scad` uploaded again for the customizer, `out/rod-stop.stl` added to the model files, `out/rod-stop.3mf` added as a second print profile, and the "Rod stop" paragraph added to the description. MakerWorld reviews an edit before it goes live, usually within 24 hours; when checked right after submitting, the page still showed the old version. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
+The rod stop was added to the repo on 2026-12-28 and submitted to the page on 2026-12-29: `cad/roll_holder.scad` uploaded again for the customizer, `out/rod-stop.stl` added to the model files, `out/rod-stop.3mf` added as a second print profile, and the "Rod stop" paragraph added to the description. MakerWorld reviews an edit before it goes live, usually within 24 hours; when checked right after submitting, the page still showed the old version.
+
+Later on 2026-12-29 the rod stop was changed in the repo from a second profile and a "What to make" menu to a second plate: the script now gives the customizer two plates (holders, rod stops) and `out/roll-holder-35mm.3mf` is one profile with the same two plates. `out/rod-stop.3mf` is gone. **The page does not have this yet.** To bring it in line: upload `cad/roll_holder.scad` again, replace the first profile with the new `out/roll-holder-35mm.3mf`, delete the "rod stops, pair" profile, and use the profile name, profile description and "Rod stop" paragraph below. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
 
 ## Title (48 characters, limit is 50)
 
@@ -52,7 +54,7 @@ The Jonakee holder has two key slots beside the rod hole. They are left out here
 
 **Rod stop (optional)**
 
-In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. Set "What to make" to "Rod stops" and the customizer makes a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. Enter the gap from the rod to the box's top edge, the channel's width, the depth of the lid notch and how thick the stop should be. The second print profile is a pair of stops at the default size, which I printed and which fit tight in my box.
+In the Jonakee box the rod rests in a channel at each end, open toward the lid. If you hang the box on a wall, the channel points forward and the rod can roll along it. A rod stop is a block that fills the channel between the rod and the lid. One end is curved to the rod, two bowed sides press on the channel walls, and a tip reaches into the notch in the lid so the closed lid holds it in. The stops are plate 2, in the customizer and in the print profile, so print that plate only if you want them. In the customizer, enter the gap from the rod to the box's top edge, the channel's width, the depth of the lid notch and how thick the stop should be. I printed a pair at the default size and they fit tight in my box.
 
 **Printing**
 
@@ -70,21 +72,11 @@ The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/K
 
 **Profile name**
 
-0.2mm layer, 2 walls, PETG, no supports, pair
+0.2mm layer, 2 walls, PETG, no supports, 2 plates
 
 **Profile description**
 
-Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.
-
-**Second profile name**
-
-0.2mm layer, 2 walls, PETG, rod stops, pair
-
-**Second profile description**
-
-Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm, 10.96 mm wide, cut 4.5 mm into the wall) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
-
-Sliced with Bambu Studio 2.9.2: 13 min 46 s, 2.36 g of Sunlu PETG for the pair.
+Plate 1: two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down. Plate 2, optional: two rod stops for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm, 10.96 mm wide, cut 4.5 mm into the wall), lying flat. They keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.
 
 ## Print settings
 
@@ -92,17 +84,15 @@ Sliced with Bambu Studio 2.9.2: 13 min 46 s, 2.36 g of Sunlu PETG for the pair.
 - Plate: Textured PEI, 80 °C
 - Nozzle: 250 °C first layer, 245 °C after
 - First layer speed: 30 mm/s, infill 50 mm/s
-- Filament: Sunlu PETG, 14.78 g for the pair
-- Print time: 57 min 1 s
+- Filament: Sunlu PETG, 14.78 g for the pair of holders (plate 1), 2.36 g for the pair of rod stops (plate 2)
+- Print time: 57 min 1 s for plate 1, 13 min 46 s for plate 2
 - Layer height: 0.2 mm
 - Walls: 2
 - Infill: 15%
 - Supports: none
 - Orientation: flange down
 
-Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. The temperatures are those of the filament preset "SUNLU PETG @BBL A1 - Proper Temps". The first layer is slowed from the profile's 50 mm/s (105 mm/s for its infill); `cad/build_3mf.py` writes these settings into both profiles. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed on the A1 in gray Sunlu PETG with the squeeze at 1 mm, before the first layer was slowed.
-
-The profile on the page was uploaded on 2026-12-16 with the faster first layer and reads 56 min 35 s. Upload `out/roll-holder-35mm.3mf` again to replace it.
+Layer height, walls and infill are the A1's standard 0.20 mm profile, unchanged. The temperatures are those of the filament preset "SUNLU PETG @BBL A1 - Proper Temps". The first layer is slowed from the profile's 50 mm/s (105 mm/s for its infill); `cad/build_3mf.py` writes these settings into the profile. Time and weight are from slicing `out/roll-holder-35mm.3mf` with Bambu Studio 2.9.2. The test pair was printed on the A1 in gray Sunlu PETG with the squeeze at 1 mm, before the first layer was slowed.
 
 ## Tags
 
@@ -120,10 +110,10 @@ CC BY-NC-SA 4.0
 
 ## Model files
 
-- `out/roll-holder-35mm.3mf` the print profile
+- `out/roll-holder-35mm.3mf` the print profile, two plates
 - `cad/roll_holder.scad` for the Parametric Model Maker
 - `out/roll-holder-35mm.stl`
-- `out/rod-stop.3mf` the rod stop print profile, and `out/rod-stop.stl`
+- `out/rod-stop.stl`
 
 ## Covers and pictures
 
