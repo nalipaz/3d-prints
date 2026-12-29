@@ -6,7 +6,7 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
+The rod stop was added to the repo on 2026-12-28 and submitted to the page on 2026-12-29: `cad/roll_holder.scad` uploaded again for the customizer, `out/rod-stop.stl` added to the model files, `out/rod-stop.3mf` added as a second print profile, and the "Rod stop" paragraph added to the description. MakerWorld reviews an edit before it goes live, usually within 24 hours; when checked right after submitting, the page still showed the old version. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version was printed the same day and fits tight in the channel. Its width (10.96 mm) and thickness (4.5 mm) are measured.
 
 ## Title (48 characters, limit is 50)
 
@@ -76,7 +76,7 @@ The OpenSCAD file is on GitHub: https://github.com/nalipaz/3d-prints/tree/main/K
 
 Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm rod, flange down on the plate. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time.
 
-**Second profile name (not uploaded yet)**
+**Second profile name**
 
 0.2mm layer, 2 walls, PETG, rod stops, pair
 
@@ -106,7 +106,9 @@ The profile on the page was uploaded on 2026-12-16 with the faster first layer a
 
 ## Tags
 
-kirkland, costco, cling wrap, plastic wrap, stretch wrap, wrap dispenser, roll holder, 10mm rod, jonakee, kitchen, replacement part, parametric, customizable, openscad, no supports
+kirkland, costco, cling wrap, plastic wrap, wrap dispenser, roll holder, jonakee, kitchen, parametric, customizable
+
+MakerWorld's upload flow allows 10 tags. On 2026-12-29 these five were removed to get under the limit: stretch wrap, 10mm rod, replacement part, openscad, no supports.
 
 ## Category
 
@@ -121,7 +123,7 @@ CC BY-NC-SA 4.0
 - `out/roll-holder-35mm.3mf` the print profile
 - `cad/roll_holder.scad` for the Parametric Model Maker
 - `out/roll-holder-35mm.stl`
-- `out/rod-stop.3mf` the rod stop print profile, and `out/rod-stop.stl` (not uploaded yet)
+- `out/rod-stop.3mf` the rod stop print profile, and `out/rod-stop.stl`
 
 ## Covers and pictures
 
