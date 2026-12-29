@@ -60,10 +60,10 @@ copies = 2; // [1:1:4]
 rod_to_rim = 35.82; // [12:0.01:80]
 // Depth of the notch in the lid that closes over the channel (mm). Jonakee measured 9.76. 0 if the lid has none.
 lid_notch_depth = 9.76; // [0:0.01:30]
-// Width of the channel (mm). It has to be wider than the rod.
-channel_width = 10.4; // [6.2:0.05:20]
-// Thickness of the stop, along the rod (mm). Match how far the channel is cut into the wall.
-stop_thickness = 8; // [3:0.5:20]
+// Width of the channel (mm). It has to be wider than the rod. Jonakee measured 10.96.
+channel_width = 10.96; // [6.2:0.01:20]
+// Thickness of the stop, along the rod (mm). Match how far the channel is cut into the wall. Jonakee measured 4.5.
+stop_thickness = 4.5; // [3:0.1:20]
 // How far each sprung side is pressed in by the channel (mm). More holds the stop harder.
 stop_squeeze = 0.8; // [0:0.1:1.2]
 // Room left for the rod along the channel (mm)

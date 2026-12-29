@@ -6,7 +6,7 @@ Published 2026-12-16. Checked against the live page the same day: the title, des
 
 `cad/roll_holder.scad` is the customizer file (Parametric Model Maker) and `out/roll-holder-35mm.3mf` is the print profile. On MakerWorld the summary is the first paragraph of the description.
 
-The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version has not been printed, and its width and thickness are estimates.
+The rod stop was added to the repo on 2026-12-28 and is **not on the page yet**. To add it: upload `cad/roll_holder.scad` again for the customizer, add `out/rod-stop.3mf` as a second print profile, and add the "Rod stop" paragraph below to the description. A first version was printed on 2026-12-29: it was too short to reach the lid notch and its sides were too weak. The current, longer and stiffer version has not been printed. Its width (10.96 mm) and thickness (4.5 mm) are measured.
 
 ## Title (48 characters, limit is 50)
 
@@ -82,9 +82,9 @@ Two holders at the default size, for a Kirkland roll (35.28 mm core) on a 10 mm 
 
 **Second profile description**
 
-Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
+Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm, 10.96 mm wide, cut 4.5 mm into the wall) and a 10 mm rod, lying flat on the plate. They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a 0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed.
 
-Sliced with Bambu Studio 2.9.2: 18 min 18 s, 3.85 g of Sunlu PETG for the pair.
+Sliced with Bambu Studio 2.9.2: 13 min 40 s, 2.36 g of Sunlu PETG for the pair.
 
 ## Print settings
 

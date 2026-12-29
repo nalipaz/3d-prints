@@ -31,7 +31,7 @@ PARTS = [
      "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed. "
      "Use PETG: the spring arms stay squeezed while a roll is on, and PLA relaxes over time."),
     ("rod-stop", ["-D", 'part="stops"'], "Rod stops", "0.2mm layer, 2 walls, PETG, rod stops, pair",
-     "Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm) and a 10 mm rod, lying flat on the plate. "
+     "Two rod stops at the default size, for the Jonakee dispenser's rod channel (35.82 mm from the rod to the rim, lid notch 9.76 mm, 10.96 mm wide, cut 4.5 mm into the wall) and a 10 mm rod, lying flat on the plate. "
      "They are optional: they keep the rod from rolling forward when the dispenser hangs on a wall. Standard 0.20 mm settings for the A1 with a "
      "0.4 mm nozzle on a textured PEI plate, 2 walls, 15% infill. No supports are needed."),
 ]
