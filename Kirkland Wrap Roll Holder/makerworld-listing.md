@@ -131,6 +131,12 @@ Photos in `pictures/`, in the order they are on the page, after the cover. The p
 5. `IMG_2392.jpeg` the closed dispenser from the front
 6. `IMG_2391.jpeg` the closed dispenser with the roll inside, seen from the cutter side
 
+Photos of the rod stops in place, taken 2026-12-29. They are in `pictures/` and **not on the page yet**; add them after the six above, in this order:
+
+7. `IMG_2528.jpeg` close view of a rod stop in the channel, its curved end on the rod and its tip above the box's top edge
+8. `IMG_2529.jpeg` the lid coming down, with the stop's tip standing above the rim under the notch in the lid
+9. `IMG_2527.jpeg` the open box from above with a stop in the channel at the end of the roll
+
 `out/previews/how-it-works.png` has not been uploaded. It would go after the first photo. It is a drawing, 1664 x 1248, of the roll on the rod in the box with a holder at each end, and an enlarged view of one end with the spring arm, split sleeve, core and rod labeled. The roll's 52 mm outside diameter and the box wall thickness in it are estimates. The rod is drawn resting in the box ends, which the photos confirm.
 
 Other renders in `out/previews/`: `rod-stop.png` (the pair of rod stops), `both.png` (holders and stops as the default plate), `top.png`, `iso.png`, `underside.png`, and `section.png`, a cutaway that shows the rod grip sleeve.

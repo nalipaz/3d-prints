@@ -9,7 +9,7 @@ MakerWorld: https://makerworld.com/en/models/3829467-parametric-wrap-roll-holder
 - `out/roll-holder-35mm.stl` the same pair as a bare mesh
 - `out/rod-stop.stl` a pair of rod stops. `out/roll-holder-35mm.3mf` has the holders and the stops on one plate as two objects, so either can be deleted in the slicer. In the script, "What to make" (`part`) puts both, the holders only or the stops only on the plate
 - `out/previews/` renders, `rod-stop.png` among them, and `how-it-works.png`, a drawing of the roll and holders in the box
-- `pictures/` photos of the printed holders in the dispenser, and the two MakerWorld covers cut from one of them
+- `pictures/` photos of the printed holders in the dispenser and of the rod stops in place (`IMG_2527.jpeg` to `IMG_2529.jpeg`), and the two MakerWorld covers cut from one of the holder photos
 - `cad/how-it-works.svg` the source of that drawing. To make the picture, open it in Chrome at 1664 x 1248 and take a screenshot.
 - `makerworld-listing.md` the text of the MakerWorld listing
 - `cad/build_3mf.py` rebuilds every `.3mf` and `.stl` in `out/` from the `.scad`, and writes the repo's PETG print settings into each `.3mf` (needs OpenSCAD)
@@ -41,6 +41,8 @@ The stop lies flat when printed. One end is curved to the rod, two bowed sides p
 | How far the channel is cut into the wall | 4.5 mm, measured. The stop is that thick. |
 
 The first print, on 2026-12-29, was made before the width and the cut depth were measured, at guesses of 10.4 mm and 8 mm, and was wrong in two ways. It took 35.82 mm as the depth of the whole channel and subtracted the rod, so it ended level with the box's top edge and never reached the lid notch. And its sides, 1.1 mm thick and bowed 0.4 mm past the channel, were too weak to hold it in: at 11.2 mm across they were only 0.24 mm wider than the channel. The current version is 10 mm longer, with sides 1.8 mm thick bowed 0.8 mm past the channel on each side. It was printed the same day and fits tight in the channel.
+
+![A rod stop in the channel, curved end on the rod, tip above the rim](pictures/IMG_2528.jpeg)
 
 Sliced on their own with Bambu Studio 2.9.2, the pair of stops took 13 min 46 s and 2.36 g. `out/roll-holder-35mm.3mf`, holders and stops together, slices to 1 h 3 min 18 s and 17.07 g, no supports.
 
