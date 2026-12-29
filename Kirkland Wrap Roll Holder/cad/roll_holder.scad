@@ -5,8 +5,11 @@
 // Curved spring arms press outward against the inside of the cardboard core.
 // Modeled in print orientation: flange on the bed, hub pointing up. No supports needed.
 // It also makes rod stops: blocks that fill the box's rod channel so the rod cannot roll forward
-// when the dispenser hangs on a wall. The holders are plate 1 and the rod stops are plate 2;
-// the stops are optional, so print plate 2 only if you want them.
+// when the dispenser hangs on a wall. "What to make" puts the holders, the stops or both on the plate.
+
+/* [Part] */
+// What to put on the plate. Rod stops are optional: they fill the box's rod channel so the rod stays put when the dispenser hangs on a wall.
+part = "both"; // [both:Roll holders and rod stops, holders:Roll holders only, stops:Rod stops only]
 
 /* [Roll] */
 // Inside diameter of the cardboard core (mm). Kirkland cling wrap measured 35.28.
@@ -74,7 +77,6 @@ holder_color = "#f1ecd9"; // color
 
 /* [Hidden] */
 $fn = 128;
-check = "";   // local builds only: plate1, plate2
 eps = 0.01;
 
 free_r = core_diameter / 2 + squeeze;    // arm tips before the roll goes on
@@ -230,15 +232,16 @@ module message(a, b) {
     }
 }
 
-// ---------------------------------------------------------------- plates
-// The customizer builds one plate per mw_plate_N() module, with the origin at the middle of
-// the build plate.
-//   Plate 1: the roll holders.
-//   Plate 2: the rod stops. Optional; skip the plate if you do not need them.
+// ---------------------------------------------------------------- plate
+// One plate, with the origin at its middle. With both parts on it, the holders sit behind
+// the stops with a gap between the two rows.
 pitch = 2 * ring_out + 4;
 stop_pitch = channel_width + 2 * stop_squeeze + 6;
+holders_depth = 2 * ring_out;                             // front to back
+stops_depth = stop_body_l + lid_notch_depth + 2;
+row_gap = 6;
 
-module holders_plate() {
+module holders_row() {
     if (fits)
         color(holder_color)
             for (i = [0 : copies - 1]) translate([(i - (copies - 1) / 2) * pitch, 0, 0]) holder();
@@ -250,7 +253,7 @@ module holders_plate() {
     }
 }
 
-module stops_plate() {
+module stops_row() {
     if (stop_fits)
         color(holder_color)
             for (i = [0 : stop_copies - 1])
@@ -261,9 +264,9 @@ module stops_plate() {
     }
 }
 
-module mw_plate_1() { holders_plate(); }
-module mw_plate_2() { stops_plate(); }
-
-// Local builds only (the customizer uses the modules above; check is not in the menu).
-if (check == "plate1") holders_plate();
-if (check == "plate2") stops_plate();
+if (part == "holders") holders_row();
+else if (part == "stops") stops_row();
+else {
+    translate([0, (stops_depth + row_gap) / 2, 0]) holders_row();
+    translate([0, -(holders_depth + row_gap) / 2, 0]) stops_row();
+}
