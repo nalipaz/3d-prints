@@ -4,3 +4,6 @@
 [submodule "private"]
 	path = private
 	url = git@github.com:nalipaz/3d-prints-private.git
+[submodule "Shark Vacuum Wall Mount"]
+	path = Shark Vacuum Wall Mount
+	url = git@github.com:nalipaz/shark-vacuum-wall-mount.git

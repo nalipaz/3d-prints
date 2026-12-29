@@ -24,6 +24,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | [Ult Enclosure Clips](Ult%20Enclosure%20Clips/) | Clips that close the gaps between the clamps of a filament spool enclosure, by GreenHaro on MakerWorld (model files not included) |
 | [Ult Enclosure TPU Bands](Ult%20Enclosure%20TPU%20Bands/) | Build script that trims MattT's TPU lid-clip bands from MakerWorld so they print flat on the plate (model files not included) |
 | [Ult Enclosure TPU Gaskets](Ult%20Enclosure%20TPU%20Gaskets/) | TPU gaskets that seal the joint between the halves of a filament spool enclosure, by Gaske3d on MakerWorld (model files not included) |
+| Shark Vacuum Wall Mount | Private project, kept in its own repo and linked here as a git submodule (files not included) |
 
 ## Layout
 
@@ -33,7 +34,7 @@ Each project folder uses the same structure:
 - `out/` files ready to print or slice (`.3mf`, `.stl`) and rendered previews
 - `pictures/` photos of the printed part
 
-`private/` and `Barber Pole/` are git submodules that point to private repositories. Models that may not
+`private/`, `Barber Pole/` and `Shark Vacuum Wall Mount/` are git submodules that point to private repositories. Models that may not
 be redistributed are kept there, and the `out` and `cad/original` links in those projects lead into
 `private/`. Without access to those repositories the links lead nowhere; each project's README says
 where to download the model.
