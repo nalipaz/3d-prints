@@ -31,6 +31,8 @@ Measured from the mesh in this file, the bracket is a core between two flanges, 
 
 One face of the gap prints on supports, so it may come out a little under 37 mm, but there is room for that. The tightest fit is the long side of the core, with 0.2 mm a side. Each flange is 3.75 mm thick and the bracket is 44.5 mm wide overall.
 
+Printed on 2026-12-31 from this file as downloaded, lying flat, in the PLA that came with the printer. The holder fits well.
+
 If the holder does not go on with gentle pressure, do not force it.
 
 ## maramao's wider profile
