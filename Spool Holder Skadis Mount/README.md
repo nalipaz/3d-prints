@@ -21,6 +21,16 @@ The printer here was bought in November 2026, so its holder is the newer kind.
 
 The fit is tight on purpose, and the breakages in the reviews (253 read on 2026-12-31) are nearly all about fit, not filament: the bracket was too narrow for the holder and cracked when the holder was pressed on. Few reviewers name what they printed in. Of those who do, PETG broke on fitting for two and was fine for three, PLA+ was fine for three and lost its hooks after two weeks for one, and the one who names plain PLA had it break from the snug fit. One reviewer with a holder from early 2026 found the bracket 2 to 3 mm too tight, and another with a 2026 holder had a perfect fit.
 
+Measured from the mesh in this file, the bracket is a core between two flanges, like a cable reel. The holder's clamp, measured with calipers, is 37 mm wide on the outside and 27 x 41 mm inside:
+
+| | Bracket | Holder's clamp |
+|---|---|---|
+| Gap between the flanges, which the clamp sits in | 37.0 mm | 37 mm wide |
+| Core, long side | 40.1 mm | 41 mm opening |
+| Core, short side | 20.1 mm | 27 mm opening |
+
+The gap leaves no clearance at all, and one of its faces prints on supports, so expect it to come out a little under 37 mm. Each flange is 3.75 mm thick and the bracket is 44.5 mm wide overall.
+
 If the holder does not go on with gentle pressure, do not force it. There is a third profile under the same model, "1mm Wider internal groove" by maramao, for that case.
 
 ## Print settings
