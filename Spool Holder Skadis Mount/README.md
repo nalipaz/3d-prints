@@ -31,7 +31,21 @@ Measured from the mesh in this file, the bracket is a core between two flanges, 
 
 The gap leaves no clearance at all, and one of its faces prints on supports, so expect it to come out a little under 37 mm. Each flange is 3.75 mm thick and the bracket is 44.5 mm wide overall.
 
-If the holder does not go on with gentle pressure, do not force it. There is a third profile under the same model, "1mm Wider internal groove" by maramao, for that case.
+If the holder does not go on with gentle pressure, do not force it.
+
+## maramao's wider profile
+
+There is a third profile under the same model, ["1mm Wider internal groove"](https://makerworld.com/en/models/624119-skadis-a1-spool-holder-for-original-bambu-holder) by maramao. Measured the same way, it is no wider than the designer's newer version: the gap between the flanges is 37.0 mm and the core is 40.1 x 20.1 mm in both. Its extra millimetre is over the designer's older version. The differences are these:
+
+| | Designer's newer version | maramao's |
+|---|---|---|
+| Flange thickness | 3.75 mm | 4.0 mm |
+| Width overall | 44.5 mm | 45.0 mm |
+| Orientation on the plate | lying on one flange | upright, on the hooked edge, both flanges vertical |
+| Faces of the gap | one prints on supports | both are plain walls |
+| Saved settings | PLA, 5 walls, 5 top and bottom layers, 20% gyroid | ABS, 5 walls, 4 top and bottom layers, 10% gyroid, first layer at the default 50 mm/s |
+
+Printed upright, the gap should come out closer to 37.0 mm, because neither face rests on supports. The layers then run across the hooks, though, where the designer's orientation keeps each hook's whole outline within its layers.
 
 ## Print settings
 
@@ -49,8 +63,10 @@ The file is as downloaded, with Bambu PLA Basic: nozzle 220 °C, plate at 65 °C
 
 - `out/skadis_spool_holder_ab_2025.3mf` the designer's print profile for the newer holder, downloaded and saved from Bambu Studio 2.9.2 on 2026-12-31.
 
-To get it again, open the print profile linked above on the model page and download its 3MF ("Download 3MF").
+- `out/WiderSpoolHolder.3mf` maramao's print profile, as downloaded on 2026-12-31 and not saved again.
+
+To get either again, pick the print profile on the model page and download its 3MF ("Download 3MF").
 
 ## Credit and license
 
-Design and print profile by c4b2fire, under MakerWorld's Standard Digital File License.
+Design and print profile by c4b2fire, under MakerWorld's Standard Digital File License. The second print profile is by maramao.
