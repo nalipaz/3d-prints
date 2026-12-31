@@ -18,12 +18,13 @@ Three projects are based on other people's models. The Caliper Battery Cover and
 | [Caliper Battery Cover](Caliper%20Battery%20Cover/) | ["Vinca Digital Calipers Replacement Battery Cover"](https://www.printables.com/model/677168-vinca-digital-calipers-replacement-battery-cover) by IanB, a remix of ["VINCA DCLA-0805 Caliper Battery Cover"](https://www.printables.com/model/90015-vinca-dcla-0805-caliper-battery-cover) by Jamie Claye | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [RPi4 Home Assistant Case](RPi4%20Home%20Assistant%20Case/) | ["HomeAssistant RPi 4 case"](https://makerworld.com/en/models/2156673-homeassistant-rpi-4-case) on MakerWorld (designer user_4235115671) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-Nine projects are based on models that may not be redistributed, so their model files are not in this repository:
+Ten projects are based on models that may not be redistributed, so their model files are not in this repository:
 
 | Project | Based on | License |
 |---|---|---|
 | [A1 Side Drag Chain](A1%20Side%20Drag%20Chain/) | ["A1 side drag chain, cable chain"](https://makerworld.com/en/models/1069516-a1-side-drag-chain-cable-chain) by Kar Fai | MakerWorld Standard Digital File License |
 | [A1 X-Axis Cable Chain](A1%20X-Axis%20Cable%20Chain/) | ["Bambu Lab A1 X-axis cable chain"](https://makerworld.com/en/models/985154-bambu-lab-a1-x-axis-cable-chain) by Victory | MakerWorld Standard Digital File License |
+| [A1 Y-Axis Cable Chain](A1%20Y-Axis%20Cable%20Chain/) | ["Bambu A1 Y-Axis Cable Chain - Bed Cable Chain - Rear Cable Chain - Angled Twist Version"](https://makerworld.com/en/models/1389125-bambu-a1-y-axis-cable-chain-bed-cable-chain-rear-c) by MingtaoYe | MakerWorld Standard Digital File License |
 | [AMS Lite Skadis Mount](AMS%20Lite%20Skadis%20Mount/) | ["AMS Lite wall mount for IKEA Skadis pegboard"](https://makerworld.com/en/models/722370-ams-lite-wall-mount-for-ikea-skadis-pegboard) by Westeros Designs | MakerWorld Standard Digital File License |
 | [Interchangeable Scraper](Interchangeable%20Scraper/) | ["Interchangeable Scraper - Bambu Lab v3"](https://makerworld.com/en/models/2178066-interchangeable-scraper-bambu-lab-v3) by MXDesign | MakerWorld Standard Digital File License |
 | [Sentinel Action Figure](Sentinel%20Action%20Figure/) | ["SENTINEL Action Figure - Easy Assembly No Support"](https://makerworld.com/en/models/3385759-sentinel-action-figure-easy-assembly-no-support) by ELANTRA | MakerWorld Standard Digital File License |
