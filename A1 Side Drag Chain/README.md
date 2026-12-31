@@ -28,6 +28,10 @@ The designer's parts list calls for 13 links. Add or leave out links to set the 
 
 The designer's installation video: https://youtu.be/O6PP7UpuYjM
 
+## Installing it
+
+Printed in PETG and installed on 2026-12-31. One thing was not in the video: the ferrite core clipped around the cable sat where the chain runs, and the chain does not fit over it. The cable's wrap holds the core in place, so the fix was to cut a slit in the wrap, unclip the core, and clip it back on further down the cable, where it sits under the base mount.
+
 ## Print settings
 
 The file is set up for an A1 with a 0.4 mm nozzle:
