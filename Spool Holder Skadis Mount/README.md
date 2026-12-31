@@ -1,0 +1,42 @@
+# Spool Holder Skadis Mount
+
+A bracket that hangs Bambu Lab's own single spool holder, the one that comes with the A1, on an IKEA Skadis pegboard. The model is ["Skadis A1 spool holder - for original bambu holder"](https://makerworld.com/en/models/624119-skadis-a1-spool-holder-for-original-bambu-holder) by c4b2fire on MakerWorld. The bracket clips into the pegboard and the spool holder presses onto it. The designer says to mount it pointing down, so that the spool can turn freely.
+
+The spool holder used to sit on the printer's upper arm. The [A1 X-Axis Cable Chain](../A1%20X-Axis%20Cable%20Chain/) runs where it was, so it moves to the pegboard behind the printer.
+
+The model files are not in this repository. The original is under MakerWorld's Standard Digital File License, which does not allow redistribution, so they are kept in a private repo, linked here as the git submodule `private/`. `out` in this folder is a link into it, and leads nowhere for anyone without access to that repo. Nothing in the model is changed, and only this README is in this repository.
+
+MakerWorld remix page: none. This has not been shared as a remix.
+
+## Which version
+
+Bambu changed the spool holder around 2025, and the designer has a print profile for each kind:
+
+- a holder screwed together from several parts takes the older version, the profile "A1 - 0.2mm layer, 5 walls, 20% infill"
+- a holder molded in one piece is slightly wider and takes the newer version
+
+The file here is the newer one, the designer's profile ["For new Bambu spool holder (from approx. 2025)"](https://makerworld.com/en/models/624119-skadis-a1-spool-holder-for-original-bambu-holder#profileId-1568833). It is one part, `skadis spool holder ab 2025 v2`, on one plate.
+
+Reviews of the older version report brackets that were too narrow and snapped when the holder was pressed on. The designer's replies put that down to the changed holder, so check which holder you have before printing.
+
+## Print settings
+
+The file is set up for an A1 with a 0.4 mm nozzle:
+
+- 0.20mm Strength process with 5 walls, 5 top and 5 bottom layers, and 20% gyroid infill
+- supports on, tree (auto); the designer says the print needs them
+- brim on auto
+- first layer speed 25 mm/s and first layer infill 50 mm/s
+- textured PEI plate
+
+The file is as downloaded, with Bambu PLA Basic: nozzle 220 °C, plate at 65 °C. The designer printed it in PLA+, says plain PLA may not be strong enough, and suggests PETG for a more reliable part. The model page gives 1.8 hours for this profile.
+
+## Private files
+
+- `out/skadis_spool_holder_ab_2025.3mf` the designer's print profile for the newer holder, downloaded and saved from Bambu Studio 2.9.2 on 2026-12-31.
+
+To get it again, open the print profile linked above on the model page and download its 3MF ("Download 3MF").
+
+## Credit and license
+
+Design and print profile by c4b2fire, under MakerWorld's Standard Digital File License.
