@@ -5,6 +5,7 @@ Models I've designed or remixed for printing, mostly on a Bambu Lab printer.
 | Project | What it is |
 |---|---|
 | [A1 Hygrometer Mount](A1%20Hygrometer%20Mount/) | Press-on frame for the Bambu A1 touchscreen with a tab that holds a round mini hygrometer |
+| [A1 Side Drag Chain](A1%20Side%20Drag%20Chain/) | Drag chain for the cable on the side of a Bambu Lab A1, by Kar Fai on MakerWorld (model files not included) |
 | [A1 X-Axis Cable Chain](A1%20X-Axis%20Cable%20Chain/) | Cable chain for the print head cable of a Bambu Lab A1, by Victory on MakerWorld (model files not included) |
 | Barber Pole | Private project, kept in its own repo and linked here as a git submodule (files not included) |
 | [AMS Lite Skadis Mount](AMS%20Lite%20Skadis%20Mount/) | Bracket that hangs an AMS Lite on an IKEA Skadis pegboard, by Westeros Designs on MakerWorld (model files not included) |
