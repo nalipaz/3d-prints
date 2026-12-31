@@ -17,7 +17,11 @@ Bambu changed the spool holder around 2025, and the designer has a print profile
 
 The file here is the newer one, the designer's profile ["For new Bambu spool holder (from approx. 2025)"](https://makerworld.com/en/models/624119-skadis-a1-spool-holder-for-original-bambu-holder#profileId-1568833). It is one part, `skadis spool holder ab 2025 v2`, on one plate.
 
-Reviews of the older version report brackets that were too narrow and snapped when the holder was pressed on. The designer's replies put that down to the changed holder, so check which holder you have before printing.
+The printer here was bought in November 2026, so its holder is the newer kind.
+
+The fit is tight on purpose, and the breakages in the reviews (253 read on 2026-12-31) are nearly all about fit, not filament: the bracket was too narrow for the holder and cracked when the holder was pressed on. Few reviewers name what they printed in. Of those who do, PETG broke on fitting for two and was fine for three, PLA+ was fine for three and lost its hooks after two weeks for one, and the one who names plain PLA had it break from the snug fit. One reviewer with a holder from early 2026 found the bracket 2 to 3 mm too tight, and another with a 2026 holder had a perfect fit.
+
+If the holder does not go on with gentle pressure, do not force it. There is a third profile under the same model, "1mm Wider internal groove" by maramao, for that case.
 
 ## Print settings
 
